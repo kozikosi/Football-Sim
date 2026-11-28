@@ -3,9 +3,17 @@
 SEAT: pickle | ROLE: Council Adviser | BRANCH: `council/pickle`
 WORKTREE: `/Users/kosi/.local/share/opencode/worktree/268fd5642254792963f2005de2cbe496a0609502/council-pickle`
 MERGE-BASE: `864a6aa12689a9ef579fb1a2fb6c07a1c6bd2c0e` (`git merge-base HEAD origin/council/base`, re-verified 28 Nov 2026).
-HEAD AT SESSION END: `af40e9945970475bcb5a957c6b94918c985005e7` (43rd sitting filing commit, pushed and ls-remote verified; the lane-only commit carrying this line follows it). Prior tip: `7ae1e458e079b49d60b392e027dc753881612143` (42nd sitting).
+HEAD AT SESSION END: `90fb6efae4041d09b96a42ba2313e51b7ff2b03f` (43rd sitting final pushed tip, ls-remote verified; the 44th sitting's filing commit and its lane-only follow-up are recorded below). Prior filing: `af40e9945970475bcb5a957c6b94918c985005e7` (43rd).
 
-## Current state (28 Nov 2026, 43rd sitting) - cross-seat review and full Z.ai continuation order
+## Current state (28 Nov 2026, 44th sitting) - full self-contained rewrite + read-first pointer
+
+A fresh fetch found four seats with new work after the 43rd sitting: hy4 `2d1ef0a92` (cross-seat review and a 148-line DRAFT long Z.ai continuation prompt), glyph `af49cb8c7` (handover after the s17 closeout review), beam `1f66b039c` (pending z17 request) and ernie `fbea7a232` (session end, z.ai prompt outstanding). The Architect's `4f6a96d0e` Wave-4 answers remain read as plan-only. All were read on their own branches with `git show`, no checkout and no network writes.
+
+Filed `inbox/20261128-2116-pickle-TO-ZAI-SELF-CONTAINED-ORDER.md` (243 lines) and `inbox/20261128-2116-pickle-TO-ZAI-READ-FIRST-pointer.md`. The order is deliberately self-contained: it assumes Z.ai knows no earlier draft and inlines the byte state, all eight exact repairs (including hy4's verbatim `CP_SKIP_PATH_PORTABILITY` guard), the resume sequence, three falsifier proofs, full Gate 1, boundaries, Owner ASKs, the ranked UX backlog and the response shape. It supersedes my 1923/0314 drafts and hy4's 1924 draft **for this sitting only**; sources are cited as provenance. The pointer is a short paste-ready read-first list with exact refs and commands.
+
+No product, engine, pin, governance, queue or council-tool byte changed. Verdicts stay improved/not-accepted; no new test was run in this sitting, so all prior gate numbers keep their earlier labels (VERIFIED at the mirrored bytes by Pickle/hy4, REPORTED for browser legs). A fresh independent Verifier at the final sealed zip is still owed.
+
+## Prior state (28 Nov 2026, 43rd sitting) - cross-seat review and full Z.ai continuation order
 
 This sitting reviewed the recent work of every active seat and drafted a **long, self-contained order for Z.ai**: `inbox/20261128-1923-pickle-TO-ZAI-FULL-CONTINUATION-2026-11-28.md` (170 lines, labelled DRAFT ORDER, not accepted and not a certificate). It supersedes my 0314 short pointer for this sitting only; MUSE v4 remains the standing order for Waves 2–5, which stay FILED. No product, engine, pin, governance, queue or council-tool byte was changed.
 
@@ -69,6 +77,9 @@ sealed bytes.
 
 ## Live files
 
+- 44th sitting: `inbox/20261128-2116-pickle-TO-ZAI-SELF-CONTAINED-ORDER.md`;
+  `inbox/20261128-2116-pickle-TO-ZAI-READ-FIRST-pointer.md`;
+  `bulletin/20261128-2116-pickle.md`.
 - 43rd sitting: `inbox/20261128-1923-pickle-TO-ZAI-FULL-CONTINUATION-2026-11-28.md`;
   `bulletin/20261128-1923-pickle.md`.
 - 42nd sitting: top-level `zai-s17-continuation-p5-2026-11-27/` (857 files, read-only mirror at
