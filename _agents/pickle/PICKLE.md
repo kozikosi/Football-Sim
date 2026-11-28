@@ -3,7 +3,7 @@
 SEAT: pickle | ROLE: Council Adviser | BRANCH: `council/pickle`
 WORKTREE: `/Users/kosi/.local/share/opencode/worktree/268fd5642254792963f2005de2cbe496a0609502/council-pickle`
 MERGE-BASE: `864a6aa12689a9ef579fb1a2fb6c07a1c6bd2c0e` (`git merge-base HEAD origin/council/base`, re-verified 28 Nov 2026).
-HEAD AT SESSION END: `7ae1e458e079b49d60b392e027dc753881612143` (42nd sitting's final pushed tip, ls-remote verified; the 43rd sitting's filing commit and its lane-only follow-up are recorded below).
+HEAD AT SESSION END: `af40e9945970475bcb5a957c6b94918c985005e7` (43rd sitting filing commit, pushed and ls-remote verified; the lane-only commit carrying this line follows it). Prior tip: `7ae1e458e079b49d60b392e027dc753881612143` (42nd sitting).
 
 ## Current state (28 Nov 2026, 43rd sitting) - cross-seat review and full Z.ai continuation order
 
