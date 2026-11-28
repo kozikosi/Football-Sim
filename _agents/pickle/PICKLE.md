@@ -3,7 +3,7 @@
 SEAT: pickle | ROLE: Council Adviser | BRANCH: `council/pickle`
 WORKTREE: `/Users/kosi/.local/share/opencode/worktree/268fd5642254792963f2005de2cbe496a0609502/council-pickle`
 MERGE-BASE: `864a6aa12689a9ef579fb1a2fb6c07a1c6bd2c0e` (`git merge-base HEAD origin/council/base`, re-verified 28 Nov 2026).
-HEAD AT SESSION END: `90fb6efae4041d09b96a42ba2313e51b7ff2b03f` (43rd sitting final pushed tip, ls-remote verified; the 44th sitting's filing commit and its lane-only follow-up are recorded below). Prior filing: `af40e9945970475bcb5a957c6b94918c985005e7` (43rd).
+HEAD AT SESSION END: `aa4fc4c14c4c634591bd611289997628b2bb22d4` (44th sitting filing commit, pushed and ls-remote verified; the lane-only commit carrying this line follows it). Prior tip: `90fb6efae4041d09b96a42ba2313e51b7ff2b03f` (43rd).
 
 ## Current state (28 Nov 2026, 44th sitting) - full self-contained rewrite + read-first pointer
 
