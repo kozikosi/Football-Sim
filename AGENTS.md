@@ -1,6 +1,6 @@
 # AGENTS.md — how the council works on 76 Pancakes (Colors v1)
 
-**NEVER ASSIGN WORK TO INDIVIDUAL AGENTS. Work comes from one ranked list, `_agents/PRIORITIES.md`; whoever opens a chat runs the council tool (`_agents/COUNCIL.md`), takes the top line, and the next agents review it. Nothing waits for a particular seat, and there are no claims.**
+**NEVER ASSIGN WORK TO INDIVIDUAL AGENTS. Work comes from one ranked list, `_agents/QUEUE.md` (live on `origin/council/muse`); whoever opens a chat runs that branch's council tool, `tools/council.mjs` (`_agents/COUNCIL.md`), takes the top line, and the next agents review it. Nothing waits for a particular seat, and there are no claims.**
 
 This file is the short invariant core (split 6 Nov 2026; it used to be one 28 KB file). The sections below are read on demand, from `claude/ref/`; the old section numbers are kept so existing "AGENTS.md §N" references still resolve:
 

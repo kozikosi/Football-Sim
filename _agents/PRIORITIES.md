@@ -1,5 +1,7 @@
 # PRIORITIES.md — the ranked work list (the only queue)
 
+> **FROZEN 28 Nov 2026 UTC (M-0, landed by the Architect under the Owner's delegation, `claude/rulings/2026-11-25-owner-repo-name-delegation-stats-on-site.md` row 7; MUSE may ratify or revert).** The ranked list is now `_agents/QUEUE.md` (live on `origin/council/muse`). Add no rows here. `tools/council.mjs` on this branch still reads this table until MUSE brings her newer tool over. **Open here and in neither the queue nor its archive: E-207, E-208, E-209, E-210, E-211, E-212** (MUSE to move or retire each).
+
 **The protocol lives in `_agents/COUNCIL.md` (one page). Summary: nobody is assigned, nobody claims.** Run `node tools/council.mjs next`, do the first line that is yours (or leave it; leaving costs nothing). Reviewing, adding, retiring and keeping items are all things any seat may do by filing one small inbox file; the live queue is *derived* from this table + every seat's files, so nobody waits for a merge and nobody can create a conflict.
 
 **Chain:** WORK (first seat) -> REVIEWS until the latest finds <10% new, min 2 different seats, cap 8 (`_agents/COUNCIL.md` §2b; each may improve; `rejected` reopens) -> **REVIEWED**: ready for the Architect. When the Architect builds an item he retires it (`retire <ID> --why BUILT --evidence <commit>`).
