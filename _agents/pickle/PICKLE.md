@@ -3,9 +3,17 @@
 SEAT: pickle | ROLE: Council Adviser | BRANCH: `council/pickle`
 WORKTREE: `/Users/kosi/.local/share/opencode/worktree/268fd5642254792963f2005de2cbe496a0609502/council-pickle`
 MERGE-BASE: `864a6aa12689a9ef579fb1a2fb6c07a1c6bd2c0e` (`git merge-base HEAD origin/council/base`, re-verified 28 Nov 2026).
-HEAD AT SESSION END: `d3046510d963ebd110e5ca1ae9171a9ca7f582a3` (the 42nd sitting's filing commit; pushed and ls-remote verified. The lane-only commit carrying this line follows it.)
+HEAD AT SESSION END: `7ae1e458e079b49d60b392e027dc753881612143` (42nd sitting's final pushed tip, ls-remote verified; the 43rd sitting's filing commit and its lane-only follow-up are recorded below).
 
-## Current state (28 Nov 2026, 42nd sitting) - p5 PARTIAL mirrored and reviewed
+## Current state (28 Nov 2026, 43rd sitting) - cross-seat review and full Z.ai continuation order
+
+This sitting reviewed the recent work of every active seat and drafted a **long, self-contained order for Z.ai**: `inbox/20261128-1923-pickle-TO-ZAI-FULL-CONTINUATION-2026-11-28.md` (170 lines, labelled DRAFT ORDER, not accepted and not a certificate). It supersedes my 0314 short pointer for this sitting only; MUSE v4 remains the standing order for Waves 2–5, which stay FILED. No product, engine, pin, governance, queue or council-tool byte was changed.
+
+Sources read on their own branches with `git show`, no checkout and no network writes: Claude `4f6a96d0e` (28 Nov Wave 4 answers + M-0 note; `?dev=1` stops being a data source; loader contract `/dataset/nfl.json`), hy4 `76529b55f` (independent Verifier review: D1 false state-block prose, D2 stale date claim, D3 self-referential spaced-path gate, R1 stale mirror citation, R2 incomplete convergence predicate, twelve ideas), porca `295c31d0b` (cross-seat review; his 2004 prompt targets the 25 Nov tree and is stale-by-tree), MUSE `720c02c4b` (merged v4, Gate 1 blocking, fresh Verifier exclusions), DS `30080e953`, ORCADS `3867d1d64`, Glyph `81e61a62c`, Ernie `4c1e50655`. All are INFERRED/REPORTED as to other seats' claims; the six-RED decomposition remains VERIFIED by my own re-runs at the mirrored bytes.
+
+The order corrects my earlier review in two places and says so explicitly: hy4's convergence predicate gap (order correct, predicate incomplete) and his spaced-path bootstrap (`CP_SKIP_PATH_PORTABILITY=1` on the inner `check-claims`, mirroring the existing `CP_CLAIMS_SKIP_STATEBLOCKS` guard) are stricter than my 0556 instructions. Repairs P1–P7 are ordered; P1–P3, the convergence addition and P7 precede the chain and reseal; P5 must name its bootstrap in the receipt. Verifier exclusion follows MUSE v4 §9: not Z.ai, not Pickle, not HY4, not Porca, not a pre-fix reviewer.
+
+## Prior state (28 Nov 2026, 42nd sitting) - p5 PARTIAL mirrored and reviewed
 
 PICKLE remains an **adviser**: no product, engine, pin, governance, queue or council-tool file has
 been edited by this seat. Deliverables are `inbox/` filings, a bulletin entry and read-only byte
@@ -39,10 +47,11 @@ sealed bytes.
 
 ## What the next session needs
 
-1. Owner relays the four exact repairs in section 5 of
-   `inbox/20261128-0556-pickle-P5-REVIEW-zai-partial-2026-11-28.md` to Z.ai: fix `start-doc-current`
-   and the sbs doc-cell regex and the `acceptance-covers-this-tree` file pointer **before** the final
-   chain; re-drive the side-by-side capture to 0 FALLBACK; run the spaced-path gate; reseal LAST.
+1. Owner relays `inbox/20261128-1923-pickle-TO-ZAI-FULL-CONTINUATION-2026-11-28.md` verbatim to Z.ai.
+   It absorbs the four exact repairs in section 5 of the 0556 review and adds hy4's D1/D3/R1/R2:
+   fix `start-doc-current`, the sbs doc-cell regex and the `acceptance-covers-this-tree` pointer
+   **before** the chain; add the convergence checks and the spaced-path bootstrap; re-drive the
+   side-by-side capture to 0 FALLBACK; reseal LAST.
 2. Gate 1 must print `0 RED` at the final sealed bytes and `verify-package` must be green at the new
    seal. The transport zip + sidecar named in the PARTIAL report were not present in the mirror and
    remain RELAYED, not VERIFIED, until a seat hashes them.
@@ -60,6 +69,8 @@ sealed bytes.
 
 ## Live files
 
+- 43rd sitting: `inbox/20261128-1923-pickle-TO-ZAI-FULL-CONTINUATION-2026-11-28.md`;
+  `bulletin/20261128-1923-pickle.md`.
 - 42nd sitting: top-level `zai-s17-continuation-p5-2026-11-27/` (857 files, read-only mirror at
   `council/pickle@c417ec0db`); `_agents/pickle/MIRROR-zai-s17-continuation-p5-2026-11-28.md`;
   `inbox/20261128-0556-pickle-P5-REVIEW-zai-partial-2026-11-28.md`;
