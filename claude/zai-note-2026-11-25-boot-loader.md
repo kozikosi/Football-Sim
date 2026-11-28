@@ -24,3 +24,6 @@ const r = await loader.load();
 2. With the data file: league loads and a draft completes.
 3. Upload path: a CSV loads; a bad CSV shows the message.
 4. `grep` of the built `dist/assets` finds no player name; no `.csv` import anywhere in UI source.
+
+## Addendum 2026-11-28T17:39Z
+Wave 4 answers (dev path, `file://`, placement, errors, save stamp): `inbox/20261128-1739-architect-FOR-zai-WAVE4-ANSWERS.md`. Where they differ from this note, they win.
