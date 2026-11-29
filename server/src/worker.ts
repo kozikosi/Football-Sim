@@ -1,5 +1,5 @@
 // The deployed entry point. Static assets are served by Cloudflare before this runs; `run_worker_first: ["/api/*"]` sends only /api/* here.
-import { handle } from './api.ts';
+import { handle, refusal } from './api.ts';
 import { purgeExpired } from './store.ts';
 import { authFor, authPathAllowed } from './auth.ts';
 import type { AuthEnv } from './auth.ts';
@@ -12,7 +12,8 @@ export default {
   async fetch(req: Request, env: AuthEnv & Env): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname.startsWith('/api/auth/') || url.pathname === '/api/auth') {
-      return authPathAllowed(req.method, url.pathname) ? (await authFor(env)).handler(req) : json(404, { error: 'not-found', message: 'unknown route' });
+      if (!authPathAllowed(req.method, url.pathname)) return json(404, { error: 'not-found', message: 'unknown route' });
+      return (await refusal(env.DB)) ?? (await authFor(env)).handler(req);
     }
     // CSRF defence in depth on top of SameSite=Lax: every state-changing request must come from our own origin.
     if (req.method !== 'GET' && req.method !== 'HEAD' && req.headers.get('origin') !== new URL(env.BASE_URL).origin) return json(403, { error: 'bad-origin', message: 'cross-origin request refused' });

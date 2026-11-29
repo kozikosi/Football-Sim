@@ -3,7 +3,7 @@
 //   D1_BACKEND=miniflare Miniflare's D1 (workerd + SQLite as Cloudflare runs it locally): the same suite, a closer stand-in. Still not production D1.
 // Tests use only prepare/batch (via the Worker) plus get/all/run for direct inspection, so they run unchanged on both.
 import { DatabaseSync } from 'node:sqlite';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { after } from 'node:test';
 import type { D1Like, D1Result, D1Stmt } from '../src/d1.ts';
 
@@ -16,10 +16,19 @@ export interface TestDb extends D1Like {
   /** Sum of rows_written reported by the backend (Miniflare only; null on the sqlite adapter). */
   rowsWritten(): number | null;
 }
-const MIGRATIONS = ['0001_init.sql', '0002_better_auth.sql'];
+const MIGRATIONS = readdirSync(new URL('../migrations/', import.meta.url)).filter((f) => f.endsWith('.sql')).sort();
+// The record `wrangler d1 migrations apply` keeps (its own table and columns).
+const RECORD_TABLE = 'CREATE TABLE d1_migrations (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE, applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL)';
 const migrationStatements = (): string[] => MIGRATIONS.flatMap((f) => readFileSync(new URL('../migrations/' + f, import.meta.url), 'utf8').split(/;\s*\n/).map((s) => s.replace(/^(\s*--.*\n)+/g, '').trim()).filter(Boolean));
 
-export async function memoryD1(): Promise<TestDb> {
+async function record(db: D1Like, applied: readonly string[] | null = MIGRATIONS): Promise<void> {
+  if (applied === null) return;
+  await db.prepare(RECORD_TABLE).run();
+  for (const name of applied) await db.prepare('INSERT INTO d1_migrations (name) VALUES (?)').bind(name).run();
+}
+
+// `applied`: the migration names recorded as applied (default: all of them; null: never migrated, no record table). The tables themselves are always created.
+export async function memoryD1(opts: { applied?: readonly string[] | null } = {}): Promise<TestDb> {
   let fail: string | null = null, written = 0;
   const guard = () => { if (fail) throw new Error(fail); };
   const note = (r: any) => { if (r && r.meta && typeof r.meta.rows_written === 'number') written += r.meta.rows_written; return r; };
@@ -31,6 +40,7 @@ export async function memoryD1(): Promise<TestDb> {
     after(async () => { await mf.dispose(); });
     inner = (await mf.getD1Database('DB')) as unknown as D1Like;
     for (const s of migrationStatements()) await inner.prepare(s).run();
+    await record(inner, opts.applied);
     backend = 'miniflare';
     written = 0;
   } else {
@@ -51,6 +61,8 @@ export async function memoryD1(): Promise<TestDb> {
       },
     };
   }
+  if (backend === 'sqlite') await record(inner, opts.applied);
+  written = 0;
   // One wrapper for both: failure injection and write accounting. Statement bodies are the backend's own.
   const wrap = (sql: string, params: unknown[]): D1Stmt => {
     const s = () => inner.prepare(sql).bind(...params);

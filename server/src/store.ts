@@ -160,3 +160,9 @@ export async function purgeExpired(db: D1Like, now: Date): Promise<{ saves: numb
 export async function shareByTokenHash(db: D1Like, tokenHash: string): Promise<ShareRow | null> {
   return db.prepare('SELECT id, sport, kind, created_at, expires_at, revoked_at, snapshot FROM shares WHERE token_hash = ?').bind(tokenHash).first<ShareRow>();
 }
+
+// The record `wrangler d1 migrations apply` keeps. No record at all means nothing was applied; any other error is the caller's.
+export async function appliedMigrations(db: D1Like): Promise<string[]> {
+  try { return (await db.prepare('SELECT name FROM d1_migrations ORDER BY id').all<{ name: string }>()).results.map((r) => r.name); }
+  catch (e) { if (e instanceof Error && /no such table: d1_migrations/i.test(e.message)) return []; throw e; }
+}

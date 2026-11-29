@@ -86,6 +86,8 @@ try {
   // Version skew: an old open tab asking for a build file that a rollback removed. Recorded, not judged: confirm on the real deploy.
   const gone = await get('/assets/removed-by-a-rollback.json');
   results.push(`INFO  a missing build file is answered with ${gone.status} ${gone.type} on this local runtime`);
+  const hp = JSON.parse((await get('/api/health')).text); const newest = readdirSync(join(REPO, 'server', 'migrations')).filter((f) => f.endsWith('.sql')).sort().at(-1);
+  check('health reports the newest migration that wrangler applied', hp.ok === true && hp.d1Migration === newest, hp.d1Migration);
   const anon = await get('/api/saves'); check('anonymous sync request is refused', anon.status === 401);
   const ck = (u) => ({ cookie: cookies[u].name + '=' + cookies[u].value });
   const forged = await get('/api/saves', { headers: { cookie: cookies.u1.name + '=' + cookies.u1.value.slice(0, -6) + 'AAAAAA' } }); check('a tampered session cookie is refused', forged.status === 401);
@@ -184,7 +186,7 @@ try {
   };
   const health = () => get('/api/health');
   for (let i = 0; i < 20; i++) await health();
-  results.push(`INFO  processor time, health request (no database, no session): ${await busy(100, health)} ms`);
+  results.push(`INFO  processor time, health request (no session; database record already checked): ${await busy(100, health)} ms`);
   for (const [label, pool] of [['about 90K characters', 1250], ['near the 256 KB limit', 3600]]) {
     const envelope = await a.run((p) => H.env('A', 'big', 1, p), pool);
     const size = Buffer.byteLength(JSON.stringify(envelope));

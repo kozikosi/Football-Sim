@@ -7,6 +7,7 @@ import { build } from 'esbuild';
 import { Miniflare } from 'miniflare';
 import { getMigrations } from 'better-auth/db/migration';
 import { authOptions } from '../src/auth.ts';
+import { MIGRATIONS } from '../src/schema.ts';
 import { draftEnv } from './helpers.ts';
 
 const live = process.env.D1_BACKEND === 'miniflare';
@@ -30,8 +31,12 @@ before(async () => {
     },
   });
   d1 = await mf.getD1Database('DB');
-  for (const f of ['0001_init.sql', '0002_better_auth.sql'])
+  // Applied and recorded the way `wrangler d1 migrations apply` does it.
+  await d1.prepare('CREATE TABLE d1_migrations (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE, applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL)').run();
+  for (const f of MIGRATIONS) {
     for (const s of readFileSync(new URL('../migrations/' + f, import.meta.url), 'utf8').split(/;\s*\n/).map((x) => x.replace(/^(\s*--.*\n)+/g, '').trim()).filter(Boolean)) await d1.prepare(s).run();
+    await d1.prepare('INSERT INTO d1_migrations (name) VALUES (?)').bind(f).run();
+  }
 });
 after(async () => { if (mf) await mf.dispose(); });
 

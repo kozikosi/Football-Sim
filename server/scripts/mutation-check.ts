@@ -1,6 +1,6 @@
 // Deliberate breakages: each edits one source file, runs the suite, and must make it FAIL. A surviving mutant means a missing test.
 // Run: node --experimental-strip-types scripts/mutation-check.ts   (add D1_BACKEND=miniflare to include the workerd tests)
-// Files are restored from memory afterwards, even on a crash. Add a mutant by appending to MUTANTS (the `from` text must occur exactly once).
+// Files are restored from memory afterwards, even on a crash or when the run is interrupted or timed out. Add a mutant by appending to MUTANTS (the `from` text must occur exactly once).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
@@ -19,14 +19,25 @@ const MUTANTS: M[] = [
   { name: 'labels are read with the save text', file: 'src/store.ts', from: "const META = 'slot, ", to: "const META = 'envelope, slot, " },
   { name: 'sign-in library rebuilt every request', file: 'src/auth.ts', from: 'if (hit) return hit;', to: '' },
   { name: 'download ignores a deleted save', file: 'src/store.ts', from: "slot = ? AND deleted_at IS NULL').bind", to: "slot = ?').bind" },
+  { name: 'a behind database is served', file: 'src/api.ts', from: 'if (schema.missing.length) return behind(schema);', to: '' },
+  { name: 'sign-in served while the database is behind', file: 'src/worker.ts', from: '(await refusal(env.DB)) ?? ', to: '' },
+  { name: 'a behind database is remembered as current', file: 'src/schema.ts', from: 'if (state.missing.length === 0) current.set', to: 'current.set' },
+  { name: 'a never-migrated database crashes the check', file: 'src/store.ts', from: 'test(e.message)) return []; throw e;', to: 'test(e.message)) throw e; throw e;' },
+  { name: 'any database error reads as behind', file: 'src/store.ts', from: 'test(e.message)) return []; throw e;', to: 'test(e.message)) return []; return [];' },
+  { name: 'a new migration file is not required', file: 'src/schema.ts', from: ", '0002_better_auth.sql'];", to: '];' },
   { name: 'purge deletes unexpired shares', file: 'src/store.ts', from: '(expires_at IS NOT NULL AND expires_at < ?)', to: '(expires_at IS NOT NULL)' },
 ];
 
 const orig = new Map<string, string>();
 const restore = () => { for (const [f, s] of orig) writeFileSync(f, s); };
 process.on('exit', restore);
+// Without a handler a signal kills the process before 'exit' runs, leaving the breakage in the source. The loop yields between mutants so it runs.
+let stop = false;
+for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.on(s, () => { stop = true; });
 let survived = 0;
 for (const m of MUTANTS) {
+  await new Promise((r) => setImmediate(r));
+  if (stop) { console.log('interrupted; the source is restored'); process.exit(130); }
   const src = orig.get(m.file) ?? readFileSync(m.file, 'utf8'); orig.set(m.file, src);
   const n = src.split(m.from).length - 1;
   if (n !== 1) { console.log(`SKIP  ${m.name}: pattern occurs ${n} times (source changed?)`); survived++; continue; }

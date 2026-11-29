@@ -6,6 +6,8 @@ import type { SeasonEnvelope } from '../../colors/src/sports/nfl/app/saves.ts';
 import { SPORT_IDS, SLOT_NAMES } from '../../colors/src/core/envelope.ts';
 import { deriveRun } from './derive.ts';
 import { MAX_ACTIVE_SHARES, MAX_RUNS, scopedDb, shareByTokenHash } from './store.ts';
+import { schemaState } from './schema.ts';
+import type { SchemaState } from './schema.ts';
 import type { Scoped, WriteResult } from './store.ts';
 
 export interface Env {
@@ -46,10 +48,19 @@ const writeReply = (r: WriteResult): Response => (r.ok ? reply(200, { serverRev:
 
 export async function handle(req: Request, env: Env, auth: Auth, now: Date = new Date()): Promise<Response> {
   try { return await route(req, env, auth, now); }
-  catch (e) {
-    if (isFreeLimit(e)) return reply(503, { error: 'sync-paused', message: 'sync is paused until midnight UTC; keep playing, your saves are on this device' }, { 'retry-after': String(secondsToMidnightUtc(now)) });
-    return err(500, 'internal', 'unexpected error');
-  }
+  catch (e) { return failure(e, now); }
+}
+function failure(e: unknown, now: Date): Response {
+  if (isFreeLimit(e)) return reply(503, { error: 'sync-paused', message: 'sync is paused until midnight UTC; keep playing, your saves are on this device' }, { 'retry-after': String(secondsToMidnightUtc(now)) });
+  return err(500, 'internal', 'unexpected error');
+}
+// A 503 the client retries (contract section 7). Nothing else is read or written while the database is behind.
+const behind = (s: SchemaState): Response =>
+  reply(503, { ok: false, error: 'database-behind', message: 'sync is unavailable while the server is being updated; your saves are on this device', d1Migration: s.latest, missing: s.missing }, { 'retry-after': '60' });
+/** For a route served outside handle(): null means serve; otherwise send this reply instead. */
+export async function refusal(db: D1Like, now: Date = new Date()): Promise<Response | null> {
+  try { const s = await schemaState(db); return s.missing.length ? behind(s) : null; }
+  catch (e) { return failure(e, now); }
 }
 const secondsToMidnightUtc = (n: Date): number => Math.max(60, Math.ceil((Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n.getTime()) / 1000));
 
@@ -60,7 +71,9 @@ async function route(req: Request, env: Env, auth: Auth, nowD: Date): Promise<Re
   const now = nowD.toISOString();
   const m = req.method;
 
-  if (parts[1] === 'health' && parts.length === 2 && m === 'GET') return reply(200, { ok: true, apiVersion: API_VERSION });
+  const schema = await schemaState(env.DB);
+  if (schema.missing.length) return behind(schema);
+  if (parts[1] === 'health' && parts.length === 2 && m === 'GET') return reply(200, { ok: true, apiVersion: API_VERSION, d1Migration: schema.latest });
 
   // Public, read-only, by token. Any other method on this path is refused outright (contract test 3).
   if (parts[1] === 'share' && parts.length === 3) {
