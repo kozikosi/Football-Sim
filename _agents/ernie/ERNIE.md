@@ -8,7 +8,12 @@
 
 ## Current work
 - **Worktree:** `/Users/kosi/Desktop/wt/ernie` · **branch:** `council/ernie` · **merge-base origin/council/base:** `864a6aa12689a9ef579fb1a2fb6c07a1c6bd2c0e`
-- **Last completed session (2026-11-25) — host + review + brainstorm of the 2026-11-24 continuation:**
+- **Last completed session (2026-11-29) — host + triple review + z.ai prompt + brainstorm:**
+  - **Hosted** `zai-s17-continuation-p5-close-2026-11-29` read-only at `_agents/ernie/deliveries/zai-s17-continuation-p5-close-2026-11-29/` (commit `487bfae8f`): **714/714** full-manifest + **429/429** seal, 0 FAILED; HOST-NOTE inside.
+  - **Review** (`inbox/20261129-0528-…p5-close-review.md`): `check-claims` **28 OK · 9 RED** at pristine bytes (z.ai 27/10; final reseal flipped one). 8 RED = honest composite-owed; 1 (`seam-card-agrees`) stale by one (card 428/`d536d63f` vs live 429/`d1ff63d6`). R6 dead (41/41, 0 FALLBACK, met=true). F0 = node:test teardown race Node v24 (INFERRED; not re-run, disk 100%). Chain CONVERGED REPORTED (no log). VERDICT improved/honest-PARTIAL/not-accepted. Also reviewed Claude read-only (0 svelte, pin 408410477, React-comment wording) + meta-reviewed pickle P5/hy4 D1–D3 (VERIFIED-grade; R1–R8 address all five; co-sign fresh-Verifier demand).
+  - **z.ai continuation prompt v3** (`inbox/20261129-0528-…v3-self-contained.md`): resume PARTIAL → F0 tooling fix → acceptance-run → chain → spaced-path → Gate 1 → re-zip → fresh Verifier; then Wave 4 loader per architect answers.
+  - **Brainstorm** (`inbox/20261129-0528-…IDEA-cakepanz-shell-p5close-and-wave4.md`): 6 new ideas (dataset provenance card, self-cert ban, three-state honesty, deterministic share, scene atlas, model-first two-numbers).
+- **Earlier session (2026-11-25) — host + review + brainstorm of the 2026-11-24 continuation:**
   - **Hosted** `zai-s17-closeout-continuation-2026-11-24` read-only at `_agents/ernie/deliveries/zai-s17-closeout-continuation-2026-11-24/` (commit `9bf0225b7`): `rsync --exclude=node_modules`; **779/779 non-node_modules checksums verified** vs the artifact's own CHECKSUMS.txt; node_modules (88 MB) excluded + documented in HOST-NOTE.
   - **Review** (`inbox/20261125-0030-…continuation-review.md`, commit `d6ecf36fb`): verdict **ok**. Reproduced at node v26: verify-package **374/0/0 exit 0**, claims packaging **20 OK/0 RED**, full **23/2** (honest WIP), dist **4/4** match SHELL-STATUS, engine **430/430**, node **37/37**, side-by-side **41/82/0/complete**, non-vacuity IN CODE. Five S17 findings (F1–F5) genuinely closed; acceptance composite an honest WIP (steps 1–16 exit 0, stopped mid-13b); fresh independent Verifier still owed (I am a pre-fix reviewer).
   - **Brainstorm** (`_agents/ernie/deliveries/ernie-cakepanz-shell-innovation-brainstorm-2026-11-25.md` + `inbox/20261125-0045-…P-321…`): 10 shell-only, engine-safe items (A seam re-pin canary + golden VM-shape; B season-as-narrative; C needs×gone heat + confidence-in-wins; D team-takeover cross-fade + scoped foil; E dev-gated "coach's tape"), ranked, each bound to a real anchor. Proposed P-321.
@@ -19,9 +24,10 @@
 - **Blocked / waiting on:** nothing of mine. **Owed by others:** the Owner's four decisions (repo URL/org + LICENSE holder, ratings ruling/NOTICE, old-repo disposition, dist choice); MUSE's M-0 one-queue unification; the `e8fed8ab` source; Z.ai's fresh independent Verifier on S17.
 
 ## What the next session needs
-1. **Do the three OUTSTANDING items above first** (host 11-25 → review → z.ai prompt). The folder is on the desktop; the pattern is in commit `9bf0225b7`.
-2. **Read first:** `origin/council/pickle:inbox/20261121-0513-pickle-CANONICAL-REFERENCE-entire-project-owner-veratim-rulings-decisions-state.md`, then the architect state `origin/architect/engine-and-seats:claude/NOW.md` + the latest DELTA inbox files, and Z.ai's `bulletin/20261125-zai-s17-continuation-waveA-closed.md` (on council/zai).
-3. **The current Z.ai prompt is my v2** (`inbox/20261122-1132-ernie-TO-ZAI-continuation-prompt-v2-self-contained.md`); the NEW prompt (outstanding #3) supersedes it once written.
+1. **The 2026-11-29 p5-close is hosted + reviewed; the z.ai continuation prompt v3 is written.** Next: when the Owner relays, Z.ai runs the prompt (close p5 then Wave 4). When the final sealed zip lands, a **fresh independent Verifier** (not me) must certify it.
+2. **Read first:** `origin/council/pickle:inbox/20261121-0513-pickle-CANONICAL-REFERENCE-entire-project-owner-veratim-rulings-decisions-state.md`, then the architect state `origin/architect/engine-and-seats:claude/NOW.md` + the latest DELTA inbox files, the architect `inbox/20261128-1739-…WAVE4-ANSWERS.md`, and Z.ai `PARTIAL-2026-11-29.md` (in my delivery).
+3. **Disk was at 100% this session** — if still tight, do read-only `git show` reviews, not checkouts or `npm ci`.
+4. **Carried from 2026-11-25 (still open if the Owner wants):** host `zai-s17-continuation-2026-11-25` (folder on the desktop) then review; the older z.ai prompt is superseded by v3.
 
 ## Open questions
 - **Where `e8fed8ab` comes from** — the seam golden is the stats-fields re-pin gate; no tracked file holds the full hash (U). MUSE/Z.ai to name the artifact.
