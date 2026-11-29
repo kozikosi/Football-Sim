@@ -3,7 +3,7 @@
 SEAT: pickle | ROLE: Council Adviser | BRANCH: `council/pickle`
 WORKTREE: `/Users/kosi/.local/share/opencode/worktree/268fd5642254792963f2005de2cbe496a0609502/council-pickle`
 MERGE-BASE: `864a6aa12689a9ef579fb1a2fb6c07a1c6bd2c0e` (`git merge-base HEAD origin/council/base`, re-verified 28 Nov 2026).
-HEAD AT SESSION END: `0dc8e5dfea80ba03bc2985316fe814d746b05ebe` (45th sitting filing commit, pushed and ls-remote verified; the lane-only hash line follows it). Prior filing tip: `aa4fc4c14c4c634591bd611289997628b2bb22d4` (44th, lane-only commit followed it). Mirror tip for this sitting: `25e9a5a14aed203f567273d70e77cf469e46e685`.
+HEAD AT SESSION END: `68281f7bae4ef2e758443b5a1da34b621e9d7b7c` (45th sitting filing commit for the V2 prompt rewrite, pushed and ls-remote verified; the lane-only hash line follows it). Prior filing tip: `0dc8e5dfea80ba03bc2985316fe814d746b05ebe` (45th original filing commit, lane-only hash `16a1f987f5f985a4fc231d55aaecaead57566348` followed it). Mirror tip for this sitting: `25e9a5a14aed203f567273d70e77cf469e46e685`.
 
 ## Current state (29 Nov 2026, 45th sitting) - p5-close mirror, review, cross-seat synthesis and continuation order
 
