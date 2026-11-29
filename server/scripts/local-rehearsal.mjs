@@ -185,7 +185,7 @@ try {
   };
   const phone = await visit('u4'), desk = await visit('u4', { width: 1280, height: 800 });
   const siteBlock = await phone.page.locator('#results section').first().innerText();
-  check('check page: the four site checks come back clean', (siteBlock.match(/^PASS/gm) ?? []).length === 3 && !/^FAIL/m.test(siteBlock), siteBlock.replace(/\n+/g, ' | '));
+  check('check page: site checks give three passes and no failure (the fourth line is information)', (siteBlock.match(/^PASS/gm) ?? []).length === 3 && !/^FAIL/m.test(siteBlock), siteBlock.replace(/\n+/g, ' | '));
   const sent = await phone.press('send'), got = await desk.press('receive');
   const code = sent.match(/sent code (\d{4})/)?.[1];
   check('check page: a save sent on the phone arrives on the desktop with the same code', !!code && got.includes('received code ' + code), got.replace(/\n+/g, ' | '));
