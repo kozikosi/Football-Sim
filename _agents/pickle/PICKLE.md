@@ -15,6 +15,12 @@ Key measurements (all VERIFIED by this seat unless labelled): seal 429/429; `ver
 
 No product, engine, pin, governance, queue or council-tool byte changed. All gates ran in scratch copies; the mirror was never edited. The Owner still needs to relay the DRAFT ORDER verbatim and appoint a fresh Verifier with the §8 exclusions.
 
+### Addendum, same sitting (06:13Z) — all seats' drafts reviewed, prompt rewritten
+
+Fetched the latest remote state and read every active seat's current Z.ai draft/review: hy4 `9634ce169`, ernie `ff8eee733`, porca `b50c1e1a1`, beam `7b2a9d5b0`, plus my 0530 prompt, MUSE v4 and the Architect's Wave-4 answers. Re-ran `node scripts/check-claims.mjs` at my mirror: **28 OK · 9 RED**, exit 1, unchanged; package scripts confirmed (`npm run battery:node` → 37/0, `scripts/close-out-chain.mjs` is the correct path).
+
+Filed `inbox/20261129-0613-pickle-TO-ZAI-CONTINUATION-SELF-CONTAINED-V2.md`, a long fully self-contained replacement that assumes no prior context. It consolidates every seat's contribution, corrects beam's node count/path/named-verifier/push lines, keeps Wave 4 as PLAN only, resolves the pin drift with a reported default, and carries the nine-RED disposition + fresh-Verifier request. The 0530 prompt now points to V2 as its superseder. Bulletin addendum appended in the same `20261129-0530-pickle.md` entry (one entry per session). No product, engine, pin, governance, queue or council-tool byte changed.
+
 ## Prior state (28 Nov 2026, 44th sitting) - full self-contained rewrite + read-first pointer
 
 A fresh fetch found four seats with new work after the 43rd sitting: hy4 `2d1ef0a92` (cross-seat review and a 148-line DRAFT long Z.ai continuation prompt), glyph `af49cb8c7` (handover after the s17 closeout review), beam `1f66b039c` (pending z17 request) and ernie `fbea7a232` (session end, z.ai prompt outstanding). The Architect's `4f6a96d0e` Wave-4 answers remain read as plan-only. All were read on their own branches with `git show`, no checkout and no network writes.

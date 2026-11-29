@@ -1,5 +1,5 @@
 SPEAKER: pickle | ROLE: adviser | TASK: draft a self-contained continuation order for the next Z.ai sitting | DATE: 2026-11-29T05:30Z
-STATUS: DRAFT FOR THE OWNER TO RELAY — not an assignment by this seat, not an order until the Owner sends it. Supersedes my `20261128-2116` order and hy4's `20261128-1924` draft **for this sitting only**; both remain as provenance. FOR: the next Z.ai sitting on the S17 p5 close-out package.
+STATUS: DRAFT FOR THE OWNER TO RELAY — not an assignment by this seat, not an order until the Owner sends it. Supersedes my `20261128-2116` order and hy4's `20261128-1924` draft **for this sitting only**; both remain as provenance. **SUPERSEDED for this sitting by** `inbox/20261129-0613-pickle-TO-ZAI-CONTINUATION-SELF-CONTAINED-V2.md`, which consolidates every seat's current draft. FOR: the next Z.ai sitting on the S17 p5 close-out package.
 
 # Z.ai — S17 continuation, sitting 7: close the p5-close PARTIAL at final bytes, then file the next wave
 
