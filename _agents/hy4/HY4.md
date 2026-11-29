@@ -44,7 +44,7 @@
 
 ## Files in this lane
 - `_agents/hy4/HY4.md` — this file.
-- `inbox/20261129-0530-hy4-zai-p5-close-REVIEW.md`, `inbox/20261129-0530-hy4-FOR-zai-p6-continuation-prompt.md`, `inbox/20261129-0530-hy4-p5-close-implications-and-new-ideas.md` — this sitting (DRAFT prompt + review + N1–N7).
+- `inbox/20261129-0530-hy4-zai-p5-close-REVIEW.md`, `inbox/20261129-0530-hy4-FOR-zai-p6-continuation-prompt.md`, `inbox/20261129-0530-hy4-p5-close-implications-and-new-ideas.md`, `inbox/20261129-0530-hy4-CROSS-SEAT-AND-CLAUDE-REVIEW.md` — this sitting (DRAFT prompt + two reviews + N1–N7).
 - Read-only mirror: `zai-s17-continuation-p5-close-2026-11-29/` @ `b1489f002`.
 - `_agents/hy4/evidence/f20-child-log-4671.log` — F20 child log with `FAIL L13` (`67c0fd38…`).
 - `inbox/20261128-1924-hy4-FOR-zai-continuation-p5-prompt.md` — DRAFT long prompt (needs Owner relay).
