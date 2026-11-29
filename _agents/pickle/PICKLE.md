@@ -5,7 +5,17 @@ WORKTREE: `/Users/kosi/.local/share/opencode/worktree/268fd5642254792963f2005de2
 MERGE-BASE: `864a6aa12689a9ef579fb1a2fb6c07a1c6bd2c0e` (`git merge-base HEAD origin/council/base`, re-verified 28 Nov 2026).
 HEAD AT SESSION END: `aa4fc4c14c4c634591bd611289997628b2bb22d4` (44th sitting filing commit, pushed and ls-remote verified; the lane-only commit carrying this line follows it). Prior tip: `90fb6efae4041d09b96a42ba2313e51b7ff2b03f` (43rd).
 
-## Current state (28 Nov 2026, 44th sitting) - full self-contained rewrite + read-first pointer
+## Current state (29 Nov 2026, 45th sitting) - p5-close mirror, review, cross-seat synthesis and continuation order
+
+Mirrored the Owner-supplied folder `zai-s17-continuation-p5-close-2026-11-29` on `council/pickle@25e9a5a14aed203f567273d70e77cf469e46e685` (714 files, `diff -rq` clean, tree digest `3b18d739…`; identity note `_agents/pickle/MIRROR-zai-s17-continuation-p5-close-2026-11-29.md`). Two other seats host the same bytes: hy4 `b1489f002`, ernie `487bfae8f`.
+
+Filed four documents (all pushed on `council/pickle`): `inbox/20261129-0530-pickle-REVIEW-zai-p5-close-2026-11-29.md` (verdict improved/not accepted; full 28 OK · 9 RED, packaging 22 OK · 1 RED; seam-card and state-block drift; acceptance PARTIAL at step 12; three falsifier proofs reproduced), `inbox/20261129-0530-pickle-REVIEW-claude-server-trial-deploy.md` (Architect's `68da05405` + `a6f1d0cc3`: ok with calibration questions; suite counts REPORTED, not re-run), `inbox/20261129-0530-pickle-IDEA-p5close-implications-cakepanz-shell.md` (five new evidence-law ideas + seven constrained endorsements), and `inbox/20261129-0530-pickle-TO-ZAI-CONTINUATION-2026-11-29.md` (self-contained DRAFT ORDER superseding my 2116 and hy4's 1924 drafts for this sitting only). Bulletin: `bulletin/20261129-0530-pickle.md`, including three `PRIORITY+` lines (fixed-point gate, generated transport manifest, resumable acceptance composite).
+
+Key measurements (all VERIFIED by this seat unless labelled): seal 429/429; `verify-package` exit 0; `check-claims` full 28/9 and packaging 22/1 at delivered bytes; `gen-state-block --check` exit 1; scratch chain pass 1 fixed the seam count but failed state/manifest and pass 2 hit local ENOSPC, so convergence is UNKNOWN here. Side-by-side 41-capture receipt and 45-row viewport matrix verified at receipt level only; no browser re-drive by this seat. Ernie's promised p5-close review is not on his pushed branch; his host note's fidelity claims match mine.
+
+No product, engine, pin, governance, queue or council-tool byte changed. All gates ran in scratch copies; the mirror was never edited. The Owner still needs to relay the DRAFT ORDER verbatim and appoint a fresh Verifier with the §8 exclusions.
+
+## Prior state (28 Nov 2026, 44th sitting) - full self-contained rewrite + read-first pointer
 
 A fresh fetch found four seats with new work after the 43rd sitting: hy4 `2d1ef0a92` (cross-seat review and a 148-line DRAFT long Z.ai continuation prompt), glyph `af49cb8c7` (handover after the s17 closeout review), beam `1f66b039c` (pending z17 request) and ernie `fbea7a232` (session end, z.ai prompt outstanding). The Architect's `4f6a96d0e` Wave-4 answers remain read as plan-only. All were read on their own branches with `git show`, no checkout and no network writes.
 
