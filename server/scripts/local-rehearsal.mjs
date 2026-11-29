@@ -50,6 +50,8 @@ const esbuild = require(join(REPO, 'server', 'node_modules', 'esbuild'));
 await esbuild.build({ entryPoints: [join(WORK, 'harness.ts')], bundle: true, format: 'iife', outfile: join(dist, 'harness.js'), logLevel: 'error' });
 writeFileSync(join(dist, 'harness.html'), '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>rehearsal</title><link rel="icon" href="data:,"><script src="/harness.js"></script>');
 
+run(process.execPath, [join(REPO, 'server', 'rehearsal', 'build.mjs'), '--dist', dist]);   // the temporary check page the trial deploy uses
+
 // 2. the Worker config: the committed one, with local paths, a local origin and the rate limit switched on
 const base = readFileSync(join(REPO, 'server', 'wrangler.jsonc'), 'utf8').replace('// "ratelimits"', '"ratelimits"');
 const config = JSON.parse(base.replace(/^\s*\/\/.*$/gm, '').replace(/(?<=[,\]}\w"])\s+\/\/[^"\n]*$/gm, ''));
@@ -64,7 +66,7 @@ const sql = (command) => JSON.parse(run(WRANGLER, ['d1', 'execute', 'play', ...p
 run(WRANGLER, ['d1', 'migrations', 'apply', 'play', ...persist]);
 const now = Date.now(), iso = new Date(now).toISOString(), later = new Date(now + 864e5).toISOString();
 const cookies = {};
-for (const u of ['u1', 'u2', 'u3']) {
+for (const u of ['u1', 'u2', 'u3', 'u4', 'u5']) {
   const token = randomBytes(24).toString('hex');
   sql(`insert into "user" values ('${u}', '${u}', '${u}@example.com', 1, null, '${iso}', '${iso}'); insert into "session" values ('s-${u}', '${later}', '${token}', '${iso}', '${iso}', null, null, '${u}')`);
   cookies[u] = { name: 'better-auth.session_token', value: encodeURIComponent(token + '.' + createHmac('sha256', SECRET).update(token).digest('base64')), url: ORIGIN, httpOnly: true, sameSite: 'Lax' };
@@ -167,6 +169,39 @@ try {
   const n429 = codes.filter((x) => x === 429).length;
   check('the rate limit binding limits one user (local simulation)', n429 > 0 && codes[0] === 200, `${90 - n429} allowed, ${n429} refused`);
   check('another user is not limited by it', (await get('/api/saves', { headers: ck('u2') })).status === 200);
+
+  // The temporary check page (server/rehearsal/), clicked through as the Owner will use it on the trial deploy.
+  const visit = async (user, viewport = { width: 390, height: 844 }) => {
+    const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+    if (user) await context.addCookies([cookies[user]]);
+    const page = await context.newPage();
+    page.on('pageerror', (e) => errors.push(e.message));
+    const idle = () => page.waitForFunction(() => document.getElementById('who').textContent !== 'Working\u2026', null, { timeout: 60_000 });
+    await page.goto(ORIGIN + '/rehearsal/'); await idle();
+    // The newest result block, after pressing a button.
+    const press = async (id) => { await page.click('#' + id); await idle(); return page.locator('#results section').first().innerText(); };
+    const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+    return { context, page, idle, press, fits };
+  };
+  const phone = await visit('u4'), desk = await visit('u4', { width: 1280, height: 800 });
+  const siteBlock = await phone.page.locator('#results section').first().innerText();
+  check('check page: the four site checks come back clean', (siteBlock.match(/^PASS/gm) ?? []).length === 3 && !/^FAIL/m.test(siteBlock), siteBlock.replace(/\n+/g, ' | '));
+  const sent = await phone.press('send'), got = await desk.press('receive');
+  const code = sent.match(/sent code (\d{4})/)?.[1];
+  check('check page: a save sent on the phone arrives on the desktop with the same code', !!code && got.includes('received code ' + code), got.replace(/\n+/g, ' | '));
+  const timed = await phone.press('measure');
+  check('check page: the processor-time test completes', (timed.match(/^PASS/gm) ?? []).length === 2 && !/^FAIL/m.test(timed), timed.replace(/\n+/g, ' | '));
+  await phone.page.screenshot({ path: join(WORK, 'check-page-phone.png'), fullPage: true }); await desk.page.screenshot({ path: join(WORK, 'check-page-desktop.png') });
+  check('check page: fits a 390px screen and a desktop without sideways scrolling', (await phone.fits()) && (await desk.fits()));
+  await phone.page.click('#delete'); const wiped = await phone.press('really');
+  check('check page: test data is deleted after two presses and the page shows signed out', /^PASS/m.test(wiped) && (await phone.page.locator('#who').innerText()) === 'Not signed in.' && (await phone.page.locator('#send').isDisabled()));
+  const limited = await (await visit('u5')).press('limit');
+  check('check page: the rate limit test sees the limit', /^PASS +a limit is applied/m.test(limited), limited.replace(/\n+/g, ' | '));
+  const stranger = await visit(null);
+  let asked = null;
+  await stranger.page.route('https://github.com/**', (route) => { asked = new URL(route.request().url()); return route.fulfill({ contentType: 'text/html', body: 'stand-in for GitHub' }); });
+  await stranger.page.click('#signin'); await stranger.page.waitForURL('https://github.com/**', { timeout: 15_000 }).catch(() => {});
+  check('check page: the sign-in button leaves for GitHub with this site\'s callback address', asked?.pathname === '/login/oauth/authorize' && asked.searchParams.get('redirect_uri') === ORIGIN + '/api/auth/callback/github', asked?.pathname ?? 'did not leave the page');
 
   check('no uncaught page errors', errors.length === 0, errors.join(' | '));
 

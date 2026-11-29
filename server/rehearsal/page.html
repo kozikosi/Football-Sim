@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trial deploy check</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.45 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; } h2 { font-size: 1.05rem; margin: 24px 0 6px; } h3 { font-size: .95rem; margin: 16px 0 4px; }
+  p { margin: 4px 0; overflow-wrap: anywhere; }
+  button { font: inherit; min-height: 44px; padding: 8px 14px; margin: 4px 8px 4px 0; }
+  .pass { color: light-dark(#0a6b2b, #6ee79a); } .fail { color: light-dark(#a40000, #ff9d9d); font-weight: 600; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 12rem; }
+  [hidden] { display: none; }
+</style>
+<h1>Trial deploy check</h1>
+<p>Temporary page, not part of the game. It writes test saves to your account on the server. Game saves on this device are not touched.</p>
+
+<h2>1. Site</h2>
+<button id="site">Check again</button>
+
+<h2>2. Sign in</h2>
+<p id="who">Working…</p>
+<button id="signin">Sign in with GitHub</button>
+<button id="signout" hidden>Sign out</button>
+
+<h2>3. Two devices</h2>
+<p>Sign in on both. Send on one, then receive on the other.</p>
+<button id="send">Send</button>
+<button id="receive">Receive</button>
+
+<h2>4. Server limits</h2>
+<p>Run the first, then wait a minute before the second.</p>
+<button id="measure">Run processor-time test</button>
+<button id="limit">Test the rate limit</button>
+
+<h2>5. Clean up</h2>
+<button id="delete">Delete my test data</button>
+<p id="confirm" hidden>This deletes your account on this site and every save in it.
+  <button id="really">Delete everything</button><button id="keep">Keep it</button></p>
+
+<h2>Results (newest first)</h2>
+<button id="copy">Copy results</button> <span id="copynote" role="status"></span>
+<textarea id="copied" readonly hidden></textarea>
+<div id="results" role="log"></div>
+
+<script src="/rehearsal/page.js" defer></script>
+</html>

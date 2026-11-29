@@ -1,6 +1,6 @@
 # Cloudflare setup: your checklist (Owner)
 
-Written 27 Nov 2026 (T5). **Nothing has been created, connected or deployed.** Labels: V checked here, R reported, I inferred, U unknown.
+Written 27 Nov 2026 (T5), updated 29 Nov (check page). **Nothing has been created, connected or deployed.** Labels: V checked here, R reported, I inferred, U unknown.
 Local results behind this: `claude/cloudflare-local-rehearsal-2026-11-27.md`.
 
 **Rules for every step:** never paste a password, secret or token into a chat, a file or a commit. When you paste command output back to me, delete any line showing an account ID or your email.
@@ -25,11 +25,12 @@ Write **"go: rehearsal"** in chat. That covers a trial deploy only; the launch n
 
 Before you agree, two facts about the rehearsal:
 - Its address is public to anyone who knows it, **including the player data file** `/dataset/nfl.json`.
-- It runs the colors build, whose page title still says `20-0` and which has **no sign-in button** (V). Before step 5, I add a temporary check page with the button and automatic save tests, used only in the rehearsal.
+- It runs the colors build, whose page title still says `20-0` and which has no sign-in button (V). For the rehearsal there is a temporary check page at `/rehearsal/` with the sign-in button and the save tests. It passes the local trial (V); real GitHub sign-in is untested until the rehearsal (U).
+- The check page is public too. Anyone who finds it and signs in with GitHub gets their own account and sees only their own saves.
 
 ## Part C. Commands (on your computer)
 
-Needed: Git, the current Node 22 (22.18 or newer), and a copy of the private repo. Run from the repo folder, one line at a time. The build and data lines in step 6 were dry-run here (V); `git pull` and `npm ci` were not, and no Cloudflare command has been run against a real account (U).
+Needed: Git, the current Node 22 (22.18 or newer), and a copy of the private repo. Run from the repo folder, one line at a time. The build, data and check-page lines in step 6 were dry-run here (V); `git pull` and `npm ci` were not, and no Cloudflare command has been run against a real account (U).
 
 4. ```
    git switch architect/engine-and-seats
@@ -43,7 +44,7 @@ Needed: Git, the current Node 22 (22.18 or newer), and a copy of the private rep
    ```
    If it offers to edit a config file for you, answer no. **Send me:** the `database_id` it prints (not a secret).
    I then put it and your address into `server/wrangler.jsonc`, switch on the per-user rate limit there, write the `claude/releases.md` row, and push.
-6. Build the site and put the player data beside it. The data goes through a folder outside the repo, and the site is deployed from `server/dist` (never committed):
+6. Build the site, put the player data beside it and add the check page. The data goes through a folder outside the repo, and the site is deployed from `server/dist` (never committed):
    ```
    cd ..
    git pull
@@ -54,9 +55,11 @@ Needed: Git, the current Node 22 (22.18 or newer), and a copy of the private rep
    node -e "const fs=require('fs');fs.rmSync('server/dist',{recursive:true,force:true});fs.cpSync('colors/dist','server/dist',{recursive:true})"
    node -e "const fs=require('fs');fs.mkdirSync('../pancakes-data',{recursive:true});for(const f of ['madden27-ratings','free-agents-old-ratings','player-ids'])fs.copyFileSync('data/nfl/'+f+'.csv','../pancakes-data/'+f+'.csv')"
    node tools/release-assemble.mjs --dist server/dist --dataset ../pancakes-data --log ../pancakes-data/dataset-log.md
+   node server/rehearsal/build.mjs --dist server/dist
    ```
-   **Send me:** the output of the last command (file fingerprints only, no player data).
-7. ```
+   The last line is for the rehearsal only. **Send me:** the output of the last two commands (file fingerprints and one confirmation line, no player data).
+7. Set up the database. Do this before step 8: the server refuses to sync with a database that is behind its code.
+   ```
    cd server
    npx wrangler@4.168.0 d1 migrations apply play --remote
    ```
@@ -79,23 +82,26 @@ I probably cannot run these for you: this cloud workspace has no Cloudflare logi
 
 ## Part D. Checks after the deploy (together)
 
-| # | Check | Pass |
+Open `https://play.<subdomain>.workers.dev/rehearsal/` on your computer and your phone. When done, press **Copy results** on each and send me the text (it holds no name, email or account ID).
+
+| # | Do | Pass |
 |---|---|---|
-| 1 | `/api/health` | shows `"ok":true` |
-| 2 | `/dataset/nfl.json` | shows data text, **not the game page**. Locally a missing file is answered with the game page, so a skipped step 6 can look like success |
-| 3 | The site on your phone | the game loads and plays |
-| 4 | Check page: sign in with GitHub, save, open on a second device | the save arrives |
-| 5 | Dashboard → the `play` Worker → *Metrics* | CPU time and the "Exceeded CPU Time Limits" error count. **This is the open risk** (below) |
-| 6 | Deploy a second throwaway build, then `npx wrangler@4.168.0 rollback` | record what the dashboard and a tab left open did |
+| 1 | Open the check page (the site checks run by themselves) | three PASS lines: server and database `0002_better_auth.sql`, request without sign-in refused, player data loads. The fourth line is INFO. A FAIL about player data means step 6 was skipped |
+| 2 | Open the game itself (the address without `/rehearsal/`) on your phone | it loads and plays |
+| 3 | **Sign in with GitHub** on both devices, **Send** on one, **Receive** on the other | the same 4-digit code |
+| 4 | **Run processor-time test**, then dashboard → the `play` Worker → *Metrics* | every request succeeds. Read CPU time and the "Exceeded CPU Time Limits" error count; the graph may take a few minutes (U). **This is the open risk** (below) |
+| 5 | Wait a minute, **Test the rate limit** | PASS: a limit is applied. INFO "no limit": it is off or not offered on your plan; tell me |
+| 6 | With me: deploy a second throwaway build, then `npx wrangler@4.168.0 rollback` | record what the dashboard and a tab left open did |
+| 7 | **Delete my test data**, then **Delete everything** | PASS: account and saves deleted |
 
 ## The open risk: processor time
 
-The free plan allows **10 ms of processor time per request** (V, [Cloudflare limits](https://developers.cloudflare.com/workers/platform/limits/)). On this test machine a save of about 90K characters costs about 10 ms to upload, and one near the 256 KB maximum about 12 to 18 ms (V, local; Cloudflare's machines differ, so U). Cloudflare tolerates occasional overruns but stops a Worker that overruns consistently (V, same page). Only check 5 can answer this.
+The free plan allows **10 ms of processor time per request** (V, [Cloudflare limits](https://developers.cloudflare.com/workers/platform/limits/)). On this test machine a save of about 90K characters costs about 10 ms to upload, and one near the 256 KB maximum about 12 to 18 ms (V, local; Cloudflare's machines differ, so U). Cloudflare tolerates occasional overruns but stops a Worker that overruns consistently (V, same page). Only check 4 can answer this.
 
 If it fails: (a) I cut more, mainly by having the server store a save without opening it, which changes the sync contract; or (b) the paid plan, minimum $5 a month ([pricing](https://developers.cloudflare.com/workers/platform/pricing/)). (b) breaks your "free now and always" rule, so only you can choose it.
 
 ## Not ready for launch yet (not needed for the rehearsal)
 
 - The game has no sign-in or sync screens; Z.ai wires them after the merge.
-- The contract says `/api/health` should report a database that is behind the code. Not built (V).
+- The live build leaves out the check-page line in step 6. At "make live" we confirm `/rehearsal/` shows the game, not the check page.
 - Google sign-in is not set up. GitHub only.

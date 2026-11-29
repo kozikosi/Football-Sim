@@ -9,11 +9,13 @@ cd colors && npm run build && cd ..
 WRANGLER=<path to wrangler 4.168.0> node server/scripts/local-rehearsal.mjs --work <empty folder outside the repo> --data <private folder with the three CSVs>
 ```
 
-## (b) Result (V): 26 checks pass
+## (b) Result (V, updated 29 Nov): 34 checks pass
 
 Built page and dataset asset served; anonymous, tampered-cookie and cross-origin requests refused; sign-in upload; second browser receives, progresses, deletes, restores; offline save sent later; page-leave sends; share and revoke; second account receives nothing; daily purge; rate limit (60 allowed, then refused, other user unaffected); no page errors; 90K and 252 KB saves upload, list and download.
 
-**Not covered (U):** real GitHub sign-in (sessions were inserted into the local database), production limits, rollback, a real phone.
+Added 29 Nov: health names the applied migration, and the temporary check page (`server/rehearsal/`, served at `/rehearsal/` after `node server/rehearsal/build.mjs --dist server/dist`) is clicked through: site checks, save sent from a phone-sized browser and received on a desktop one, processor-time run, no sideways scroll at 390px or desktop, delete, rate limit, sign-in button leaving for GitHub with the right callback address.
+
+**Not covered (U):** completing a real GitHub sign-in (sessions were inserted into the local database), production limits, rollback, a real phone.
 
 **Notes**
 - `/__scheduled` is answered by the asset handler when a site has assets; the script uses `/cdn-cgi/local/scheduled`.

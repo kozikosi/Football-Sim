@@ -25,6 +25,9 @@ const MUTANTS: M[] = [
   { name: 'a never-migrated database crashes the check', file: 'src/store.ts', from: 'test(e.message)) return []; throw e;', to: 'test(e.message)) throw e; throw e;' },
   { name: 'any database error reads as behind', file: 'src/store.ts', from: 'test(e.message)) return []; throw e;', to: 'test(e.message)) return []; return [];' },
   { name: 'a new migration file is not required', file: 'src/schema.ts', from: ", '0002_better_auth.sql'];", to: '];' },
+  { name: 'check page overwrites a save it did not make', file: 'rehearsal/checks.ts', from: 'if (m && !m.deleted && !String(m.saveId).startsWith(OURS))', to: 'if (false)' },
+  { name: 'check page passes a missing data file', file: 'rehearsal/checks.ts', from: 'return fail(r.error.code', to: 'return pass(r.error.code' },
+  { name: 'check page does not say whose requests these are', file: 'rehearsal/checks.ts', from: "if (o.user !== undefined) headers['x-sync-user'] = o.user;", to: '' },
   { name: 'purge deletes unexpired shares', file: 'src/store.ts', from: '(expires_at IS NOT NULL AND expires_at < ?)', to: '(expires_at IS NOT NULL)' },
 ];
 
