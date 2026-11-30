@@ -13,6 +13,8 @@ test('auth config: no credentials, GitHub only unless Google is configured, toke
   assert.equal(o.account.encryptOAuthTokens, true);
   assert.equal(o.baseURL, 'https://play.76pancakes.workers.dev');
   assert.equal(o.session.expiresIn, 30 * 86400);
+  assert.equal(o.rateLimit.enabled, true, 'said outright: the library otherwise decides from NODE_ENV, which the deployed server may not set');
+  assert.deepEqual(o.advanced.ipAddress.ipAddressHeaders, ['cf-connecting-ip'], 'the one address header a visitor cannot write');
 });
 
 test('auth allowlist: exactly sign-in/social, callback, get-session, sign-out, ok, error', () => {

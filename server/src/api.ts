@@ -23,15 +23,22 @@ export const MAX_RUN_BATCH = 50;
 const SHARE_DAYS = 90;
 
 const enc = new TextEncoder();
-const reply = (status: number, body: unknown, extra: Record<string, string> = {}): Response =>
-  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'x-api-version': API_VERSION, 'cache-control': 'no-store', ...extra } });
+const send = (status: number, text: string, extra: Record<string, string> = {}): Response =>
+  new Response(text, { status, headers: { 'content-type': 'application/json', 'x-api-version': API_VERSION, 'cache-control': 'no-store', ...extra } });
+const reply = (status: number, body: unknown, extra: Record<string, string> = {}): Response => send(status, JSON.stringify(body), extra);
+// A reply that ends with text already stored as JSON. It is joined on, not read and written again: at 256 KB that work counts against the free plan's 10 ms.
+const withStored = (head: Record<string, unknown>, field: string, json: string): Response => send(200, JSON.stringify(head).slice(0, -1) + ',' + JSON.stringify(field) + ':' + json + '}');
 const err = (status: number, code: string, message: string, extra: Record<string, unknown> = {}): Response => reply(status, { error: code, message, ...extra });
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const hex = (b: Uint8Array): string => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
 async function sha256Hex(s: string): Promise<string> { return hex(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)))); }
 
 // D1 on the free plan returns these after the daily limit (contract section 7): play continues locally, sync pauses until midnight UTC.
-function isFreeLimit(e: unknown): boolean { return e instanceof Error && /exceeded D1's free tier daily row (read|write) limit/i.test(e.message); }
+// The sign-in library wraps a database error and keeps the original as its `cause`, so the causes are read too.
+function isFreeLimit(e: unknown): boolean {
+  for (let x = e, depth = 0; x instanceof Error && depth < 5; x = x.cause, depth++) if (/exceeded D1's free tier daily row (read|write) limit/i.test(x.message)) return true;
+  return false;
+}
 
 async function readJson(req: Request): Promise<{ ok: true; body: Record<string, unknown> } | { ok: false; res: Response }> {
   const len = Number(req.headers.get('content-length') ?? '0');
@@ -48,10 +55,13 @@ const writeReply = (r: WriteResult): Response => (r.ok ? reply(200, { serverRev:
 
 export async function handle(req: Request, env: Env, auth: Auth, now: Date = new Date()): Promise<Response> {
   try { return await route(req, env, auth, now); }
-  catch (e) { return failure(e, now); }
+  catch (e) { return failure(e, now, req); }
 }
-function failure(e: unknown, now: Date): Response {
+// What the server log says a failed request was. A shared link carries its secret in the address, so that part is left out.
+const named = (req: Request): string => req.method + ' ' + new URL(req.url).pathname.replace(/^(\/api\/share\/).+/, '$1…');
+function failure(e: unknown, now: Date, req?: Request): Response {
   if (isFreeLimit(e)) return reply(503, { error: 'sync-paused', message: 'sync is paused until midnight UTC; keep playing, your saves are on this device' }, { 'retry-after': String(secondsToMidnightUtc(now)) });
+  console.error('server error on ' + (req ? named(req) : 'a sign-in route') + ':', e instanceof Error ? (e.stack ?? e.message) + (e.cause instanceof Error ? ' | cause: ' + e.cause.message : '') : e);
   return err(500, 'internal', 'unexpected error');
 }
 // A 503 the client retries (contract section 7). Nothing else is read or written while the database is behind.
@@ -81,7 +91,7 @@ async function route(req: Request, env: Env, auth: Auth, nowD: Date): Promise<Re
     const row = await shareByTokenHash(env.DB, await sha256Hex(parts[2]));
     if (!row) return err(404, 'not-found', 'no such link');
     if (row.revoked_at !== null || (row.expires_at !== null && row.expires_at <= now)) return err(410, 'gone', 'this link was revoked or has expired');
-    return reply(200, { kind: row.kind, sport: row.sport, createdAt: row.created_at, snapshot: JSON.parse(row.snapshot) });
+    return withStored({ kind: row.kind, sport: row.sport, createdAt: row.created_at }, 'snapshot', row.snapshot);
   }
   if (parts[1] === 'auth') return err(501, 'auth-not-wired', 'handle() does not serve /api/auth; src/worker.ts routes it to Better Auth');
 
@@ -101,7 +111,7 @@ async function route(req: Request, env: Env, auth: Auth, nowD: Date): Promise<Re
       if (m === 'GET') {
         const row = await db.getSave(sport, slot);
         if (!row) return err(404, 'not-found', 'no such save');
-        return reply(200, { serverRev: row.server_rev, envelope: JSON.parse(row.envelope) });
+        return withStored({ serverRev: row.server_rev }, 'envelope', row.envelope);
       }
       if (m === 'PUT') return putSave(req, db, sport, slot, now);
       if (m === 'DELETE') {
@@ -172,8 +182,7 @@ async function postRuns(req: Request, db: Scoped, _now: string): Promise<Respons
     rows.push(d.row);
   }
   if ((await db.countRuns()) + rows.length > MAX_RUNS) return err(429, 'cap', 'run ledger is full (' + MAX_RUNS + ')');
-  let inserted = 0;
-  for (const r of rows) if (await db.insertRun(r)) inserted++;
+  const inserted = await db.insertRuns(rows);
   return reply(200, { inserted, ignored: rows.length - inserted });
 }
 
@@ -181,22 +190,12 @@ async function postRuns(req: Request, db: Scoped, _now: string): Promise<Respons
 // legendPoints = titles x 100 + playoff appearances x 10 + best regular-season wins (per franchise; `legendPoints` overall is the best franchise).
 // INFERRED weights (canonical reference + Q-STATS, 21 Nov); the Owner may retune. They live only here, so a change re-folds every account's history for free.
 async function statsOf(db: Scoped): Promise<Record<string, unknown>> {
-  const runs = await db.listRuns('nfl');
-  const byFranchise: Record<string, { runs: number; titles: number; playoffs: number; bestWins: number; legendPoints: number }> = {};
-  let titles = 0, superBowls = 0, playoffs = 0, undefeated = 0, perfect = 0;
-  for (const r of runs) {
-    const o = r.outcome as string, f = r.franchise as string;
-    const x = (byFranchise[f] ??= { runs: 0, titles: 0, playoffs: 0, bestWins: 0, legendPoints: 0 });
-    x.runs++; x.bestWins = Math.max(x.bestWins, r.w as number);
-    if (o === 'champion') { titles++; x.titles++; }
-    if (o === 'champion' || o === 'super-bowl-loss') superBowls++;
-    if (o !== 'missed-playoffs') { playoffs++; x.playoffs++; }
-    if (r.undefeated === 1) undefeated++;
-    if (r.perfect === 1) perfect++;
-  }
-  for (const x of Object.values(byFranchise)) x.legendPoints = x.titles * 100 + x.playoffs * 10 + x.bestWins;
+  const rows = await db.franchiseTotals('nfl');
+  const sum = (k: 'runs' | 'titles' | 'superBowls' | 'playoffs' | 'undefeated' | 'perfect'): number => rows.reduce((n, r) => n + r[k], 0);
+  // fromEntries makes every team name an ordinary field of its own, "__proto__" included: a name comes from a save, so it can be any text.
+  const byFranchise = Object.fromEntries(rows.map((r) => [r.franchise, { runs: r.runs, titles: r.titles, playoffs: r.playoffs, bestWins: r.bestWins, legendPoints: r.titles * 100 + r.playoffs * 10 + r.bestWins }]));
   const legendPoints = Math.max(0, ...Object.values(byFranchise).map((x) => x.legendPoints));
-  return { runs: runs.length, titles, superBowls, playoffs, undefeatedSeasons: undefeated, perfectSeasons: perfect, legendPoints, byFranchise };
+  return { runs: sum('runs'), titles: sum('titles'), superBowls: sum('superBowls'), playoffs: sum('playoffs'), undefeatedSeasons: sum('undefeated'), perfectSeasons: sum('perfect'), legendPoints, byFranchise };
 }
 
 async function postShare(req: Request, db: Scoped, now: string, nowD: Date): Promise<Response> {

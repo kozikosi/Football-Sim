@@ -89,3 +89,45 @@ test('a week save is refused as a run with a 422 (never a 500), even when it cla
   const r = await post(db, weekEnv('A', 'wk', 1));
   assert.equal(r.status, 422); assert.match(r.json.message, /finished season/);
 });
+
+test('a team name that is also a built-in object word is just a name, and touches nothing shared', async () => {
+  const db = await memoryD1();
+  const names = ['__proto__', 'constructor', 'toString'];
+  const envs = names.map((name, i) => {
+    const e = seasonEnv('A', 'odd-' + i, 1, results(W17, [['Divisional', 'L']])) as any;
+    e.payload.userTeam = name;
+    for (const g of e.payload.userResults) g.home = name;
+    return e;
+  });
+  assert.equal((await post(db, ...envs)).json.inserted, 3);
+  try {
+    const s = (await call(db, 'u1', 'GET', '/api/stats')).json;
+    for (const k of ['runs', 'titles', 'playoffs', 'bestWins', 'legendPoints']) {
+      assert.equal(({} as any)[k], undefined, 'every object in the server gained a "' + k + '" field');
+      assert.equal((Object as any)[k], undefined); assert.equal((Object.prototype.toString as any)[k], undefined);
+    }
+    assert.deepEqual(Object.keys(s.byFranchise).sort(), [...names].sort());
+    for (const n of names) assert.deepEqual(Object.getOwnPropertyDescriptor(s.byFranchise, n)!.value, { runs: 1, titles: 0, playoffs: 1, bestWins: 17, legendPoints: 27 });
+  } finally { for (const k of ['runs', 'titles', 'playoffs', 'bestWins', 'legendPoints']) delete (Object.prototype as any)[k]; }
+});
+
+test('statistics match a plain count of the ledger, over many mixed runs', async () => {
+  const db = await memoryD1();
+  const outcomes = ['missed-playoffs', 'wild-card', 'divisional', 'conference', 'super-bowl-loss', 'champion'];
+  let x = 7; const rnd = (n: number) => { x = (x * 48271) % 2147483647; return x % n; };
+  const rows = Array.from({ length: 300 }, (_, i) => ({ i, franchise: 'F' + rnd(5), outcome: outcomes[rnd(6)], w: rnd(18), undefeated: rnd(4) === 0 ? 1 : 0, perfect: rnd(7) === 0 ? 1 : 0 }));
+  for (const r of rows) await db.run("INSERT INTO runs VALUES ('u1','nfl',?,0,?,2026,?,?,0,0,0,0,?,?,NULL,'e','d','t','{}')", 'g' + r.i, r.franchise, r.outcome, r.w, r.undefeated, r.perfect);
+  await db.run("INSERT INTO runs VALUES ('other','nfl','z',0,'F0',2026,'champion',17,0,0,0,0,1,1,NULL,'e','d','t','{}')");
+  const want: any = { runs: 300, titles: 0, superBowls: 0, playoffs: 0, undefeatedSeasons: 0, perfectSeasons: 0, legendPoints: 0, byFranchise: {} };
+  for (const r of rows) {
+    const f = (want.byFranchise[r.franchise] ??= { runs: 0, titles: 0, playoffs: 0, bestWins: 0, legendPoints: 0 });
+    f.runs++; f.bestWins = Math.max(f.bestWins, r.w);
+    if (r.outcome === 'champion') { want.titles++; f.titles++; }
+    if (r.outcome === 'champion' || r.outcome === 'super-bowl-loss') want.superBowls++;
+    if (r.outcome !== 'missed-playoffs') { want.playoffs++; f.playoffs++; }
+    want.undefeatedSeasons += r.undefeated; want.perfectSeasons += r.perfect;
+  }
+  for (const f of Object.values(want.byFranchise) as any[]) f.legendPoints = f.titles * 100 + f.playoffs * 10 + f.bestWins;
+  want.legendPoints = Math.max(...(Object.values(want.byFranchise) as any[]).map((f) => f.legendPoints));
+  assert.deepEqual((await call(db, 'u1', 'GET', '/api/stats')).json, want);
+});

@@ -75,8 +75,9 @@ export async function memoryD1(opts: { applied?: readonly string[] | null } = {}
     o.__sql = sql; o.__params = params;
     return o as D1Stmt;
   };
-  const db: TestDb = {
+  const db: TestDb & { exec(sql: string): Promise<unknown> } = {
     backend,
+    exec: async (sql) => { guard(); await inner.prepare(sql).run(); return {}; },     // present on a real D1 binding; the sign-in library recognises D1 by it
     prepare: (sql) => wrap(sql, []),
     batch: async (list) => {
       guard();

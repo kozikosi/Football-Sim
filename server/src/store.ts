@@ -18,6 +18,7 @@ export interface RunRow {
   sport: string; saveId: string; run: number; franchise: string; year: number; outcome: string; w: number; l: number; t: number; pf: number; pa: number;
   undefeated: boolean; perfect: boolean; confSeed: number | null; engineVersion: string; dataVersion: string; recordedAt: string; detail: string;
 }
+export interface FranchiseTotals { franchise: string; runs: number; titles: number; superBowls: number; playoffs: number; undefeated: number; perfect: number; bestWins: number }
 export interface ShareRow { id: string; sport: string; kind: string; created_at: string; expires_at: string | null; revoked_at: string | null; snapshot: string }
 
 // A save's label columns: everything but its text. The text can be 256 KB, and reading it back costs processor time, so only a download does.
@@ -99,15 +100,20 @@ export function scopedDb(db: D1Like, userId: string) {
       const r = await db.prepare('SELECT COUNT(*) AS n FROM runs WHERE user_id = ?').bind(userId).first<{ n: number }>();
       return r ? r.n : 0;
     },
-    // INSERT OR IGNORE: a retry or a migration replay is a no-op. Returns true when a new row was written.
-    async insertRun(x: RunRow): Promise<boolean> {
-      const r = await db.prepare(
+    // INSERT OR IGNORE: a retry or a migration replay is a no-op. Returns how many new rows were written.
+    // One batch whatever the length: the free plan counts it as one of the 50 database calls a request may make.
+    async insertRuns(list: RunRow[]): Promise<number> {
+      const r = await db.batch(list.map((x) => db.prepare(
         'INSERT OR IGNORE INTO runs (user_id, sport, save_id, run, franchise, year, outcome, w, l, t, pf, pa, undefeated, perfect, conf_seed, engine_version, data_version, recorded_at, detail) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      ).bind(userId, x.sport, x.saveId, x.run, x.franchise, x.year, x.outcome, x.w, x.l, x.t, x.pf, x.pa, x.undefeated ? 1 : 0, x.perfect ? 1 : 0, x.confSeed, x.engineVersion, x.dataVersion, x.recordedAt, x.detail).run();
-      return r.meta.changes === 1;
+      ).bind(userId, x.sport, x.saveId, x.run, x.franchise, x.year, x.outcome, x.w, x.l, x.t, x.pf, x.pa, x.undefeated ? 1 : 0, x.perfect ? 1 : 0, x.confSeed, x.engineVersion, x.dataVersion, x.recordedAt, x.detail)));
+      return r.reduce((n, one) => n + one.meta.changes, 0);
     },
-    async listRuns(sport: string): Promise<Record<string, unknown>[]> {
-      const r = await db.prepare('SELECT save_id, run, franchise, year, outcome, w, l, t, pf, pa, undefeated, perfect, recorded_at FROM runs WHERE user_id = ? AND sport = ? ORDER BY recorded_at, save_id, run').bind(userId, sport).all<Record<string, unknown>>();
+    // The database does the counting and hands back one row per franchise, however long the ledger is.
+    async franchiseTotals(sport: string): Promise<FranchiseTotals[]> {
+      const r = await db.prepare(
+        "SELECT franchise, COUNT(*) AS runs, SUM(outcome = 'champion') AS titles, SUM(outcome IN ('champion', 'super-bowl-loss')) AS superBowls, SUM(outcome <> 'missed-playoffs') AS playoffs, " +
+        'SUM(undefeated = 1) AS undefeated, SUM(perfect = 1) AS perfect, MAX(w) AS bestWins FROM runs WHERE user_id = ? AND sport = ? GROUP BY franchise ORDER BY MIN(recorded_at), franchise',
+      ).bind(userId, sport).all<FranchiseTotals>();
       return r.results;
     },
     async getRun(sport: string, saveId: string, run: number): Promise<{ detail: string; franchise: string; year: number; outcome: string; w: number; l: number; t: number; pf: number; pa: number; undefeated: number; perfect: number } | null> {

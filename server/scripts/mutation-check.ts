@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 
 type M = { name: string; file: string; from: string; to: string };
 const MUTANTS: M[] = [
-  { name: 'legend weights swapped', file: 'src/api.ts', from: 'x.titles * 100 + x.playoffs * 10', to: 'x.titles * 10 + x.playoffs * 100' },
+  { name: 'legend weights swapped', file: 'src/api.ts', from: 'r.titles * 100 + r.playoffs * 10', to: 'r.titles * 10 + r.playoffs * 100' },
   { name: 'account delete skips shares', file: 'src/store.ts', from: "db.prepare('DELETE FROM shares WHERE user_id = ?').bind(userId),", to: '' },
   { name: 'account delete skips sessions', file: 'src/store.ts', from: "db.prepare('DELETE FROM \"session\" WHERE \"userId\" = ?').bind(userId),", to: '' },
   { name: 'account delete hits every other user', file: 'src/store.ts', from: 'DELETE FROM "user" WHERE "id" = ?', to: 'DELETE FROM "user" WHERE "id" <> ?' },
@@ -29,6 +29,16 @@ const MUTANTS: M[] = [
   { name: 'check page passes a missing data file', file: 'rehearsal/checks.ts', from: 'return fail(r.error.code', to: 'return pass(r.error.code' },
   { name: 'check page does not say whose requests these are', file: 'rehearsal/checks.ts', from: "if (o.user !== undefined) headers['x-sync-user'] = o.user;", to: '' },
   { name: 'purge deletes unexpired shares', file: 'src/store.ts', from: '(expires_at IS NOT NULL AND expires_at < ?)', to: '(expires_at IS NOT NULL)' },
+  { name: 'a daily-limit error wrapped by the sign-in library is a plain 500', file: 'src/api.ts', from: 'x = x.cause, depth++', to: 'x = null, depth++' },
+  { name: 'a team name can reach built-in objects', file: 'src/api.ts', from: 'const byFranchise = Object.fromEntries(rows.map(', to: 'const byFranchise = ((p: [string, any][]) => p.reduce((o: any, [k, v]) => { o[k] = v; return o; }, {} as any))(rows.map(' },
+  { name: 'finished seasons are saved one database call each', file: 'src/api.ts', from: 'const inserted = await db.insertRuns(rows);', to: 'let inserted = 0; for (const one of rows) inserted += await db.insertRuns([one]);' },
+  { name: 'statistics hand back one row per run', file: 'src/store.ts', from: 'GROUP BY franchise ORDER BY', to: 'GROUP BY franchise, save_id ORDER BY' },
+  { name: 'a download reads and rewrites the save', file: 'src/api.ts', from: "':' + json + '}');", to: "':' + JSON.stringify(JSON.parse(json)) + '}');" },
+  { name: 'sign-in limit left to the library', file: 'src/auth.ts', from: 'rateLimit: { enabled: true },', to: '' },
+  { name: 'sign-in limit trusts a header the visitor writes', file: 'src/auth.ts', from: "ipAddressHeaders: ['cf-connecting-ip']", to: "ipAddressHeaders: ['x-forwarded-for']" },
+  { name: 'table layout read on every fresh server', file: 'src/auth.ts', from: 'validateSchema: false', to: 'validateSchema: true' },
+  { name: 'server errors are not logged', file: 'src/api.ts', from: "console.error('server error on '", to: "void ('server error on '" },
+  { name: 'a shared link secret is logged', file: 'src/api.ts', from: "'$1…'", to: "'$&'" },
 ];
 
 const orig = new Map<string, string>();

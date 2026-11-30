@@ -21,7 +21,7 @@ mkdirSync(WORK, { recursive: true });
 if (readdirSync(WORK).length) { console.error('--work must be empty'); process.exit(2); }
 
 const PORT = 8787, INSPECT = 9229, ORIGIN = 'http://localhost:' + PORT, dist = join(WORK, 'dist');
-const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', NO_PROXY: 'localhost,127.0.0.1', no_proxy: 'localhost,127.0.0.1' };
+const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', CLOUDFLARE_CF_FETCH_ENABLED: 'false', NO_PROXY: 'localhost,127.0.0.1', no_proxy: 'localhost,127.0.0.1' };
 const run = (cmd, args) => { const r = spawnSync(cmd, args, { cwd: WORK, env, encoding: 'utf8' }); if (r.status !== 0) { console.error(r.stdout, r.stderr); throw new Error(cmd + ' ' + args.join(' ') + ' failed'); } return r.stdout; };
 
 // 1. the site folder: the built page, the dataset asset, and a throwaway harness that exposes the real sync client

@@ -48,8 +48,10 @@ const send = (path: string, init: RequestInit & { cookie?: string; origin?: stri
   return mf.dispatchFetch(ORIGIN + path, { redirect: 'manual', ...rest, headers });
 };
 const cookiePairs = (r: Response) => r.headers.getSetCookie().map((c) => c.split(';')[0]);
+let addresses = 0;
 async function login(user: string): Promise<{ cookie: string; setCookie: string }> {
-  const start = await send('/api/auth/sign-in/social', { method: 'POST', body: JSON.stringify({ provider: 'github', callbackURL: '/' }) });
+  // Each sign-in comes from its own address, as separate players do, so the per-address limit is not what these tests meet.
+  const start = await send('/api/auth/sign-in/social', { method: 'POST', headers: { 'cf-connecting-ip': '10.0.0.' + ++addresses }, body: JSON.stringify({ provider: 'github', callbackURL: '/' }) });
   assert.equal(start.status, 200);
   const state = new URL(((await start.json()) as any).url).searchParams.get('state')!;
   const cb = await send('/api/auth/callback/github?code=' + user + '&state=' + state, { cookie: cookiePairs(start).join('; ') });
@@ -129,4 +131,30 @@ test('e2e: DELETE /api/account removes the user and every row, kills the session
   const again = await login('carol');
   assert.deepEqual(((await (await send('/api/saves', { cookie: again.cookie })).json()) as any).saves, [], 'a fresh, empty account');
   assert.notEqual(await userId('carol@example.com'), carolId, 'a new user id');
+});
+
+// Sign-in is the one part anyone on the internet can call, so it is checked from outside, as a stranger would call it.
+const startSignIn = (headers: Record<string, string>, body: Record<string, unknown> = { provider: 'github', callbackURL: '/' }, extra: { cookie?: string; origin?: string | null } = {}) =>
+  send('/api/auth/sign-in/social', { method: 'POST', headers, body: JSON.stringify(body), ...extra });
+
+test('e2e: repeated sign-in attempts from one address are limited, and a made-up forwarding header buys no more', { skip: !live && 'needs D1_BACKEND=miniflare' }, async () => {
+  const from = (ip: string, forged?: string) => startSignIn({ 'cf-connecting-ip': ip, ...(forged ? { 'x-forwarded-for': forged } : {}) });
+  const seen: number[] = [];
+  for (let i = 0; i < 5; i++) seen.push((await from('203.0.113.5', '198.51.100.' + i)).status);
+  assert.deepEqual(seen, [200, 200, 200, 429, 429]);
+  assert.equal((await from('203.0.113.6')).status, 200, 'another address is not affected');
+});
+
+test('e2e: sign-in never sends anyone to another site, another site cannot sign anyone out, and the error page repeats no markup', { skip: !live && 'needs D1_BACKEND=miniflare' }, async () => {
+  const ip = (n: number) => ({ 'cf-connecting-ip': '192.0.2.' + n });
+  let n = 10;
+  for (const field of ['callbackURL', 'errorCallbackURL', 'newUserCallbackURL'])
+    for (const url of ['https://evil.example/', '//evil.example/', '/\\evil.example/', ORIGIN + '.evil.example/'])
+      assert.equal((await startSignIn(ip(n++), { provider: 'github', [field]: url })).status, 403, field + ' ' + url);
+  const erin = await login('erin');
+  assert.ok([401, 403].includes((await send('/api/auth/sign-out', { method: 'POST', cookie: erin.cookie, origin: 'https://evil.example', body: '{}' })).status));
+  assert.equal((await send('/api/saves', { cookie: erin.cookie })).status, 200, 'still signed in');
+  const page = await send('/api/auth/error?error=' + encodeURIComponent('<script>alert(1)</script>') + '&error_description=' + encodeURIComponent('"><img src=x onerror=alert(1)>'));
+  const html = await page.text();
+  assert.ok(!html.includes('<script>alert') && !html.includes('<img src=x'), html.slice(0, 400));
 });

@@ -25,6 +25,13 @@ export function authOptions(env: AuthEnv) {
       ...(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET } } : {}),
     },
     session: { expiresIn: 60 * 60 * 24 * 30, updateAge: 60 * 60 * 24 },   // 30 days, refreshed at most once a day (one D1 row write)
+    // Per-address limit on /api/auth/* (sign-in: 3 in 10 seconds). Counted in each server instance's memory, so it slows a hammering visitor
+    // and costs no database rows; it is not a hard global limit. The address is the one Cloudflare itself writes.
+    rateLimit: { enabled: true },
+    // The library would otherwise read every table's layout on the first request of each fresh server instance. That is processor time and database
+    // calls (50 allowed per request) for a question already answered: a test holds the migration file to the installed library, and src/schema.ts
+    // refuses to serve a database that is behind.
+    advanced: { ipAddress: { ipAddressHeaders: ['cf-connecting-ip'] }, database: { validateSchema: false } },
   };
 }
 
