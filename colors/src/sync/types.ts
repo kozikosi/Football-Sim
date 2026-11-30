@@ -44,7 +44,7 @@ export type Stats = Record<string, unknown>;
 
 // What the chip next to the save status shows. 'failed' mirrors core SaveStatus's failed (retriable says whether we will try again).
 export type SyncStatus =
-  | { kind: 'off'; reason: 'signed-out' | 'never-signed-in' }
+  | { kind: 'off'; reason: 'signed-out' | 'never-signed-in' | 'account-changed' }   // account-changed: another tab moved this browser to another account
   | { kind: 'idle'; lastSyncedAt: number | null }
   | { kind: 'syncing' }
   | { kind: 'failed'; reason: string; retriable: boolean; slot: SlotName | null }
@@ -70,4 +70,6 @@ export interface SyncDeps {
   onRemoved?(slot: SlotName): void;
   /** 0..1, for retry jitter. Default Math.random. */
   random?(): number;
+  /** One piece of work at a time across every tab of this browser. Default: the browser's Web Locks where it has them, else none. */
+  lock?<T>(work: () => Promise<T>): Promise<T>;
 }

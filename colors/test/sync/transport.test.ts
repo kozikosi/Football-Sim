@@ -54,3 +54,16 @@ test('transport: delete, history, restore, stats and shares use the server route
   const revoked = await createFetchTransport(answer({ error: 'gone', message: 'revoked' }, 410)).getShare('old');
   assert.deepEqual(revoked, { ok: false, failure: { type: 'rejected', status: 410, code: 'gone', message: 'revoked' } });
 });
+
+test('transport: a request that gets no answer is given up and can be retried, so it cannot hold the other tabs for ever', async () => {
+  const f = ((_u: string, init: RequestInit) => new Promise((_, no) => { init.signal!.addEventListener('abort', () => no(init.signal!.reason)); })) as unknown as typeof fetch;
+  const alive = setTimeout(() => {}, 5_000);
+  const r = await createFetchTransport(f, '', 20).listSaves();
+  assert.equal(r.ok === false && r.failure.type, 'transient');
+  const half = ((_u: string, init: RequestInit) => Promise.resolve({
+    status: 200, headers: new Headers(), json: () => new Promise((_, no) => { init.signal!.addEventListener('abort', () => no(init.signal!.reason)); }),
+  })) as unknown as typeof fetch;
+  const s = await createFetchTransport(half, '', 20).listSaves();         // the headers arrived, the body never did
+  clearTimeout(alive);
+  assert.equal(s.ok === false && s.failure.type, 'transient');
+});

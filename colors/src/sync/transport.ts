@@ -4,24 +4,28 @@ import type { HistoryEntry, PutRequest, RemoteMeta, SharedSnapshot, ShareLink, S
 
 export const API_VERSION = '1';
 const KEEPALIVE_MAX = 60_000;   // browsers cap keepalive bodies at 64 KB
+export const REQUEST_TIMEOUT_MS = 60_000;   // tabs take turns (sync.ts), so a request must not wait for ever
 
 interface CallOpts<T> { body?: unknown; keepalive?: boolean; on404?: T; parse(json: any): T | undefined }
 
-export function createFetchTransport(fetchFn: typeof fetch, baseUrl = ''): SyncTransport {
+export function createFetchTransport(fetchFn: typeof fetch, baseUrl = '', timeoutMs = REQUEST_TIMEOUT_MS): SyncTransport {
   let expected: string | null = null;
   async function call<T>(method: string, path: string, o: CallOpts<T>): Promise<TResult<T>> {
     const text = o.body === undefined ? undefined : JSON.stringify(o.body);
     let res: Response;
+    const signal = AbortSignal.timeout?.(timeoutMs);   // older browsers have no timeout signal: no limit there
     try {
       const init: RequestInit = { method, credentials: 'same-origin' };
       const headers: Record<string, string> = {};
       if (expected !== null) headers['x-sync-user'] = expected;
       if (text !== undefined) { init.body = text; headers['content-type'] = 'application/json'; if (o.keepalive === true && text.length < KEEPALIVE_MAX) init.keepalive = true; }
       init.headers = headers;
+      if (signal) init.signal = signal;
       res = await fetchFn(baseUrl + path, init);
     } catch (e) { return { ok: false, failure: { type: 'transient', message: e instanceof Error ? e.message : 'network error' } }; }
     let json: any = null;
     try { json = await res.json(); } catch { /* an HTML error page or an empty body */ }
+    if (json === null && signal?.aborted) return { ok: false, failure: { type: 'transient', message: 'the server reply timed out' } };
     const s = res.status;
     const v = res.headers.get('x-api-version');
     if (v !== null && v !== API_VERSION) return { ok: false, failure: { type: 'rejected', status: s, code: 'api-version', message: 'the server speaks api ' + v + ' and this page speaks ' + API_VERSION + '; reload the page' } };

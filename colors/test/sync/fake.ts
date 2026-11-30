@@ -20,6 +20,11 @@ export function memStorage(init: Record<string, string> = {}): StorageModule & {
     entries: async (p) => ({ ok: true, value: [...data.entries()].filter(([k]) => k.startsWith(p)).sort() }),
   };
 }
+/** What the browser's Web Locks give the tabs of one browser: one piece of work at a time, in order of asking. */
+export function tabLock(): <T>(work: () => Promise<T>) => Promise<T> {
+  let tail: Promise<unknown> = Promise.resolve();
+  return <T>(work: () => Promise<T>): Promise<T> => { const p = tail.then(work); tail = p.catch(() => undefined); return p; };
+}
 export class Clock {
   t = T0; private id = 0; timers = new Map<number, { at: number; fn: () => void }>();
   now = (): number => this.t;
@@ -31,7 +36,7 @@ export class Clock {
       const due = [...this.timers.entries()].filter(([, v]) => v.at <= end).sort((a, b) => a[1].at - b[1].at)[0];
       if (!due) break;
       this.timers.delete(due[0]); this.t = Math.max(this.t, due[1].at); due[1].fn();
-      for (let i = 0; i < 20; i++) await Promise.resolve();
+      await new Promise((r) => setImmediate(r));          // a real timer's work finishes before the next one is due
     }
     this.t = end;
   }

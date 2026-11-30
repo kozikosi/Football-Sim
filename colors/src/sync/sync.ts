@@ -15,6 +15,7 @@ export const BACKOFF_BASE_MS = 1_000;
 export const BACKOFF_MAX_MS = 60_000;
 export const ARCHIVE_KEEP = 3;              // local rung-backs per slot, same as the server's
 const SENT_KEEP = 8;                        // unanswered writes remembered per slot
+type Closing = { f: string; base: number | null };   // one write sent while closing: its fingerprint and the server_rev it replaces
 
 type Local = { text: string; env: Envelope } | null | 'unreadable';
 type Decision = 'same' | 'pull' | 'push' | 'fork';
@@ -62,11 +63,24 @@ export interface SyncApi {
   idle(): Promise<void>;
 }
 
+// Web Locks, in a page that has them. Outside a page (tests, tools) there are no other tabs to take turns with.
+function browserLock(name: string): NonNullable<SyncDeps['lock']> {
+  return <T>(work: () => Promise<T>): Promise<T> => {
+    const locks = typeof window === 'undefined' ? undefined : globalThis.navigator?.locks;
+    return locks ? (locks.request(name, () => work()) as Promise<T>) : work();
+  };
+}
+
 export function createSync(deps: SyncDeps): SyncApi {
   const sport = deps.sport ?? 'nfl';
   const slotKey = (s: SlotName): string => sportKey(sport, 'slot:' + s);
   const archPrefix = (s: SlotName): string => sportKey(sport, 'sync-archive:' + s) + ':';
-  let rec: SyncRecord | null = null;
+  // Two notes written outside any turn, one key per slot, so neither can be overwritten by a turn writing the record.
+  const markKey = (s: SlotName): string => sportKey(sport, 'sync-deleted:' + s);   // a delete not yet in the record: the account that made it
+  const closeKey = (s: SlotName): string => sportKey(sport, 'sync-closing:' + s);  // writes sent while closing: the account, fingerprints and bases
+  const lock = deps.lock ?? browserLock(sportKey(sport, 'sync-lock'));
+  let rec: SyncRecord | null = null;             // every tab shares the stored record: re-read at the start of each turn
+  let unsaved = false;                            // the last write of the record failed, so memory is the newest copy
   let userId: string | null = null;
   let pendingUser: string | null = null;          // an account that signed in over another account's saves
   let st: SyncStatus = { kind: 'off', reason: 'never-signed-in' };
@@ -75,34 +89,35 @@ export function createSync(deps: SyncDeps): SyncApi {
   const setStatus = (s: SyncStatus): void => { st = s; for (const l of [...listeners]) l(s); };
   const idleStatus = (): void => setStatus({ kind: 'idle', lastSyncedAt });
 
-  // ---- one serial queue: no two network operations interleave ----
+  // ---- one serial queue per tab, and one turn at a time across tabs: no two network operations interleave ----
   let chain: Promise<unknown> = Promise.resolve();
   let inflight = 0;
   // A sign-in change ends the session: whatever was queued or running for it stops at its next read, write or request.
   let session = 0, running = 0;
   const STALE = Symbol('stale');
-  const newSession = (): void => { session++; queued.clear(); deleting.clear(); };
+  const newSession = (): void => { session++; queued.clear(); };
   const current = (): void => { if (running !== session) throw STALE; };
   // The storage and transport as queued work sees them.
   const fenced = <T extends object>(target: T): T => new Proxy(target, {
     get: (t, k) => { const f = Reflect.get(t, k) as unknown; return typeof f !== 'function' ? f : async (...args: unknown[]) => { current(); const v = await f.apply(t, args); current(); return v; }; },
   });
   const io = fenced(deps.storage), net = fenced(deps.transport);
-  const enqueue = <T>(f: () => Promise<T>, ifStale: T): Promise<T> => {
+  const enqueue = <T>(f: () => Promise<T>, ifStale: T, before: () => Promise<void> = catchUp): Promise<T> => {
     inflight++;
     const mine = session;
-    const run = async (): Promise<T> => {
+    const turn = async (): Promise<T> => {
       if (mine !== session) return ifStale;
       running = mine;
-      try { return await f(); } catch (e) { if (e === STALE) return ifStale; throw e; }
+      try { await before(); return await f(); } catch (e) { if (e === STALE) return ifStale; throw e; }
     };
+    const run = async (): Promise<T> => (mine !== session ? ifStale : lock(turn));
     const p = chain.then(run, run).finally(() => { inflight--; });
     chain = p.catch(() => undefined);
     return p;
   };
   const queued = new Set<SlotName>();             // pushes already waiting: a second notify coalesces into it
   const dirty = new Set<SlotName>();              // saved locally, not yet acknowledged by the server
-  const deleting = new Set<SlotName>();           // deleted by the user, the queued send not yet started: nothing may refill the slot meanwhile
+  const closing = new Set<Promise<void>>();       // sends made outside the queue because the page may be closing
   const debounce = new Map<SlotName, unknown>();
   const retry = new Map<SlotName, { n: number; h: unknown }>();
   const attempts = new Map<SlotName, number>();   // consecutive failures per slot; cleared on success so backoff really doubles
@@ -129,12 +144,40 @@ export function createSync(deps: SyncDeps): SyncApi {
     for (const n of seqs.filter((x) => x <= next - ARCHIVE_KEEP)) await io.remove(archPrefix(slot) + n);
     return { ok: true, value: undefined };
   }
-  const persist = async (to = io): Promise<void> => { if (rec && !(await saveRecord(to, sport, rec))) setStatus({ kind: 'failed', reason: 'could not write the sync record to this browser', retriable: false, slot: null }); };
+  const persist = async (): Promise<boolean> => {
+    if (!rec) return true;
+    const ok = await saveRecord(io, sport, rec);
+    unsaved = !ok;
+    if (!ok) setStatus({ kind: 'failed', reason: 'could not write the sync record to this browser', retriable: false, slot: null });
+    return ok;
+  };
+
+  // ---- what other tabs did ----
+  // The first thing in every turn. A tab whose browser has moved to another account stops; otherwise it takes up the stored record.
+  async function catchUp(): Promise<void> {
+    if (userId === null) return;
+    const stored = await loadRecord(io, sport);
+    if (stored !== null && stored.userId !== userId) { endSession('account-changed'); throw STALE; }
+    if (stored !== null && !unsaved) rec = stored;
+    await takeDeletes();
+  }
+  const isDeleted = async (slot: SlotName): Promise<boolean> => { const r = await io.read(markKey(slot)); return r.ok && r.value !== null && r.value === rec?.userId; };
+  async function applyDelete(slot: SlotName): Promise<void> {
+    if (rec === null) return;
+    delete rec.synced?.[slot];
+    const unanswered = rec.sent?.[slot] !== undefined || (await readClosing(slot)).length > 0;
+    const base = rec.serverRev[slot] ?? (unanswered ? 0 : undefined);
+    if (base !== undefined) (rec.pendingDelete ??= {})[slot] = base;   // never seen on the server: there is nothing of ours to delete
+    await persist();
+  }
+  async function takeDeletes(): Promise<void> {
+    for (const s of SLOT_NAMES) if (await isDeleted(s)) { await applyDelete(s); await io.remove(markKey(s)); }
+  }
 
   // ---- failure policy: network/5xx retry with backoff, paused waits for Retry-After, other 4xx stop and surface ----
   function onFailure(f: Failure, slot: SlotName | null): 'retry' | 'stop' {
     switch (f.type) {
-      case 'unauthenticated': userId = null; setStatus({ kind: 'off', reason: 'signed-out' }); return 'stop';
+      case 'unauthenticated': endSession('signed-out'); return 'stop';              // nothing more is read, written or sent for it
       case 'paused': pausedUntil = deps.now() + f.retryAfterSec * 1000; setStatus({ kind: 'paused', untilMs: pausedUntil }); schedulePull(f.retryAfterSec * 1000); return 'stop';
       case 'transient': setStatus({ kind: 'failed', reason: f.message, retriable: true, slot }); if (slot) scheduleRetry(slot, f.retryAfterSec === undefined ? undefined : f.retryAfterSec * 1000); else schedulePull(f.retryAfterSec === undefined ? backoff(++pullFails) : f.retryAfterSec * 1000); return 'retry';
       case 'rejected': setStatus(f.code === 'newer-schema' && slot ? { kind: 'newer-schema', slot } : { kind: 'failed', reason: f.message, retriable: false, slot }); return 'stop';
@@ -158,11 +201,11 @@ export function createSync(deps: SyncDeps): SyncApi {
   }
 
   // ---- push ----
-  function requestPush(slot: SlotName, keepalive = false): Promise<void> {
-    if (userId === null || rec === null || pendingUser !== null) return Promise.resolve();
+  function requestPush(slot: SlotName): Promise<void> {
+    if (userId === null || pendingUser !== null) return Promise.resolve();
     if (queued.has(slot)) return Promise.resolve();
     queued.add(slot);
-    return enqueue(async () => { queued.delete(slot); await pushSlot(slot, keepalive); }, undefined);
+    return enqueue(async () => { queued.delete(slot); await pushSlot(slot); }, undefined);
   }
   // ---- what the record remembers per slot ----
   function noteSynced(slot: SlotName, env: { saveId: string; saveRevision: number; savedAt: string }): void {
@@ -172,20 +215,51 @@ export function createSync(deps: SyncDeps): SyncApi {
     delete rec.sent?.[slot];
   }
   // Remembered before every write, so a copy whose reply was lost is still recognised as ours.
+  function addSent(to: SyncRecord, slot: SlotName, f: string): boolean {
+    const list = (to.sent ??= {})[slot] ?? [];
+    if (list.includes(f)) return false;
+    to.sent[slot] = [...list, f].slice(-SENT_KEEP); return true;
+  }
   async function noteSent(slot: SlotName, env: { saveId: string; saveRevision: number; savedAt: string }): Promise<void> {
-    if (rec === null) return;
-    const f = fingerprint(env), list = (rec.sent ??= {})[slot] ?? [];
-    if (!list.includes(f)) { rec.sent[slot] = [...list, f].slice(-SENT_KEEP); await persist(); }
+    if (rec !== null && addSent(rec, slot, fingerprint(env))) await persist();
+  }
+  // ---- writes sent while closing ----
+  function parseClosing(text: string | null): { userId: string; sent: Closing[] } | null {
+    try {
+      const j = JSON.parse(text ?? '');
+      const ok = (c: any): c is Closing => typeof c?.f === 'string' && (c.base === null || Number.isInteger(c.base));
+      return typeof j?.userId === 'string' && Array.isArray(j.sent) ? { userId: j.userId, sent: j.sent.filter(ok) } : null;
+    } catch { return null; }
+  }
+  // This account's closing sends for a slot that are not yet accounted for.
+  async function readClosing(slot: SlotName): Promise<Closing[]> {
+    const r = await io.read(closeKey(slot)), note = r.ok ? parseClosing(r.value) : null;
+    return note !== null && note.userId === rec?.userId ? note.sent : [];
+  }
+  async function writeClosing(slot: SlotName, sent: Closing[]): Promise<void> {
+    if (sent.length === 0) await io.remove(closeKey(slot));
+    else if (rec) await io.write(closeKey(slot), JSON.stringify({ userId: rec.userId, sent }));
+  }
+  // Takes only these entries out of the note as it is now: another closing send may have added to it meanwhile.
+  async function dropClosing(slot: SlotName, gone: Closing[]): Promise<void> {
+    if (gone.length === 0) return;
+    await writeClosing(slot, (await readClosing(slot)).filter((c) => !gone.some((g) => g.f === c.f && g.base === c.base)));
   }
   // If the server holds something this device sent, the unanswered write did land.
   async function settle(slot: SlotName, row: RemoteMeta | null | undefined): Promise<void> {
-    const sent = rec?.sent?.[slot];
-    if (rec === null || sent === undefined) return;
-    if (row && !row.deleted && sent.includes(fingerprint(row))) {
-      rec.serverRev[slot] = row.serverRev; (rec.synced ??= {})[slot] = fingerprint(row);
-      if (rec.pendingDelete?.[slot] !== undefined) rec.pendingDelete[slot] = row.serverRev;
+    if (rec === null) return;
+    const sent = rec.sent?.[slot], closing = await readClosing(slot);
+    if (sent === undefined && closing.length === 0) return;
+    const f = row && !row.deleted ? fingerprint(row) : null;
+    const landed = f !== null && ((sent?.includes(f) ?? false) || closing.some((c) => c.f === f));
+    if (landed) {
+      rec.serverRev[slot] = row!.serverRev; (rec.synced ??= {})[slot] = f!;
+      if (rec.pendingDelete?.[slot] !== undefined) rec.pendingDelete[slot] = row!.serverRev;
     } else if (rec.pendingDelete?.[slot] === 0) delete rec.pendingDelete[slot];
-    delete rec.sent![slot]; await persist();
+    delete rec.sent?.[slot]; await persist();
+    // A closing send may still be on its way, even a second copy of what just landed. It is spent once the server has moved past the base it
+    // was sent with.
+    await dropClosing(slot, closing.filter((c) => (c.base ?? 0) < (row?.serverRev ?? 0)));
   }
   const unchanged = (slot: SlotName, env: Envelope): boolean => rec?.synced?.[slot] === fingerprint(env);
   const movedOnServer = (slot: SlotName, serverRev: number): boolean => rec?.serverRev[slot] !== undefined && serverRev > rec.serverRev[slot]!;
@@ -198,7 +272,7 @@ export function createSync(deps: SyncDeps): SyncApi {
   }
   const stillHolds = async (slot: SlotName, text: string | null): Promise<boolean> => { const r = await io.read(slotKey(slot)); return r.ok && r.value === text; };
 
-  async function pushSlot(slot: SlotName, keepalive = false): Promise<void> {
+  async function pushSlot(slot: SlotName): Promise<void> {
     if (userId === null || rec === null) return;
     const local = await readLocal(slot);              // the latest bytes at the moment of the push: coalescing
     if (local === 'unreadable' || (await isHeld(slot, local))) { dirty.delete(slot); return; }
@@ -206,7 +280,7 @@ export function createSync(deps: SyncDeps): SyncApi {
     if (deps.now() < pausedUntil) { setStatus({ kind: 'paused', untilMs: pausedUntil }); return; }
     setStatus({ kind: 'syncing' });
     await noteSent(slot, local.env);
-    const r = await net.putSave(sport, slot, { envelope: JSON.parse(local.text), base: rec.serverRev[slot] ?? null, deviceId: rec.deviceId }, { keepalive });
+    const r = await net.putSave(sport, slot, { envelope: JSON.parse(local.text), base: rec.serverRev[slot] ?? null, deviceId: rec.deviceId });
     if (r.ok) {
       rec.serverRev[slot] = r.value.serverRev; noteSynced(slot, local.env); dirty.delete(slot); retry.delete(slot); attempts.delete(slot); await persist();
       lastSyncedAt = deps.now(); if (st.kind !== 'failed' || st.slot === slot || st.slot === null) idleStatus();
@@ -220,7 +294,7 @@ export function createSync(deps: SyncDeps): SyncApi {
     if (userId === null || rec === null || rec.pendingDelete?.[slot] === undefined) return;
     if (deps.now() < pausedUntil) { setStatus({ kind: 'paused', untilMs: pausedUntil }); return; }
     setStatus({ kind: 'syncing' });
-    if (rec.sent?.[slot] !== undefined) {                // an unanswered write may be what we are deleting: look first
+    if (rec.sent?.[slot] !== undefined || (await readClosing(slot)).length > 0) {     // an unanswered write may be what we are deleting: look first
       const l = await net.listSaves();
       if (!l.ok) { onFailure(l.failure, slot); return; }
       await settle(slot, l.value.find((x) => x.sport === sport && x.slot === slot));
@@ -230,6 +304,8 @@ export function createSync(deps: SyncDeps): SyncApi {
     const r = await net.deleteSave(sport, slot, base);
     if (!r.ok && r.failure.type !== 'conflict') { onFailure(r.failure, slot); return; }
     const theirs = !r.ok && r.failure.type === 'conflict' ? r.failure.current : null;
+    // Our own closing send landing late is not another device's save: take its server_rev and delete that.
+    if (theirs && !theirs.deleted && (await readClosing(slot)).some((c) => c.f === fingerprint(theirs))) { await settle(slot, theirs); await pushDelete(slot); return; }
     delete rec.pendingDelete![slot]; retry.delete(slot); attempts.delete(slot);
     if (theirs && !theirs.deleted) { await persist(); await resolveConflict(slot); return; }
     if (r.ok) rec.serverRev[slot] = r.value.serverRev; else if (theirs) rec.serverRev[slot] = theirs.serverRev; else delete rec.serverRev[slot];
@@ -254,7 +330,7 @@ export function createSync(deps: SyncDeps): SyncApi {
     const live = row && !row.deleted ? row : null;
     const local = await readLocal(slot);
     if (local === 'unreadable' || (await isHeld(slot, local))) return 'done';           // never overwrite what we cannot read, or sync another account's save
-    if (deleting.has(slot)) return 'done';
+    if (await isDeleted(slot)) return 'done';                                            // deleted during this turn: nothing may refill the slot
     await settle(slot, row);
     const pending = rec.pendingDelete?.[slot];
     if (pending !== undefined) {
@@ -359,7 +435,7 @@ export function createSync(deps: SyncDeps): SyncApi {
   // The end of a whole round that got through: report it, and start the next failure from the shortest wait.
   function settled(): void { if (st.kind === 'syncing') idleStatus(); if (st.kind === 'idle') pullFails = 0; }
   async function pullAll(): Promise<void> {
-    if (userId === null || rec === null || pendingUser !== null) return;
+    if (userId === null || pendingUser !== null) return;
     await enqueue(async () => {
       if (userId === null) return;
       if (deps.now() < pausedUntil) { setStatus({ kind: 'paused', untilMs: pausedUntil }); return; }
@@ -394,26 +470,79 @@ export function createSync(deps: SyncDeps): SyncApi {
     }
   }
 
+  // ---- sending while the page may be closing ----
+  // Outside the queue and the lock, because a closing page gets no later turn: a request made from behind a lock is never sent.
+  async function sendOnClose(slot: SlotName): Promise<void> {
+    const uid = userId, mine = session;
+    const stored = (await loadRecord(deps.storage, sport)) ?? rec;
+    const local = await readLocal(slot, deps.storage);
+    if (uid === null || session !== mine) return;
+    // Anything but a plain send (another account, a hold, a delete, a pause) takes the usual road.
+    if (stored === null || stored.userId !== uid || local === null || local === 'unreadable' || stored.held?.[slot] === local.env.saveId || deps.now() < pausedUntil) return requestPush(slot);
+    const f = fingerprint(local.env);
+    const base = stored.serverRev[slot] ?? null;
+    const before = await deps.storage.read(closeKey(slot)), note = before.ok ? parseClosing(before.value) : null;
+    const earlier = note?.userId === uid ? note.sent.filter((c) => c.f !== f) : [];
+    await deps.storage.write(closeKey(slot), JSON.stringify({ userId: uid, sent: [...earlier, { f, base }].slice(-SENT_KEEP) }));
+    const r = await deps.transport.putSave(sport, slot, { envelope: JSON.parse(local.text), base, deviceId: stored.deviceId }, { keepalive: true });
+    if (session !== mine) return;                           // the account changed meanwhile: this reply is not for it
+    if (!r.ok) return requestPush(slot);                    // only reached if the page lived on
+    void enqueue(async () => {
+      if (rec === null || (rec.serverRev[slot] ?? 0) >= r.value.serverRev) return;
+      rec.serverRev[slot] = r.value.serverRev; (rec.synced ??= {})[slot] = f;
+      if (rec.pendingDelete?.[slot] !== undefined) rec.pendingDelete[slot] = r.value.serverRev;
+      retry.delete(slot); attempts.delete(slot);
+      await persist();
+      await dropClosing(slot, [{ f, base }]);
+      if (await stillHolds(slot, local.text)) dirty.delete(slot);
+      lastSyncedAt = deps.now(); if (st.kind !== 'failed' || st.slot === slot) idleStatus();
+    }, undefined);
+  }
+
   // ---- public surface ----
-  async function startSession(uid: string, only: SlotName[] | null): Promise<SignInResult> {
-    if (rec === null) rec = { version: 1, userId: uid, deviceId: deps.newId(), serverRev: {}, runsSent: [] };
-    else if (rec.userId !== uid) {
-      // An explicit adopt. The old account's revs mean nothing to the new one, and every save not listed is held back from it.
-      const held: Partial<Record<SlotName, string>> = {};
-      for (const s of SLOT_NAMES) { if (only?.includes(s)) continue; const l = await readLocal(s, deps.storage); if (l !== null && l !== 'unreadable') held[s] = l.env.saveId; }
-      rec = { version: 1, userId: uid, deviceId: rec.deviceId, serverRev: {}, runsSent: [], held };
-    }
+  function endSession(reason: 'signed-out' | 'account-changed'): void {
+    newSession(); userId = null; pendingUser = null; dirty.clear();
+    for (const h of debounce.values()) deps.clearTimer(h); debounce.clear();
+    for (const r of retry.values()) deps.clearTimer(r.h); retry.clear(); attempts.clear(); pullFails = 0;
+    if (pullTimer !== null) { deps.clearTimer(pullTimer); pullTimer = null; }
+    setStatus({ kind: 'off', reason });
+  }
+  // Saves of another account are in this browser: never merged silently ("These saves belong to another account on this device.").
+  function askAccount(uid: string, deviceUserId: string): SignInResult {
+    if (userId !== null) newSession();                       // anything still queued for the old sign-in stops
+    pendingUser = uid; userId = null;
+    setStatus({ kind: 'needs-account-choice' });
+    return { kind: 'needs-account-choice', deviceUserId };
+  }
+  function startSession(uid: string, only: SlotName[] | null): Promise<SignInResult> {
     userId = uid; pendingUser = null;
     deps.transport.expectUser?.(uid);
-    await persist(deps.storage);
     return enqueue<SignInResult>(async () => {
+      // The record is settled inside this tab's turn, from what is stored now: another tab may have written it since sign-in was asked for.
+      const stored = await loadRecord(io, sport);
+      if (stored !== null && stored.userId !== uid && only === null) return askAccount(uid, stored.userId);
+      unsaved = false;
+      if (stored !== null && stored.userId === uid) rec = stored;
+      else if (only === null) rec = { version: 1, userId: uid, deviceId: deps.newId(), serverRev: {}, runsSent: [] };
+      else {
+        // An explicit adopt. The old account's revs mean nothing to the new one, and every save not listed is held back from it.
+        const held: Partial<Record<SlotName, string>> = {};
+        for (const s of SLOT_NAMES) { if (only.includes(s)) continue; const l = await readLocal(s); if (l !== null && l !== 'unreadable') held[s] = l.env.saveId; }
+        rec = { version: 1, userId: uid, deviceId: stored?.deviceId ?? deps.newId(), serverRev: {}, runsSent: [], held };
+      }
+      if (!(await persist()) && stored !== null && stored.userId !== uid) {      // unrecorded, the old account's holds would be lost
+        const reason = 'could not record the change of account in this browser';
+        userId = null; setStatus({ kind: 'failed', reason, retriable: false, slot: null });
+        return { kind: 'failed', reason };
+      }
+      await takeDeletes();
       setStatus({ kind: 'syncing' });
       const ok = await reconcileAll();
       if (!ok) return { kind: 'failed' as const, reason: st.kind === 'failed' ? st.reason : st.kind === 'paused' ? 'sync is paused' : 'sign-in sync failed' };
       await sendRuns();
       settled();
       return st.kind === 'failed' ? { kind: 'failed' as const, reason: st.reason } : { kind: 'ok' as const };
-    }, { kind: 'failed', reason: 'the account changed while signing in' });
+    }, { kind: 'failed', reason: 'the account changed while signing in' }, async () => {});
   }
 
   // ---- calls the user asks for (history, restore, stats, shares): they answer with a Result instead of retrying later ----
@@ -458,12 +587,8 @@ export function createSync(deps: SyncDeps): SyncApi {
   return {
     async signIn(uid) {
       if (uid !== userId) { newSession(); userId = null; }
-      rec = await loadRecord(deps.storage, sport);
-      if (rec !== null && rec.userId !== uid) {
-        pendingUser = uid; userId = null;
-        setStatus({ kind: 'needs-account-choice' });
-        return { kind: 'needs-account-choice', deviceUserId: rec.userId };   // never merge silently: "These saves belong to another account on this device."
-      }
+      const stored = await loadRecord(deps.storage, sport);            // asked at once, without waiting for another tab's turn
+      if (stored !== null && stored.userId !== uid) return askAccount(uid, stored.userId);
       return startSession(uid, null);
     },
     async resolveAccountSwitch(choice) {
@@ -472,13 +597,7 @@ export function createSync(deps: SyncDeps): SyncApi {
       if (choice.action === 'keep-separate') { pendingUser = null; userId = null; setStatus({ kind: 'off', reason: 'signed-out' }); return { kind: 'ok' }; }   // local untouched; this account does not sync on this device
       return startSession(uid, choice.slots);
     },
-    signOut() {   // local saves and the sync record stay (contract section 9)
-      newSession(); userId = null; pendingUser = null; dirty.clear();
-      for (const h of debounce.values()) deps.clearTimer(h); debounce.clear();
-      for (const r of retry.values()) deps.clearTimer(r.h); retry.clear(); attempts.clear(); pullFails = 0;
-      if (pullTimer !== null) { deps.clearTimer(pullTimer); pullTimer = null; }
-      setStatus({ kind: 'off', reason: 'signed-out' });
-    },
+    signOut() { endSession('signed-out'); },   // local saves and the sync record stay (contract section 9)
     notifySaved(slot, reason) {
       if (userId === null) return;
       dirty.add(slot);
@@ -491,18 +610,15 @@ export function createSync(deps: SyncDeps): SyncApi {
       void requestPush(slot).then(() => (reason === 'elimination' && userId !== null ? enqueue(sendRuns, undefined) : undefined));
     },
     notifyDeleted(slot) {
-      if (userId === null || rec === null || pendingUser !== null) return;   // never recorded for an account that is not the one signed in
+      if (userId === null || pendingUser !== null) return;   // never recorded for an account that is not the one signed in
       dirty.delete(slot);
       const h = debounce.get(slot); if (h !== undefined) { deps.clearTimer(h); debounce.delete(slot); }
       const t = retry.get(slot); if (t) { deps.clearTimer(t.h); retry.delete(slot); }
-      attempts.delete(slot); deleting.add(slot);
+      attempts.delete(slot);
+      // Noted at once, outside the queue and the lock: whichever tab next has a turn reads it before touching the slot, even if this one closes first.
+      const marked = deps.storage.write(markKey(slot), userId);
       void enqueue(async () => {                          // after any push already running, so the base is the newest one we wrote
-        deleting.delete(slot);
-        if (userId === null || rec === null) return;
-        delete rec.synced?.[slot];
-        const base = rec.serverRev[slot] ?? (rec.sent?.[slot] !== undefined ? 0 : undefined);
-        if (base !== undefined) (rec.pendingDelete ??= {})[slot] = base;   // never seen on the server: there is nothing of ours to delete
-        await persist();
+        if (!(await marked).ok) await applyDelete(slot);
         await pushSlot(slot);
       }, undefined);
     },
@@ -535,7 +651,11 @@ export function createSync(deps: SyncDeps): SyncApi {
       if (userId === null) return;
       for (const h of debounce.values()) deps.clearTimer(h);
       debounce.clear();
-      for (const s of [...dirty]) void requestPush(s, true);
+      for (const s of [...dirty]) {
+        inflight++;
+        const p: Promise<void> = sendOnClose(s).finally(() => { inflight--; closing.delete(p); });
+        closing.add(p);
+      }
     },
     onVisible(hiddenForMs) { if (userId !== null && hiddenForMs >= FOCUS_PULL_AFTER_MS) void pullAll(); },
     onOnline() {
@@ -554,6 +674,6 @@ export function createSync(deps: SyncDeps): SyncApi {
       for (const [key, text] of e.value) { try { const p = parseEnvelope(JSON.parse(text)); if (p.ok) out.push({ key, env: p.value, n: Number(key.slice(archPrefix(slot).length)) }); } catch { /* skip */ } }
       return out.sort((a, b) => b.n - a.n).map(({ key, env }) => ({ key, env }));
     },
-    async idle() { for (let i = 0; i < 5; i++) await Promise.resolve(); while (inflight > 0) { await chain; await Promise.resolve(); } },
+    async idle() { for (let i = 0; i < 5; i++) await Promise.resolve(); while (inflight > 0) { await Promise.all([chain, ...closing]); await Promise.resolve(); } },
   };
 }
