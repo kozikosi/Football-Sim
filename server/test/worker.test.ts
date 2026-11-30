@@ -62,3 +62,18 @@ test('the first signed-in request on a fresh server does not stop to read the ta
   assert.deepEqual(asked.filter((q) => /pragma|sqlite_(master|schema)/i.test(q)), []);
   assert.ok(asked.length <= 4, asked.length + ' queries:\n' + asked.join('\n'));   // migration record, session, user, save list
 });
+
+// Between the first deploy and the step that sets the secrets, the library would fall back to a secret that is printed in its public source.
+test('with no session secret, or a short one, nobody is signed in and the reply says the server is not set up', async (t) => {
+  const logged = t.mock.method(console, 'error', () => {});
+  const db = await memoryD1();
+  for (const BETTER_AUTH_SECRET of [undefined, '', 'too-short', 'better-auth-secret-12345678901234567890']) {
+    const env = { DB: db, BASE_URL: ORIGIN, BETTER_AUTH_SECRET: BETTER_AUTH_SECRET as string, GITHUB_CLIENT_ID: 'g', GITHUB_CLIENT_SECRET: 's' };
+    for (const [method, path, body] of [['GET', '/api/saves', undefined], ['GET', '/api/auth/get-session', undefined], ['POST', '/api/auth/sign-in/social', '{"provider":"github"}']] as const) {
+      const r = await worker.fetch(new Request(ORIGIN + path, { method, headers: { origin: ORIGIN, 'content-type': 'application/json' }, body }), env);
+      assert.deepEqual([r.status, ((await r.json()) as any).error, r.headers.get('retry-after')], [503, 'not-configured', '60'], method + ' ' + path + ' with ' + BETTER_AUTH_SECRET);
+    }
+    assert.equal((await worker.fetch(new Request(ORIGIN + '/api/health'), env)).status, 200, 'the health check still answers');
+  }
+  assert.ok(logged.mock.calls.some((c) => c.arguments.join(' ').includes('BETTER_AUTH_SECRET')), 'the log names what is missing');
+});

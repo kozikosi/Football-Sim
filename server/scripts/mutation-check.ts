@@ -39,6 +39,8 @@ const MUTANTS: M[] = [
   { name: 'table layout read on every fresh server', file: 'src/auth.ts', from: 'validateSchema: false', to: 'validateSchema: true' },
   { name: 'server errors are not logged', file: 'src/api.ts', from: "console.error('server error on '", to: "void ('server error on '" },
   { name: 'a shared link secret is logged', file: 'src/api.ts', from: "'$1…'", to: "'$&'" },
+  { name: 'a server with no secret signs people in with the library default', file: 'src/auth.ts', from: '  requireSecret(env);\n', to: '' },
+  { name: 'the published default secret is accepted', file: 'src/auth.ts', from: ' || s === PUBLIC_DEFAULT', to: '' },
 ];
 
 const orig = new Map<string, string>();

@@ -59,8 +59,12 @@ export async function handle(req: Request, env: Env, auth: Auth, now: Date = new
 }
 // What the server log says a failed request was. A shared link carries its secret in the address, so that part is left out.
 const named = (req: Request): string => req.method + ' ' + new URL(req.url).pathname.replace(/^(\/api\/share\/).+/, '$1…');
-function failure(e: unknown, now: Date, req?: Request): Response {
+export function failure(e: unknown, now: Date, req?: Request): Response {
   if (isFreeLimit(e)) return reply(503, { error: 'sync-paused', message: 'sync is paused until midnight UTC; keep playing, your saves are on this device' }, { 'retry-after': String(secondsToMidnightUtc(now)) });
+  if (e instanceof Error && e.name === 'NotConfigured') {
+    console.error('server not set up: ' + e.message);
+    return reply(503, { error: 'not-configured', message: 'sign-in is not set up on this server yet; your saves are on this device' }, { 'retry-after': '60' });
+  }
   console.error('server error on ' + (req ? named(req) : 'a sign-in route') + ':', e instanceof Error ? (e.stack ?? e.message) + (e.cause instanceof Error ? ' | cause: ' + e.cause.message : '') : e);
   return err(500, 'internal', 'unexpected error');
 }
