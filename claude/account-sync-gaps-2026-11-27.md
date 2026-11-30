@@ -54,4 +54,4 @@ The second account does not sync on this device. Local saves and the sync record
 - After the 30-day purge, a long-offline device pushes a deleted save back.
 - Server history keeps 3 copies per slot; older ones drop.
 - No client method for `DELETE /api/account`.
-- U: two tabs open at once, a real browser, real Cloudflare, Better Auth.
+- U: two tabs open at once, a real browser, real Cloudflare, Better Auth. (Two tabs: broken, then fixed 30 Nov, `claude/account-sync-tabs-2026-11-30.md`.)
