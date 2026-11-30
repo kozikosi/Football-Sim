@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { memoryD1 } from './sqlite-d1.ts';
 import { purgeExpired } from '../src/store.ts';
+import { authFor } from '../src/auth.ts';
 import { call, draftEnv } from './helpers.ts';
 
 const DAY = 86400000;
@@ -36,4 +37,23 @@ test('purge removes share links expired or revoked 30+ days ago, and keeps live 
   await ins('live', '2027-03-01T00:00:00Z', null);
   assert.equal((await purgeExpired(db, new Date('2026-12-31T00:00:00Z'))).shares, 2);
   assert.deepEqual((await db.all('SELECT id FROM shares ORDER BY id')).map((r: any) => r.id), ['live', 'recent-expired']);
+});
+
+// A session record holds the visitor's address and browser name. Nothing else removes one whose owner never comes back.
+test('purge removes sign-in records once they have expired, as the sign-in library writes them, and keeps current ones', async () => {
+  const db = await memoryD1();
+  const auth = await authFor({ DB: db, BASE_URL: 'https://play.76pancakes.workers.dev', BETTER_AUTH_SECRET: 'purge-test-' + 'p4$Wm8&tRz2!'.repeat(4), GITHUB_CLIENT_ID: 'g', GITHUB_CLIENT_SECRET: 's' });
+  const { internalAdapter } = await auth.$context;
+  await db.run('INSERT INTO "user" VALUES (\'u\', \'u\', \'u@example.com\', 1, NULL, ?, ?)', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z');
+  const start = Date.now();
+  await internalAdapter.createSession('u');                                                                                  // lasts 30 days
+  await internalAdapter.createVerificationValue({ identifier: 'abandoned-sign-in', value: '{}', expiresAt: new Date(start + 600000) });   // lasts 10 minutes
+  const count = async () => [(await db.get('SELECT COUNT(*) n FROM "session"')).n, (await db.get('SELECT COUNT(*) n FROM "verification"')).n];
+  await purgeExpired(db, new Date(start));
+  assert.deepEqual(await count(), [1, 1], 'neither has expired');
+  await purgeExpired(db, new Date(start + DAY));
+  assert.deepEqual(await count(), [1, 0], 'the abandoned sign-in is over; the session is not');
+  await purgeExpired(db, new Date(start + 31 * DAY));
+  assert.deepEqual(await count(), [0, 0]);
+  assert.equal((await db.get('SELECT COUNT(*) n FROM "user"')).n, 1, 'the account itself stays');
 });
