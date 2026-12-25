@@ -55,3 +55,23 @@ Tests: `server/test/cpu.test.ts` (written first, failed, then passed) and 3 new 
 | Save written by a newer build | 426, nothing stored (V) |
 | Old tab asks for a build file a rollback removed | local runtime answers **200 with the front page**, not 404 (V, local). Production behaviour U. The colors build fetches one such file, the hashed pools JSON (V). Check on the rehearsal rollback |
 | Rollback itself, stale tab | U, real deploy only |
+
+## Added 30 Nov: server fixes before the trial, and a practice run of the checklist
+
+All in `server/` (`4bb4ba6c9`, `1f3241cba`, `d8fd72294`). Each has a test that failed first and at least one deliberate breakage.
+
+| Found | Fixed |
+|---|---|
+| No session secret (before checklist step 10, or if skipped): the sign-in library signed with a default printed in its public source | 503 `not-configured` until a secret of 32+ characters is set; health still answers. Both cases checked in `wrangler dev` |
+| A team named `__proto__` altered built-in objects in the statistics reply | statistics built without writing to those names |
+| Daily database limit reached inside sign-in: plain 500 | 503 `sync-paused` |
+| Sending 25+ new seasons used more than the Free plan's 50 database calls ([limits](https://developers.cloudflare.com/d1/platform/limits/)) | one batch |
+| Sign-in rate limit depended on a Node setting | always on, keyed by `cf-connecting-ip`, 3 per 10 s; counted in each running server instance, so approximate (I) |
+| First request on each fresh server read the table layout | off; our migration record already guards it |
+| Server errors not logged | logged, share secrets cut out; `observability` on |
+| Expired sign-in records (IP address, browser name) never removed | daily cleanup removes them |
+
+Local processor time, medians of 9 alternating runs, before to after `4bb4ba6c9`, ms: 25 new seasons 29.6 to 11.4; statistics over 2000 runs 12.5 to 7.3; save upload, list and download unchanged within noise. First request on a fresh server, 8 runs: 29.5 to 23.1.
+
+Practice run (Node 22.23.5, fresh clone at `4bb4ba6c9`): `npm ci` both packages, checklist step 6 (1921 players, tree stays clean), local migrations, `wrangler dev` with the committed config. Server bundle 1819 KiB unminified (my measure), limit 64 MiB ([limits](https://developers.cloudflare.com/workers/platform/limits/#worker-size)). Node 24 untested.
+

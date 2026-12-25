@@ -1,6 +1,6 @@
 # Cloudflare setup: your checklist (Owner)
 
-Written 27 Nov 2026 (T5), updated 29 Nov (check page). **Nothing has been created, connected or deployed.** Labels: V checked here, R reported, I inferred, U unknown.
+Written 27 Nov 2026 (T5), updated 30 Nov (practice run, server fixes). **Nothing has been created, connected or deployed.** Labels: V checked here, R reported, I inferred, U unknown.
 Local results behind this: `claude/cloudflare-local-rehearsal-2026-11-27.md`.
 
 **Rules for every step:** never paste a password, secret or token into a chat, a file or a commit. When you paste command output back to me, delete any line showing an account ID or your email.
@@ -28,9 +28,16 @@ Before you agree, two facts about the rehearsal:
 - It runs the colors build, whose page title still says `20-0` and which has no sign-in button (V). For the rehearsal there is a temporary check page at `/rehearsal/` with the sign-in button and the save tests. It passes the local trial (V); real GitHub sign-in is untested until the rehearsal (U).
 - The check page is public too. Anyone who finds it and signs in with GitHub gets their own account and sees only their own saves.
 
+What the server will hold about a visitor (a privacy note on the site should say so before launch):
+- On sign-in: the name, email address and picture from GitHub, and GitHub's access token (encrypted). Their saves, once sent.
+- For each sign-in: the visitor's IP address and browser name (V, the sign-in library). Removed at sign-out, on account deletion, or by the daily cleanup after the session expires (30 days after it was last renewed).
+- Cloudflare's server log, which I switched on so processor time can be read: it lists requests, share-link addresses included. Only you can read it. Free plan from 1 Dec: kept 7 days, collection stops at 0.5 GB a day, no charge (V, [pricing](https://developers.cloudflare.com/observability/pricing/)).
+
 ## Part C. Commands (on your computer)
 
-Needed: Git, the current Node 22 (22.18 or newer), and a copy of the private repo. Run from the repo folder, one line at a time. The build, data and check-page lines in step 6 were dry-run here (V); `git pull` and `npm ci` were not, and no Cloudflare command has been run against a real account (U).
+Needed: Git, **Node 24** (LTS) or newer, and a copy of the private repo. Run from the repo folder, one line at a time.
+
+Practice run here, 30 Nov, from a fresh copy (V): `npm ci` in both folders, all of step 6, step 7 against a local database, and the server started locally with the committed settings. Not run: `git pull`, `login`, `d1 create`, `deploy`, `secret put`, anything remote (U). It used Node 22.23.5: the game package asks for 24 or newer, so 22 warns (it still built), and 24 itself is untested here (U).
 
 4. ```
    git switch architect/engine-and-seats
@@ -67,6 +74,7 @@ Needed: Git, the current Node 22 (22.18 or newer), and a copy of the private rep
    npx wrangler@4.168.0 deploy
    ```
    If it refuses because of `ratelimits`, send me the message; I take that line out and you run it again. **Send me:** the address and version ID it prints.
+   Until step 10 is done, the pages load but sign-in and saves answer "sign-in is not set up on this server yet". That is intended.
 9. Make the session secret. Copy the line this prints, paste it only at the prompt in step 10, and store it nowhere else (a new one later signs everyone out):
    ```
    node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
@@ -77,6 +85,7 @@ Needed: Git, the current Node 22 (22.18 or newer), and a copy of the private rep
     npx wrangler@4.168.0 secret put GITHUB_CLIENT_ID
     npx wrangler@4.168.0 secret put GITHUB_CLIENT_SECRET
     ```
+    The session secret must be at least 32 characters (step 9 gives 44). If "not set up" remains after all three, redo step 9 and the first command.
 
 I probably cannot run these for you: this cloud workspace has no Cloudflare login and its network is limited (I; not tested, because nothing may connect to Cloudflare before "go").
 
@@ -86,22 +95,23 @@ Open `https://play.<subdomain>.workers.dev/rehearsal/` on your computer and your
 
 | # | Do | Pass |
 |---|---|---|
-| 1 | Open the check page (the site checks run by themselves) | three PASS lines: server and database `0002_better_auth.sql`, request without sign-in refused, player data loads. The fourth line is INFO. A FAIL about player data means step 6 was skipped |
+| 1 | Open the check page (the site checks run by themselves) | three PASS lines: server and database `0002_better_auth.sql`, request without sign-in refused, player data loads. The fourth line is INFO. A FAIL about player data means step 6 was skipped; a sign-in line answered with 503 `not-configured` means step 10 is not done |
 | 2 | Open the game itself (the address without `/rehearsal/`) on your phone | it loads and plays |
-| 3 | **Sign in with GitHub** on both devices, **Send** on one, **Receive** on the other | the same 4-digit code |
-| 4 | **Run processor-time test**, then dashboard → the `play` Worker → *Metrics* | every request succeeds. Read CPU time and the "Exceeded CPU Time Limits" error count; the graph may take a few minutes (U). **This is the open risk** (below) |
+| 3 | **Sign in with GitHub** on both devices, **Send** on one, **Receive** on the other | the same 4-digit code. "Too many requests" at sign-in: wait 10 seconds (3 tries per 10 seconds from one address) |
+| 4 | **Run processor-time test**, then dashboard → the `play` Worker → *Metrics* | every request succeeds. Read CPU time and the "Exceeded CPU Time Limits" error count; the Worker's logs show the CPU time of each request. The graph may take a few minutes (U). **This is the open risk** (below) |
 | 5 | Wait a minute, **Test the rate limit** | PASS: a limit is applied. INFO "no limit": it is off or not offered on your plan; tell me |
 | 6 | With me: deploy a second throwaway build, then `npx wrangler@4.168.0 rollback` | record what the dashboard and a tab left open did |
 | 7 | **Delete my test data**, then **Delete everything** | PASS: account and saves deleted |
 
 ## The open risk: processor time
 
-The free plan allows **10 ms of processor time per request** (V, [Cloudflare limits](https://developers.cloudflare.com/workers/platform/limits/)). On this test machine a save of about 90K characters costs about 10 ms to upload, and one near the 256 KB maximum about 12 to 18 ms (V, local; Cloudflare's machines differ, so U). Cloudflare tolerates occasional overruns but stops a Worker that overruns consistently (V, same page). Only check 4 can answer this.
+The free plan allows **10 ms of processor time per request** (V, [Cloudflare limits](https://developers.cloudflare.com/workers/platform/limits/)). On this test machine (repeated runs, which vary): a save of about 90K characters costs 9 to 17 ms to upload and 8 to 10 ms to download; one near the 256 KB maximum 12 to 18 ms and 9 to 14 ms. The first request a freshly started server handles cost about 23 ms (median of 8), later light ones about 4 (all V, local; Cloudflare's machines differ, so U). Cloudflare tolerates occasional overruns but stops a Worker that overruns consistently (V, same page). Only check 4 can answer this.
 
 If it fails: (a) I cut more, mainly by having the server store a save without opening it, which changes the sync contract; or (b) the paid plan, minimum $5 a month ([pricing](https://developers.cloudflare.com/workers/platform/pricing/)). (b) breaks your "free now and always" rule, so only you can choose it.
 
 ## Not ready for launch yet (not needed for the rehearsal)
 
-- The game has no sign-in or sync screens; Z.ai wires them after the merge.
+- The game has no sign-in or sync screens; Z.ai wires them after the merge. That includes "delete my account": the server can, only the check page calls it.
+- No privacy note on the site yet.
 - The live build leaves out the check-page line in step 6. At "make live" we confirm `/rehearsal/` shows the game, not the check page.
 - Google sign-in is not set up. GitHub only.
