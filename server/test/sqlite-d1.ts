@@ -35,8 +35,8 @@ export async function memoryD1(opts: { applied?: readonly string[] | null } = {}
   let inner: D1Like;
   let backend: TestDb['backend'] = 'sqlite';
   if (process.env.D1_BACKEND === 'miniflare') {
-    const { Miniflare } = await import('miniflare');
-    const mf = new Miniflare({ modules: true, script: 'export default { fetch() { return new Response("ok") } }', d1Databases: { DB: 'test-' + Math.random().toString(36).slice(2) } });
+    const { Miniflare, convertV4MiniflareOptions } = await import('miniflare');
+    const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: 'export default { fetch() { return new Response("ok") } }', d1Databases: { DB: 'test-' + Math.random().toString(36).slice(2) } }));
     after(async () => { await mf.dispose(); });
     inner = (await mf.getD1Database('DB')) as unknown as D1Like;
     for (const s of migrationStatements()) await inner.prepare(s).run();

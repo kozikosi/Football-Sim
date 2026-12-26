@@ -8,11 +8,11 @@
     "test:d1": "D1_BACKEND=miniflare node --disable-warning=ExperimentalWarning --test --experimental-strip-types \"test/**/*.test.ts\""
   },
   "engines": {
-    "node": ">=22.13"
+    "node": ">=22.19"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "miniflare": "^4.20260730.0"
+    "miniflare": "^5.20261217.1"
   },
   "dependencies": {
     "better-auth": "^1.7.27"

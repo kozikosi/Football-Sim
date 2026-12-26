@@ -75,3 +75,17 @@ Local processor time, medians of 9 alternating runs, before to after `4bb4ba6c9`
 
 Practice run (Node 22.23.5, fresh clone at `4bb4ba6c9`): `npm ci` both packages, checklist step 6 (1921 players, tree stays clean), local migrations, `wrangler dev` with the committed config. Server bundle 1819 KiB unminified (my measure), limit 64 MiB ([limits](https://developers.cloudflare.com/workers/platform/limits/#worker-size)). Node 24 untested.
 
+## Added 26 Dec: security updates to the build and test tools
+
+`npm audit` after a month: the code that runs on Cloudflare (`better-auth` and what it pulls in) had no advisories. Build and test tools did.
+
+| Tool | Advisory | Now |
+|---|---|---|
+| `vite` 8.3.6 (colors) | [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7), critical: a development server exposed to the network permits remote code execution | 8.4.6, floor `^8.3.7` |
+| `miniflare` 4 (server tests) | high, via `sharp`, `undici`, `ws` | 5.20261217.1; the two test files use its `convertV4MiniflareOptions`; `engines` raised to 22.19 |
+| `wrangler` 4.168.0 (checklist, rehearsal) | carries an affected `miniflare` | 4.177.0 |
+
+V (Node 22.24.0): colors 564/564, tsc 89, build; server D1 83/83, mutants 38/38; local rehearsal 34/34; `npm audit` 0 in colors, server and a clean wrangler 4.177.0 install. The server code is unchanged.
+
+Processor time, two alternating runs each on one 2-core machine, ms (old wrangler / new): health 5.9 / 6.4-8.3; ~88 KB upload 16.1-16.3 / 20.5-21.6, download 12.2-12.9 / 18.5-22.1; ~252 KB upload 18.9-19.7 / 22.6-25.9, download 13.7-15.0 / 25.2-29.4. Cause not established (U): local runtime or profiler, not our code.
+

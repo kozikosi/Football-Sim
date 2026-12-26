@@ -4,7 +4,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { build } from 'esbuild';
-import { Miniflare } from 'miniflare';
+import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 import { getMigrations } from 'better-auth/db/migration';
 import { authOptions } from '../src/auth.ts';
 import { MIGRATIONS } from '../src/schema.ts';
@@ -17,7 +17,7 @@ let mf: Miniflare; let d1: any;
 before(async () => {
   if (!live) return;
   const out = await build({ entryPoints: [new URL('../src/worker.ts', import.meta.url).pathname], bundle: true, format: 'esm', platform: 'neutral', conditions: ['workerd', 'worker', 'browser'], mainFields: ['module', 'main'], external: ['node:*'], write: false, logLevel: 'silent' });
-  mf = new Miniflare({
+  mf = new Miniflare(convertV4MiniflareOptions({
     modules: [{ type: 'ESModule', path: 'worker.mjs', contents: out.outputFiles[0].text }], modulesRoot: '.',
     compatibilityDate: '2026-08-06', compatibilityFlags: ['nodejs_compat'], d1Databases: { DB: 'e2e' },
     bindings: { BASE_URL: ORIGIN, BETTER_AUTH_SECRET: 'e2e-' + Array.from({ length: 48 }, () => Math.floor(Math.random() * 16).toString(16)).join(''), GITHUB_CLIENT_ID: 'e2e-client', GITHUB_CLIENT_SECRET: 'e2e-secret' },
@@ -29,7 +29,7 @@ before(async () => {
       if (u === 'https://api.github.com/user/emails') return Response.json([{ email: who + '@example.com', primary: true, verified: true }]);
       return new Response('blocked ' + u, { status: 502 });
     },
-  });
+  }));
   d1 = await mf.getD1Database('DB');
   // Applied and recorded the way `wrangler d1 migrations apply` does it.
   await d1.prepare('CREATE TABLE d1_migrations (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE, applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL)').run();

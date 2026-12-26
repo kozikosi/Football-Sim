@@ -1,6 +1,6 @@
 # Cloudflare setup: your checklist (Owner)
 
-Written 27 Nov 2026 (T5), updated 30 Nov (practice run, server fixes). **Nothing has been created, connected or deployed.** Labels: V checked here, R reported, I inferred, U unknown.
+Written 27 Nov 2026 (T5), updated 26 Dec (newer Wrangler; security updates). **Nothing has been created, connected or deployed.** Labels: V checked here, R reported, I inferred, U unknown.
 Local results behind this: `claude/cloudflare-local-rehearsal-2026-11-27.md`.
 
 **Rules for every step:** never paste a password, secret or token into a chat, a file or a commit. When you paste command output back to me, delete any line showing an account ID or your email.
@@ -37,17 +37,17 @@ What the server will hold about a visitor (a privacy note on the site should say
 
 Needed: Git, **Node 24** (LTS) or newer, and a copy of the private repo. Run from the repo folder, one line at a time.
 
-Practice run here, 30 Nov, from a fresh copy (V): `npm ci` in both folders, all of step 6, step 7 against a local database, and the server started locally with the committed settings. Not run: `git pull`, `login`, `d1 create`, `deploy`, `secret put`, anything remote (U). It used Node 22.23.5: the game package asks for 24 or newer, so 22 warns (it still built), and 24 itself is untested here (U).
+Practice run here, 30 Nov, from a fresh copy (V): `npm ci` in both folders, all of step 6, step 7 against a local database, and the server started locally with the committed settings. Not run: `git pull`, `login`, `d1 create`, `deploy`, `secret put`, anything remote (U). It used Node 22.23.5: the game package asks for 24 or newer, so 22 warns (it still built), and 24 itself is untested here (U). Since then Wrangler moved from 4.168.0 to 4.177.0 because the old one carried tools with security advisories; the new one passed the full local rehearsal, 34/34 (V, 26 Dec, Node 22.24.0), but the practice run was not repeated with it.
 
 4. ```
    git switch architect/engine-and-seats
    git pull
    cd server
    npm ci
-   npx wrangler@4.168.0 login
+   npx wrangler@4.177.0 login
    ```
 5. ```
-   npx wrangler@4.168.0 d1 create play
+   npx wrangler@4.177.0 d1 create play
    ```
    If it offers to edit a config file for you, answer no. **Send me:** the `database_id` it prints (not a secret).
    I then put it and your address into `server/wrangler.jsonc`, switch on the per-user rate limit there, write the `claude/releases.md` row, and push.
@@ -68,10 +68,10 @@ Practice run here, 30 Nov, from a fresh copy (V): `npm ci` in both folders, all 
 7. Set up the database. Do this before step 8: the server refuses to sync with a database that is behind its code.
    ```
    cd server
-   npx wrangler@4.168.0 d1 migrations apply play --remote
+   npx wrangler@4.177.0 d1 migrations apply play --remote
    ```
 8. ```
-   npx wrangler@4.168.0 deploy
+   npx wrangler@4.177.0 deploy
    ```
    If it refuses because of `ratelimits`, send me the message; I take that line out and you run it again. **Send me:** the address and version ID it prints.
    Until step 10 is done, the pages load but sign-in and saves answer "sign-in is not set up on this server yet". That is intended.
@@ -81,9 +81,9 @@ Practice run here, 30 Nov, from a fresh copy (V): `npm ci` in both folders, all 
    ```
 10. Each command asks for one value. In your GitHub app, copy the *Client ID* and use *Generate a new client secret*.
     ```
-    npx wrangler@4.168.0 secret put BETTER_AUTH_SECRET
-    npx wrangler@4.168.0 secret put GITHUB_CLIENT_ID
-    npx wrangler@4.168.0 secret put GITHUB_CLIENT_SECRET
+    npx wrangler@4.177.0 secret put BETTER_AUTH_SECRET
+    npx wrangler@4.177.0 secret put GITHUB_CLIENT_ID
+    npx wrangler@4.177.0 secret put GITHUB_CLIENT_SECRET
     ```
     The session secret must be at least 32 characters (step 9 gives 44). If "not set up" remains after all three, redo step 9 and the first command.
 
@@ -100,12 +100,12 @@ Open `https://play.<subdomain>.workers.dev/rehearsal/` on your computer and your
 | 3 | **Sign in with GitHub** on both devices, **Send** on one, **Receive** on the other | the same 4-digit code. "Too many requests" at sign-in: wait 10 seconds (3 tries per 10 seconds from one address) |
 | 4 | **Run processor-time test**, then dashboard → the `play` Worker → *Metrics* | every request succeeds. Read CPU time and the "Exceeded CPU Time Limits" error count; the Worker's logs show the CPU time of each request. The graph may take a few minutes (U). **This is the open risk** (below) |
 | 5 | Wait a minute, **Test the rate limit** | PASS: a limit is applied. INFO "no limit": it is off or not offered on your plan; tell me |
-| 6 | With me: deploy a second throwaway build, then `npx wrangler@4.168.0 rollback` | record what the dashboard and a tab left open did |
+| 6 | With me: deploy a second throwaway build, then `npx wrangler@4.177.0 rollback` | record what the dashboard and a tab left open did |
 | 7 | **Delete my test data**, then **Delete everything** | PASS: account and saves deleted |
 
 ## The open risk: processor time
 
-The free plan allows **10 ms of processor time per request** (V, [Cloudflare limits](https://developers.cloudflare.com/workers/platform/limits/)). On this test machine (repeated runs, which vary): a save of about 90K characters costs 9 to 17 ms to upload and 8 to 10 ms to download; one near the 256 KB maximum 12 to 18 ms and 9 to 14 ms. The first request a freshly started server handles cost about 23 ms (median of 8), later light ones about 4 (all V, local; Cloudflare's machines differ, so U). Cloudflare tolerates occasional overruns but stops a Worker that overruns consistently (V, same page). Only check 4 can answer this.
+The free plan allows **10 ms of processor time per request** (V, [Cloudflare limits](https://developers.cloudflare.com/workers/platform/limits/)). On this test machine (repeated runs, which vary): a save of about 90K characters costs 9 to 17 ms to upload and 8 to 10 ms to download; one near the 256 KB maximum 12 to 18 ms and 9 to 14 ms. The first request a freshly started server handles cost about 23 ms (median of 8), later light ones about 4 (all V, local, measured 30 Nov). On 26 Dec, same server code, the newer Wrangler read higher on a different machine: 19 to 29 ms for save uploads and downloads (old Wrangler on that machine: 12 to 20). Local figures move with the machine and tool, so treat them as a warning, not a forecast (U for Cloudflare). Cloudflare tolerates occasional overruns but stops a Worker that overruns consistently (V, same page). Only check 4 can answer this.
 
 If it fails: (a) I cut more, mainly by having the server store a save without opening it, which changes the sync contract; or (b) the paid plan, minimum $5 a month ([pricing](https://developers.cloudflare.com/workers/platform/pricing/)). (b) breaks your "free now and always" rule, so only you can choose it.
 
