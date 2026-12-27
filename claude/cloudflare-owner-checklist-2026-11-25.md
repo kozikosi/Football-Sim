@@ -32,7 +32,7 @@ What the server will hold about a visitor (a privacy note on the site should say
 - On sign-in: the name, email address and picture from GitHub, and GitHub's access token (encrypted). Their saves, once sent.
 - For 7 days, Cloudflare can restore the database, deleted rows included.
 - For each sign-in: the visitor's IP address and browser name (V, the sign-in library). Removed at sign-out, on account deletion, or by the daily cleanup after the session expires (30 days after it was last renewed).
-- Cloudflare's server log, which I switched on so processor time can be read: it lists requests, share-link addresses included. Only you can read it. Free plan from 1 Dec: kept 7 days, collection stops at 0.5 GB a day, no charge (V, [pricing](https://developers.cloudflare.com/observability/pricing/)).
+- Cloudflare's server log, which I switched on so processor time can be read: it records each request, share-link addresses included, and can include the visitor's IP address, browser details and approximate location. Only you can read it. Free plan from 1 Dec: kept 7 days, collection stops at 0.5 GB a day, no charge (V, [pricing](https://developers.cloudflare.com/observability/pricing/)).
 
 ## Part C. Commands (on your computer)
 
