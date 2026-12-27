@@ -30,6 +30,7 @@ Before you agree, two facts about the rehearsal:
 
 What the server will hold about a visitor (a privacy note on the site should say so before launch):
 - On sign-in: the name, email address and picture from GitHub, and GitHub's access token (encrypted). Their saves, once sent.
+- For 7 days, Cloudflare can restore the database, deleted rows included.
 - For each sign-in: the visitor's IP address and browser name (V, the sign-in library). Removed at sign-out, on account deletion, or by the daily cleanup after the session expires (30 days after it was last renewed).
 - Cloudflare's server log, which I switched on so processor time can be read: it lists requests, share-link addresses included. Only you can read it. Free plan from 1 Dec: kept 7 days, collection stops at 0.5 GB a day, no charge (V, [pricing](https://developers.cloudflare.com/observability/pricing/)).
 
@@ -111,7 +112,7 @@ If it fails: (a) I cut more, mainly by having the server store a save without op
 
 ## Not ready for launch yet (not needed for the rehearsal)
 
-- The game has no sign-in or sync screens; Z.ai wires them after the merge. That includes "delete my account": the server can, only the check page calls it.
-- No privacy note on the site yet.
+- The game has no sign-in or sync screens; Z.ai wires them after the merge. That includes a "delete my account" button: the server and the game's sync code can do it, no screen calls it yet.
+- No privacy note on the site yet. Draft for you to read: `claude/privacy-note-draft-2026-12-27.md`.
 - The live build leaves out the check-page line in step 6. At "make live" we confirm `/rehearsal/` shows the game, not the check page.
 - Google sign-in is not set up. GitHub only.

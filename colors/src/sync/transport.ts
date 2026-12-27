@@ -54,6 +54,7 @@ export function createFetchTransport(fetchFn: typeof fetch, baseUrl = '', timeou
     deleteSave: (sport: SportId, slot: SlotName, base: number) => call<{ serverRev: number }>('DELETE', `/api/saves/${sport}/${slot}`, { body: { base }, parse: rev }),
     listHistory: (sport: SportId, slot: SlotName) => call<HistoryEntry[]>('GET', `/api/saves/${sport}/${slot}/history`, { parse: history }),
     restoreSave: (sport: SportId, slot: SlotName, req) => call<{ serverRev: number }>('POST', `/api/saves/${sport}/${slot}/restore`, { body: req, parse: rev }),
+    deleteAccount: () => call<{ deleted: true }>('DELETE', '/api/account', { body: { confirm: true }, parse: (j) => (typeof j?.deleted === 'object' && j.deleted !== null ? { deleted: true as const } : undefined) }),
     getStats: () => call<Stats>('GET', '/api/stats', { parse: (j) => (typeof j?.runs === 'number' ? (j as Stats) : undefined) }),
     createShare: (req: ShareRequest) => call<ShareLink>('POST', '/api/shares', {
       body: req, parse: (j) => (typeof j?.id === 'string' && typeof j.token === 'string' ? { id: j.id as string, token: j.token as string, expiresAt: String(j.expiresAt) } : undefined),

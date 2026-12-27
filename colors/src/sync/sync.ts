@@ -59,6 +59,9 @@ export interface SyncApi {
   shareSave(slot: SlotName): Promise<Result<ShareLink>>;
   shareRun(saveId: string, run: number): Promise<Result<ShareLink>>;
   revokeShare(id: string): Promise<Result<void>>;
+  /** Deletes the account and everything the server holds for it, then ends the session. Saves and the sync record stay on this device, so the
+   *  next account to sign in here is asked before they are uploaded. The page should then end the sign-in session too. */
+  deleteAccount(): Promise<Result<void>>;
   /** Resolves when no queued work remains (tests, and sign-out confirmations). */
   idle(): Promise<void>;
 }
@@ -647,6 +650,12 @@ export function createSync(deps: SyncDeps): SyncApi {
       return userId === null ? err('sign in first') : answer(await net.createShare({ sport, kind: 'run', saveId, run }));
     }),
     revokeShare: (id) => onDemand<void>(async () => { const r = await net.revokeShare(id); return r.ok ? { ok: true, value: undefined } : failed(r.failure); }),
+    deleteAccount: () => onDemand<void>(async () => {
+      const r = await deps.transport.deleteAccount();   // unfenced: a sign-out while this is in flight must not hide that the account is gone
+      if (!r.ok) return failed(r.failure);
+      if (running === session) endSession('signed-out');
+      return { ok: true, value: undefined };
+    }),
     flush() {
       if (userId === null) return;
       for (const h of debounce.values()) deps.clearTimer(h);

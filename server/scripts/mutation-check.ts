@@ -41,6 +41,7 @@ const MUTANTS: M[] = [
   { name: 'expired sessions are kept for ever', file: 'src/store.ts', from: 'DELETE FROM "session" WHERE "expiresAt" < ?', to: 'DELETE FROM "session" WHERE 0 AND "expiresAt" < ?' },
   { name: 'cleanup signs current players out', file: 'src/store.ts', from: 'DELETE FROM "session" WHERE "expiresAt" < ?', to: 'DELETE FROM "session" WHERE "expiresAt" < ? OR 1' },
   { name: 'abandoned sign-ins are kept for ever', file: 'src/store.ts', from: 'DELETE FROM "verification" WHERE "expiresAt" < ?', to: 'DELETE FROM "verification" WHERE 0 AND "expiresAt" < ?' },
+  { name: 'the game keeps syncing after the account is deleted', file: '../colors/src/sync/sync.ts', from: "if (running === session) endSession('signed-out');", to: '' },
   { name: 'a shared link secret is logged', file: 'src/api.ts', from: "'$1…'", to: "'$&'" },
   { name: 'a server with no secret signs people in with the library default', file: 'src/auth.ts', from: '  requireSecret(env);\n', to: '' },
   { name: 'the published default secret is accepted', file: 'src/auth.ts', from: ' || s === PUBLIC_DEFAULT', to: '' },

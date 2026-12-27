@@ -62,3 +62,16 @@ test('two devices through the real server: delete, honoured elsewhere, restored,
   assert.deepEqual(await a.sync.revokeShare(link.value.id), { ok: true, value: undefined });
   const gone = await a.transport.getShare(link.value.token); assert.ok(!gone.ok && gone.failure.type === 'rejected' && gone.failure.code === 'gone');
 });
+
+test('deleting the account from the game empties the server, keeps the saves on the device, and asks before uploading them again', async () => {
+  const db = await memoryD1(), K = 'sim:nfl:slot:A';
+  const a = device(db, 'u1', { [K]: J(draftEnv('A', 's1', 2)) });
+  assert.deepEqual(await a.sync.signIn('u1'), { kind: 'ok' });
+  assert.equal((await db.get('SELECT COUNT(*) n FROM saves')).n, 1);
+  assert.deepEqual(await a.sync.deleteAccount(), { ok: true, value: undefined });
+  assert.equal((await db.get('SELECT COUNT(*) n FROM saves')).n, 0);
+  assert.deepEqual(a.sync.status(), { kind: 'off', reason: 'signed-out' });
+  assert.ok(a.storage.data.has(K), 'the save stays on the device');
+  a.sync.notifySaved('A', 'week'); await a.sync.idle();
+  assert.equal((await db.get('SELECT COUNT(*) n FROM saves')).n, 0, 'nothing is sent after the account is gone');
+});

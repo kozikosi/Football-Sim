@@ -67,3 +67,11 @@ test('transport: a request that gets no answer is given up and can be retried, s
   clearTimeout(alive);
   assert.equal(s.ok === false && s.failure.type, 'transient');
 });
+
+test('transport: deleting the account sends the confirmation the server insists on, as the signed-in account', async () => {
+  const seen: unknown[] = [];
+  const t = createFetchTransport((async (url: string, init?: RequestInit) => { seen.push([init?.method, url, init?.body, (init?.headers as Record<string, string>)['x-sync-user']]); return new Response(JSON.stringify({ deleted: { users: 1 } }), { status: 200, headers: { 'x-api-version': '1' } }); }) as unknown as typeof fetch);
+  t.expectUser!('u1');
+  assert.deepEqual(await t.deleteAccount(), { ok: true, value: { deleted: true } });
+  assert.deepEqual(seen, [['DELETE', '/api/account', '{"confirm":true}', 'u1']]);
+});

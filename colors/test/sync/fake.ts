@@ -99,6 +99,11 @@ export class FakeServer implements SyncTransport {
     cur.envelope = copy(e); cur.serverRev++; cur.deleted = false;
     return { ok: true, value: { serverRev: cur.serverRev } };
   }
+  async deleteAccount(): Promise<TResult<{ deleted: true }>> {
+    const g = this.gate<{ deleted: true }>('delete account'); if (g) return g;
+    this.rows.clear(); this.runs.clear(); this.shares = [];
+    return this.answer('delete account', { deleted: true as const });
+  }
   async getStats(): Promise<TResult<Record<string, unknown>>> {
     const g = this.gate<Record<string, unknown>>('stats'); if (g) return g;
     return { ok: true, value: { runs: this.runs.size } };

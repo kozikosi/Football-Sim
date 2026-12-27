@@ -29,6 +29,8 @@ export interface SyncTransport {
   listHistory(sport: SportId, slot: SlotName): Promise<TResult<HistoryEntry[]>>;
   restoreSave(sport: SportId, slot: SlotName, req: { archivedSeq: number; base: number | null }): Promise<TResult<{ serverRev: number }>>;
   getStats(): Promise<TResult<Stats>>;
+  /** Removes the signed-in account and everything the server holds for it. */
+  deleteAccount(): Promise<TResult<{ deleted: true }>>;
   createShare(req: ShareRequest): Promise<TResult<ShareLink>>;
   revokeShare(id: string): Promise<TResult<{ revoked: true }>>;
   /** The public read of a share link (no sign-in). value null = no such link; a revoked or expired one is rejected with code 'gone'. */

@@ -1,0 +1,46 @@
+# Privacy note: DRAFT for the Owner (not published, not legal advice)
+
+Written from what the code does at this commit. Fill the two brackets and check the open points before it goes on the site.
+
+---
+
+**Privacy on 76 Pancakes**
+
+76 Pancakes is run by [name or handle]. Questions or requests: [contact address].
+
+**Playing without signing in.** The game keeps your saves in your own browser. They are not sent to us.
+
+**If you sign in with GitHub**, we store:
+- your name, email address and profile picture from GitHub, and the access token GitHub gives us (stored encrypted);
+- your saved games, up to three earlier copies of each, and the results of seasons you finish;
+- for each sign-in, your IP address and browser name.
+
+We use this only to sign you in and keep your saves in step between your devices. We do not sell it or use it for advertising.
+
+**Share links.** A link you create shows a copy of that save or season to anyone who has the link. It stops working after 90 days, or sooner if you revoke it.
+
+**How long we keep it**
+- Saved games and results: until you delete them or your account.
+- A deleted save: 30 more days, so it can be restored.
+- Expired or revoked share links: removed 30 days later.
+- Sign-in records (IP address, browser name): removed when you sign out, or after the sign-in expires (30 days after its last renewal).
+- Server logs, which list requests: 7 days.
+- Database recovery history kept by our host: 7 days, including things you have since deleted.
+
+**Deleting your account** removes your saves, results, share links and sign-in records from the live database at once. Saves in your own browser stay there until you clear them.
+
+**Who else handles it.** Cloudflare hosts the site and database. GitHub handles the sign-in.
+
+**Cookies and storage.** One sign-in cookie, and your browser's storage for saves. No advertising or tracking cookies.
+
+---
+
+## Open points (for the Owner and Architect, not part of the note)
+
+1. **The game has no delete-account button yet.** The server and the game's sync code can do it (`deleteAccount()`); the screen is part of the sync UI. Until it ships, say "email us to delete your account", or hold the launch of sign-in.
+2. Contact address and the name to show: Owner.
+3. Rate limiting reads the IP address in memory, and Cloudflare processes visitor addresses as the host. Confirm the wording covers that for your audience.
+4. Laws on children's data and on EU/UK visitors may require more (age statement, legal basis, a way to get a copy of one's data; there is no export today). Not reviewed.
+5. Recheck "no tracking cookies" against the final site.
+
+Sources in code: `server/src/auth.ts`, `server/src/store.ts` (`purgeExpired`, `deleteAccount`), `server/src/api.ts` (`SHARE_DAYS`). Host: [D1 Time Travel, 7 days on Free](https://developers.cloudflare.com/d1/reference/time-travel/), [logs, 7 days on Free](https://developers.cloudflare.com/observability/pricing/).
