@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account · 76 Pancakes</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.5 system-ui, sans-serif; max-width: 32rem; margin: 0 auto; padding: 24px 16px; overflow-wrap: anywhere; }
+  h1 { font-size: 1.4rem; margin: 0 0 16px; }
+  button { font: inherit; padding: 10px 16px; margin: 0 8px 8px 0; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+  button.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
+  button:disabled { opacity: .5; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Your account</h1>
+<p id="status" role="status"></p>
+<noscript><p>This page needs JavaScript.</p></noscript>
+
+<section data-view="out" hidden>
+  <p>To delete your account, first sign in with the GitHub account you used.</p>
+  <button id="signin">Sign in with GitHub</button>
+</section>
+
+<section data-view="in" hidden>
+  <p>Signed in as <strong id="who"></strong></p>
+  <button id="delete" class="danger">Delete my account</button>
+  <button id="signout">Sign out</button>
+</section>
+
+<section data-view="confirm" hidden>
+  <p><strong>Delete your account for good?</strong> This removes your cloud saves, season results, share links and sign-in details. It cannot be undone here.</p>
+  <p>Saves stored in this browser stay. Server logs and recovery copies expire within 7 days.</p>
+  <button id="confirm" class="danger">Yes, delete everything</button>
+  <button id="cancel">Cancel</button>
+</section>
+
+<section data-view="done" hidden>
+  <p><strong>Your account is deleted.</strong> You are signed out.</p>
+</section>
+
+<p><a href="/">Back to the game</a></p>
+<script type="module" src="/account/account.js"></script>
+</body>
+</html>

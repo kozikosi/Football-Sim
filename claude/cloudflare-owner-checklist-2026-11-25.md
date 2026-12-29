@@ -103,6 +103,7 @@ Open `https://play.<subdomain>.workers.dev/rehearsal/` on your computer and your
 | 5 | Wait a minute, **Test the rate limit** | PASS: a limit is applied. INFO "no limit": it is off or not offered on your plan; tell me |
 | 6 | With me: deploy a second throwaway build, then `npx wrangler@4.177.0 rollback` | record what the dashboard and a tab left open did |
 | 7 | **Delete my test data**, then **Delete everything** | PASS: account and saves deleted |
+| 8 | Open `/account/`, sign in, **Delete my account**, **Yes, delete everything** | it says your account is deleted; a reload shows the sign-in button |
 
 ## The open risk: processor time
 
@@ -112,7 +113,7 @@ If it fails: (a) I cut more, mainly by having the server store a save without op
 
 ## Not ready for launch yet (not needed for the rehearsal)
 
-- The game has no sign-in or sync screens; Z.ai wires them after the merge. That includes a "delete my account" button: the server and the game's sync code can do it, no screen calls it yet.
+- The game has no sign-in or sync screens; Z.ai wires them after the merge. Players can already delete their account at `/account/`; the game screens do not link to it yet.
 - No privacy note on the site yet. Draft for you to read: `claude/privacy-note-draft-2026-12-27.md`.
 - The live build leaves out the check-page line in step 6. At "make live" we confirm `/rehearsal/` shows the game, not the check page.
 - Google sign-in is not set up. GitHub only.

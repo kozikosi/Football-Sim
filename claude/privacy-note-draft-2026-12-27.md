@@ -29,7 +29,7 @@ We use this only to sign you in and keep your saves in step between your devices
 - Server logs: 7 days. They record each request, including the address requested, and can include your IP address, browser details and approximate location.
 - Database recovery history kept by our host: 7 days, including things you have since deleted.
 
-**Deleting your account.** To delete it, email 76pancakes@gmail.com from the address on your GitHub account. Deleting your account removes your name, email address, picture, access token, saves, results, share links and sign-in records from the live database at once. Server logs and recovery history age out as above. Saves in your own browser stay there until you clear them.
+**Deleting your account.** Go to the [account page](/account/), sign in with the same GitHub account and press Delete. No email is needed. Deleting your account removes your name, email address, picture, access token, saves, results, share links and sign-in records from the live database at once. Server logs and recovery history age out as above. Saves in your own browser stay there until you clear them.
 
 **Who else handles it.** Cloudflare hosts the site and database. GitHub handles the sign-in.
 
@@ -39,18 +39,7 @@ We use this only to sign you in and keep your saves in step between your devices
 
 ## Open points (for the Owner and Architect, not part of the note)
 
-1. **The game has no delete-account button yet**, so the note asks people to email. When someone does, check the message comes from the account's address, then run this in the Cloudflare dashboard (D1, database `play`, Console), with their address in place of `THEIR@EMAIL` (lower case):
-   ```sql
-   SELECT id, name, email FROM "user" WHERE email = 'THEIR@EMAIL';
-   DELETE FROM shares WHERE user_id IN (SELECT id FROM "user" WHERE email = 'THEIR@EMAIL');
-   DELETE FROM runs WHERE user_id IN (SELECT id FROM "user" WHERE email = 'THEIR@EMAIL');
-   DELETE FROM save_history WHERE user_id IN (SELECT id FROM "user" WHERE email = 'THEIR@EMAIL');
-   DELETE FROM saves WHERE user_id IN (SELECT id FROM "user" WHERE email = 'THEIR@EMAIL');
-   DELETE FROM "session" WHERE "userId" IN (SELECT id FROM "user" WHERE email = 'THEIR@EMAIL');
-   DELETE FROM "account" WHERE "userId" IN (SELECT id FROM "user" WHERE email = 'THEIR@EMAIL');
-   DELETE FROM "user" WHERE email = 'THEIR@EMAIL';
-   ```
-   The first line should show one row; the account row goes last. Tested on a local database, not in the dashboard. If their GitHub address is hidden and they cannot send from it, ask me before deleting anything.
+1. Deleting is self-serve at `/account/` (`colors/public/account/`, in every build). The game's own screens should link to it once they have sign-in. Someone who can no longer get into their GitHub account cannot use it.
 2. Name and contact: given by the Owner 27 Dec. The address will be public on the site and is in the public repo.
 3. Rate limiting reads the IP address in memory, and Cloudflare processes visitor addresses as the host. Confirm the wording covers that for your audience.
 4. Laws on children's data and on EU/UK visitors may require more (age statement, legal basis, a way to get a copy of one's data; there is no export today). Not reviewed.
