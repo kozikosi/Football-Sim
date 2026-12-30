@@ -11,4 +11,5 @@ Updated: 2026-12-29 UTC (20th sitting, closed). OWNER FINAL: ship 76 Pancakes; S
 - T7 GATED: Z.ai "slices 3-5 done" -> `claude/cutover-runbook-2026-11-20.md` -> stats-fields commit -> `test:ui`; then re-pin sitting (deviceId, nameless golden, F1 dataset import, playWeek identity); "go" -> deploy.
 - DECIDED: Workers Static Assets + one Worker, D1 only; Better Auth, GitHub v1; rollback = Worker versions then pinned artifact; visual acceptance `claude/visual-acceptance-spec-2026-11-21.md`.
 - TOLERANCES (18 Nov): margin SD 14.158 +-10%; one-score 48.5% +-4; home win 54.8% +-4; blowout 16.1% +-3; sacks +-10%. A miss is REPORTED, not a gate.
+- ACCOUNTS (Owner 29 Dec): must not require GitHub, sign up or delete (`claude/rulings/2026-12-29-*`); NEXT: Owner picks methods. Multisport: new spike `tools/mathlab/spikes/2026-12-29-additive-tilt/`; surrogate check unfinished.
 - Blockers: none.
