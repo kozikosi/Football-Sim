@@ -87,7 +87,7 @@ test('username and password: sign up, sign in, wrong password, taken name, delet
   const up = await send('/api/auth/sign-up/email', { username: 'Gridiron_Pat', name: 'ignored', email: 'discord-1@users.invalid', password: key('pat') });
   assert.equal(up.status, 200, await up.clone().text());
   const first = await me(session(up)!);
-  assert.equal(first.email, 'u-gridiron_pat@users.invalid', 'whatever email a client sends is replaced');
+  assert.equal(first.email, 'u-' + Buffer.from('gridiron_pat').toString('hex') + '@users.invalid', 'whatever email a client sends is replaced');
   assert.equal(first.name, 'Gridiron_Pat');
   const stored = ((await d1.prepare('SELECT password FROM account WHERE "userId" = ?').bind(first.id).first()) as any).password as string;
   assert.ok(stored.startsWith('s1$') && !stored.includes(key('pat')), 'only a salted hash of the key is stored');
@@ -126,4 +126,73 @@ test('passkey: asking for a registration challenge creates no account', { skip }
 test('routes that would list, edit or remove passkeys or link accounts stay closed', { skip }, async () => {
   for (const [method, path] of [['GET', '/api/auth/passkey/list-user-passkeys'], ['POST', '/api/auth/passkey/delete-passkey'], ['POST', '/api/auth/passkey/update-passkey'], ['POST', '/api/auth/link-social'], ['POST', '/api/auth/sign-in/email'], ['POST', '/api/auth/is-username-available']])
     assert.equal((await send(path, method === 'POST' ? {} : undefined, { method })).status, 404, path);
+});
+
+// ---- findings of the 30 Dec independent review ----
+const social = async (provider: string) => {
+  const start = await send('/api/auth/sign-in/social', { provider, callbackURL: '/account/' });
+  const url = new URL(((await start.json()) as any).url);
+  const cb = await send(`/api/auth/callback/${provider}?code=c&state=${url.searchParams.get('state')}`, undefined, { cookie: start.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ') });
+  return { url, cookie: session(cb)! };
+};
+
+test('nothing a service sends is kept: no tokens, and no email or picture in any column, on first or later sign-ins', { skip }, async () => {
+  for (const provider of SOCIAL) {
+    await social(provider);
+    const { cookie } = await social(provider);   // the second sign-in takes the library's update path
+    for (const table of ['user', 'account', 'session', 'verification']) {
+      const rows = JSON.stringify((await d1.prepare(`SELECT * FROM "${table}"`).all()).results);
+      const decoded = rows.replace(/eyJ[\w-]+/g, (s) => Buffer.from(s, 'base64url').toString());
+      assert.ok(!/pat@example|p\.png/.test(decoded), `${provider}: ${table} holds ${decoded.slice(0, 300)}`);
+    }
+    const a = (await d1.prepare('SELECT * FROM account WHERE "providerId" = ?').bind(provider).first()) as any;
+    assert.deepEqual([a.idToken, a.accessToken, a.refreshToken], [null, null, null], provider);
+    await remove(cookie);
+  }
+});
+
+test('each service is asked for a sign-in and a name, never an email or more', { skip }, async () => {
+  const want: Record<string, string[]> = { github: ['read:user'], google: ['openid', 'profile'], discord: ['identify'], microsoft: ['openid', 'profile'], facebook: ['public_profile'], twitch: ['openid'] };
+  for (const provider of SOCIAL) {
+    const { url, cookie } = await social(provider);
+    assert.deepEqual(url.searchParams.get('scope')!.split(/[ ,]+/).sort(), want[provider].sort(), provider);
+    // Twitch: the library always lists `email` among the profile claims it names. Without the user:read:email permission (not asked, above)
+    // Twitch has nothing to put there; if it did, the email is dropped and the token is not stored (the test above).
+    await remove(cookie);
+  }
+});
+
+test('there is no token sign-in, and no extra field gets through any sign-in or sign-up', { skip }, async () => {
+  const extras = [{ idToken: { token: jwt({ sub: 'x', email: 'a@b.co' }) } }, { scopes: ['https://www.googleapis.com/auth/drive'] }, { additionalData: { a: 'x' } }, { additionalParams: { a: 'x' } }, { loginHint: 'a@b.co' }];
+  for (const extra of extras) {
+    const r = await send('/api/auth/sign-in/social', { provider: 'google', callbackURL: '/account/', ...extra });
+    assert.equal(r.status, 400, JSON.stringify(extra));
+    assert.equal(session(r), undefined);
+  }
+  for (const extra of [{ displayUsername: 'a@b.co' }, { image: 'data:x' }, { rememberMe: true }])
+    assert.equal((await send('/api/auth/sign-up/email', { username: 'extra_1', name: 'x', email: 'a@b.co', password: key('p'), ...extra })).status, 400, JSON.stringify(extra));
+  assert.equal((await send('/api/auth/passkey/verify-registration', { response: {}, createSession: true, name: 'x'.repeat(100) })).status, 400);
+  assert.equal(await count("SELECT COUNT(*) n FROM \"user\" WHERE username = 'extra_1'"), 0);
+});
+
+test('an oversized sign-in request is refused before anything reads it', { skip }, async () => {
+  assert.equal((await send('/api/auth/sign-up/email', { username: 'big', name: 'x'.repeat(20000), email: 'a@b.co', password: key('p') })).status, 413);
+  assert.equal((await send('/api/auth/passkey/generate-register-options?context=' + 'x'.repeat(5000))).status, 414);
+});
+
+test('every username the page allows can be created', { skip }, async () => {
+  for (const username of ['bob.', 'a..b', '...', 'A'.repeat(30)]) {
+    const r = await send('/api/auth/sign-up/email', { username, name: username, email: 'a@b.co', password: key(username) });
+    assert.equal(r.status, 200, username + ' ' + (await r.clone().text()));
+    await remove(session(r)!);
+  }
+});
+
+test('the label a password manager saves is the player’s name, not an internal id', { skip }, async () => {
+  const fresh = (await (await send('/api/auth/passkey/generate-register-options?context=Gridiron%20Pat')).json()) as any;
+  assert.deepEqual([fresh.user.name, fresh.user.displayName], ['Gridiron Pat', 'Gridiron Pat']);
+  const up = await send('/api/auth/sign-up/email', { username: 'label_pat', name: 'x', email: 'a@b.co', password: key('p') });
+  const mine = (await (await send('/api/auth/passkey/generate-register-options', undefined, { cookie: session(up)! })).json()) as any;
+  assert.deepEqual([mine.user.name, mine.user.displayName], ['label_pat', 'label_pat']);
+  await remove(session(up)!);
 });

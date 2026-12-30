@@ -114,3 +114,7 @@ test('a passkey the player cancels changes nothing and says so', async () => {
   for (const r of [await createPasskey(b.f, creds, 'Pat'), await signInWithPasskey(b.f, creds)]) { assert.equal(r.ok, false); assert.match(r.message, /cancelled/i); }
   assert.ok(b.calls.every((c) => c.method === 'GET'), 'nothing was sent to be verified');
 });
+
+test('a password typed on a device that composes accents differently opens the same account', async () => {
+  assert.equal(await passwordKey('bob', 'contrase\u00f1a-123'), await passwordKey('bob', 'contrasen\u0303a-123'));
+});

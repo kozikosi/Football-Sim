@@ -61,7 +61,7 @@ async function login(user: string): Promise<{ cookie: string; setCookie: string 
   return { cookie: session.split(';')[0], setCookie: session };
 }
 
-test('e2e: sign-in, isolation, CSRF, route allowlist, sign-out, token encryption', { skip: !live && 'needs D1_BACKEND=miniflare' }, async () => {
+test('e2e: sign-in, isolation, CSRF, route allowlist, sign-out, no stored token', { skip: !live && 'needs D1_BACKEND=miniflare' }, async () => {
   // The migration file matches what Better Auth's D1 dialect expects (nothing left to create or add).
   const m = await getMigrations(authOptions({ DB: d1, BASE_URL: ORIGIN, BETTER_AUTH_SECRET: 'x'.repeat(40), GITHUB_CLIENT_ID: 'x', GITHUB_CLIENT_SECRET: 'x' }) as never);
   assert.deepEqual([m.toBeCreated.length, m.toBeAdded.length], [0, 0]);
@@ -94,10 +94,10 @@ test('e2e: sign-in, isolation, CSRF, route allowlist, sign-out, token encryption
     ['POST', '/api/auth/delete-user'], ['POST', '/api/auth/set-password'], ['POST', '/api/auth/request-password-reset'], ['GET', '/api/auth/list-sessions'], ['POST', '/api/auth/update-user']])
     assert.equal((await send(path, { method, cookie: alice.cookie, body: method === 'POST' ? '{}' : undefined })).status, 404, method + ' ' + path);
 
-  // GitHub's token is not stored in the clear.
+  // GitHub's token is not stored at all.
   const acc = await d1.prepare('SELECT accessToken, providerId FROM account').all();
   assert.equal(acc.results.length, 2);
-  for (const r of acc.results) { assert.equal(r.providerId, 'github'); assert.ok(!String(r.accessToken ?? '').includes('tok-'), 'access token is encrypted at rest'); }
+  for (const r of acc.results) { assert.equal(r.providerId, 'github'); assert.equal(r.accessToken, null, 'no token is kept'); }
 
   // Sign-out ends the session.
   assert.equal((await send('/api/auth/sign-out', { method: 'POST', cookie: alice.cookie, body: '{}' })).status, 200);

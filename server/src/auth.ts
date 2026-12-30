@@ -24,12 +24,29 @@ export const signInMethods = (env: AuthEnv) => ({ social: SOCIAL.filter((p) => k
 const placeholder = (kind: string, id: unknown): string => `${kind}-${String(id).toLowerCase()}@users.invalid`;
 // Each service's stable account id. The email and picture it sends are dropped here, before anything is written.
 const ID_OF: Record<Social, string> = { github: 'id', google: 'sub', discord: 'id', microsoft: 'oid', facebook: 'id', twitch: 'sub' };
-// Ask for as little as each service allows: nothing here uses an email address.
-const EXTRA: Partial<Record<Social, Record<string, unknown>>> = {
-  discord: { disableDefaultScope: true, scope: ['identify'] },
-  facebook: { disableDefaultScope: true, scope: ['public_profile'] },
-  microsoft: { tenantId: 'common', disableProfilePhoto: true },
+// Ask each service for a sign-in and a name, and nothing else: nothing here uses an email address.
+const only = (...scope: string[]) => ({ disableDefaultScope: true, scope });
+const EXTRA: Record<Social, Record<string, unknown>> = {
+  github: only('read:user'),
+  google: only('openid', 'profile'),
+  discord: only('identify'),
+  microsoft: { ...only('openid', 'profile'), tenantId: 'common', disableProfilePhoto: true },
+  facebook: only('public_profile'),
+  twitch: { ...only('openid'), claims: ['preferred_username'] },
 };
+// A service's tokens can carry the email and picture, and nothing here ever calls a service again: none of them is stored.
+const NO_TOKENS = { accessToken: null, refreshToken: null, idToken: null, accessTokenExpiresAt: null, refreshTokenExpiresAt: null };
+
+// What each sign-in request may contain. Everything else is refused, not ignored: the library accepts many more fields (a token sign-in,
+// extra permissions, free-form data it then stores), and a hook cannot remove a field, only reject the request.
+const FIELDS: Record<string, readonly string[]> = {
+  '/sign-in/social': ['provider', 'callbackURL', 'errorCallbackURL', 'newUserCallbackURL'],
+  '/sign-up/email': ['username', 'name', 'email', 'password'],
+  '/sign-in/username': ['username', 'password'],
+  '/passkey/verify-registration': ['response', 'createSession'],
+  '/passkey/verify-authentication': ['response'],
+};
+const utf8Hex = (s: string): string => hex(new TextEncoder().encode(s));
 function socialProviders(env: AuthEnv): Record<string, unknown> {
   return Object.fromEntries(SOCIAL.flatMap((p) => {
     const keys = keysOf(env, p);
@@ -85,17 +102,36 @@ export function authOptions(env: AuthEnv) {
     basePath: '/api/auth',
     secret: env.BETTER_AUTH_SECRET,
     emailAndPassword: { enabled: true, minPasswordLength: 64, maxPasswordLength: 64, password },
-    account: { encryptOAuthTokens: true, accountLinking: { disableImplicitLinking: true } },
+    account: { accountLinking: { disableImplicitLinking: true } },
+    databaseHooks: {
+      account: {
+        create: { before: async (data: Record<string, unknown>) => ({ data: { ...data, ...NO_TOKENS } }) },
+        update: { before: async (data: Record<string, unknown>) => ({ data: { ...data, ...NO_TOKENS } }) },
+      },
+    },
     socialProviders: socialProviders(env),
     plugins: [username(), passkeys(env)],
     hooks: {
-      // Username sign-up arrives on the library's email route: require the username and set the email and name ourselves.
       before: createAuthMiddleware(async (ctx) => {
-        if (ctx.path !== '/sign-up/email') return;
+        const allowed = FIELDS[ctx.path];
+        if (!allowed) return;
         const b = (ctx.body ?? {}) as Record<string, unknown>;
+        const extra = Object.keys(b).filter((k) => !allowed.includes(k));
+        if (extra.length) throw new APIError('BAD_REQUEST', { message: 'This request has a field that is not accepted: ' + extra[0].slice(0, 40) });
+        // Username sign-up arrives on the library's email route: require the username and set the email and name ourselves.
+        if (ctx.path !== '/sign-up/email') return;
         if (typeof b.username !== 'string' || !b.username) throw new APIError('BAD_REQUEST', { message: 'Choose a username.' });
         if (typeof b.password !== 'string' || !STRETCHED.test(b.password)) throw new APIError('BAD_REQUEST', { message: 'This password was not prepared by the sign-up page.' });
-        return { context: { body: { username: b.username, password: b.password, name: b.username, email: placeholder('u', b.username) } } };
+        return { context: { body: { username: b.username, password: b.password, name: b.username, email: placeholder('u', utf8Hex(b.username.toLowerCase())) } } };
+      }),
+      // The library labels a new passkey with the account's email, which here is a placeholder: show the player's name instead.
+      after: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== '/passkey/generate-register-options') return;
+        const options = ctx.context.returned as { user?: { name: string; displayName: string } } | undefined;
+        if (!options?.user) return;
+        const session = await getSessionFromCtx(ctx);
+        const name = cleanName(session ? session.user.name : (ctx.query as { context?: string } | undefined)?.context);
+        return ctx.json({ ...options, user: { ...options.user, name, displayName: name } });
       }),
     },
     session: { expiresIn: 60 * 60 * 24 * 30, updateAge: 60 * 60 * 24 },   // 30 days, refreshed at most once a day (one D1 row write)

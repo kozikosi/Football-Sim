@@ -48,7 +48,7 @@ export async function signInUrl(f, provider) {
 // --- username + password. The stretching happens here (the free server cannot afford it) and must never change, or old accounts stop opening.
 export async function passwordKey(username, password) {
   const enc = new TextEncoder();
-  const base = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const base = await crypto.subtle.importKey('raw', enc.encode(password.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
   const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('76pancakes.v1:' + username.toLowerCase()), iterations: 600000 }, base, 256);
   return Array.from(new Uint8Array(bits), (x) => x.toString(16).padStart(2, '0')).join('');
 }

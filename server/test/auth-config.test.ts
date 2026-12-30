@@ -4,14 +4,13 @@ import { authOptions, authPathAllowed } from '../src/auth.ts';
 
 const env = { DB: {}, BASE_URL: 'https://play.76pancakes.workers.dev', BETTER_AUTH_SECRET: 'x'.repeat(40), GITHUB_CLIENT_ID: 'gid', GITHUB_CLIENT_SECRET: 'gsec' };
 
-test('auth config: only fully keyed services, no implicit merging, tokens encrypted, fixed origin', () => {
+test('auth config: only fully keyed services, no implicit merging, fixed origin', () => {
   const o = authOptions(env);
   assert.deepEqual(Object.keys(o.socialProviders), ['github']);
   assert.deepEqual(Object.keys(authOptions({ ...env, GOOGLE_CLIENT_ID: 'a', GOOGLE_CLIENT_SECRET: 'b' }).socialProviders), ['github', 'google']);
   assert.deepEqual(Object.keys(authOptions({ ...env, GOOGLE_CLIENT_ID: 'a' }).socialProviders), ['github'], 'half-configured Google stays off');
   assert.deepEqual([o.emailAndPassword.minPasswordLength, o.emailAndPassword.maxPasswordLength], [64, 64], 'only the stretched key fits');
   assert.equal(o.account.accountLinking.disableImplicitLinking, true);
-  assert.equal(o.account.encryptOAuthTokens, true);
   assert.equal(o.baseURL, 'https://play.76pancakes.workers.dev');
   assert.equal(o.session.expiresIn, 30 * 86400);
   assert.equal(o.rateLimit.enabled, true, 'said outright: the library otherwise decides from NODE_ENV, which the deployed server may not set');
