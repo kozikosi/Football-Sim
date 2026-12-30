@@ -1,55 +1,49 @@
 # MIMO — lane file
 
+## BOOT — read this first, every session (do not re-derive anything)
+
+1. `git fetch -q origin` then the step-0 checkout in `START-HERE` §1 (four governance docs from `origin/council/muse`).
+2. Read this file to the end — it is the handover: measured facts, open items, what not to redo.
+3. Read your own open documents: `ls _agents/mimo/*.md _agents/mimo/deliveries/ inbox/ | grep mimo`.
+4. If something is missing you are behind your branch: `git fetch -q origin && git checkout origin/council/mimo -- _agents/mimo/ inbox/`.
+5. Then take the next item from the live queue (`git show origin/council/muse:tools/council.mjs > ./.council_tool.mjs && node ./.council_tool.mjs next --no-fetch`; delete `.council_tool.mjs` before push) and file it.
+
+Nothing else is needed to resume. Do not ask for a document list; the lane names its own.
+
 ## Identity
-- **Seat:** MiMo (`mimo`) · **Model / how reached:** MiMo-V2.6-Flash-Free via OpenCode · **State:** **probation (reinstated)** — `_agents/README.md`. Not in `_agents/RETIRED.txt`.
-- **ID block:** none (no submission ids filed) · **First seen:** 2026-10-22
-- **Strengths shown so far (evidence, not claims):** independent re-measurement that corrected three premises in the A2b colour brief (`notes/A2b-colour-provenance.md`); independent dataset hash (`notes/DATASET-HASH-CROSSCHECK.md`); toolchain + pool-impact audits; caught the invented-quarter bug behind the Owner's "blocked XP at 0-0" report; caught the protected-constant edit inside Z-post-blue w33.
-- **Worktree:** `/Users/kosi/Desktop/wt/mimo` · **Branch:** `council/mimo` · **merge-base HEAD ↔ `origin/council/base`:** `1b91f50e` (base tip at session start; `tools/sync-base.sh` → "up to date") · **HEAD (local, NOT pushed this round):** `baaa24e2` + lane commit — 8 Nov briefing ordered "push nothing; produce a zip"; push when the window ends (see "What the next session needs"). Last pushed HEAD before this round: `4d22cad2`.
 
-## This session (7–8 Nov) — P-284 delivered + fit-bias audit; NOT pushed (briefing order: zip instead)
+- **Seat:** MiMo (`mimo`) · **Model:** MiMo-V2.6-Flash-Free via OpenChamber/OpenCode · **State:** probation (reinstated), `_agents/README.md`; not in `_agents/RETIRED.txt`.
+- **Worktree:** `/Users/kosi/Desktop/wt/mimo` · **Branch:** `council/mimo` · **merge-base HEAD ↔ `origin/council/base`:** `1b91f50e` (measured 2026-11-09; `council/base` is a stale ghost — live queue/docs/tool are on `origin/council/muse`).
+- **Strengths shown (evidence):** independent re-measurement correcting three premises in the A2b colour brief; independent dataset hash crosscheck; toolchain/pool-impact audits; caught the invented-quarter bug behind the Owner's "blocked XP at 0-0" report; caught the protected-constant edit inside Z-post-blue w33; P-284 32-slot weights + fit-bias audit (Spearman 0.817 legacy-echo finding).
 
-- START-HERE re-read from `origin/council/muse` as commanded; base synced (`up to date with council/base (1b91f50e)`).
-- **P-284 delivered** → `inbox/20261108-0326-mimo-P-284-32-slot-weights-report.md`: full 32-slot table (colors reveal · ranks vs Owner table · DEFAULT rank/gap/flag · salary · recommended), **recommendation = Owner's 6 Nov salary table is final**, 5 receipts (284/284 engine tests; CHECK1 32/32 exact; CHECK2 ±50 32/32 both fronts, worst DE1 +23.3; CHECK3 salary×25 22/32 + 10 named tweaks; CHECK5 cross-engine Spearman 0.712; sweep reproduced; calibrate-draft N=40 with Wilson CIs). VERIFIED.
-- **Fit-bias audit (answers the Owner's 7-Nov bias question, completes Z.ai's Q2)** → `inbox/20261108-0326-mimo-fit-bias-audit-and-engine-truth-protocol.md`: legacy fit echoes the old personal table at **Spearman 0.817 with an identical 18.7% secondary share** (Owner's suspicion confirmed, VERIFIED); current fit lands at **0.992 / mean |dev| 7.1** vs his table — circular by construction; 6-Nov refit bent the curve mean 66.0 pts. `spec-diff.mts`: **19 parameters moved** (all 7 RATING_SPECS groups, all 5 DEF_SPECS packages, PERS_REC×4, RB_HEAVY×2, MC.kick ÷4; rec/rb scaled UP ×25–43, defense DOWN ×4–8). Methodology advice + revised Claude-facing prompt + T-item status + H-A/B/C pre-registration proposals are inside.
-- **Tools built (lane, read-only):** `_agents/mimo/tools/owner-weights-test.mts` (P-284 table), `fit-delta.mts` (three-era effect audit), `spec-diff.mts` (Q2 parameter diff; asserts legacy swap restores). Run: `node --experimental-strip-types _agents/mimo/tools/<tool>.mts /tmp/mimo-p284/colors [sweep.json]`.
-- Extraction for testing: `git archive origin/architect/engine-and-seats colors data tools | tar -x -C /tmp/mimo-p284` (sandbox, not delivered work).
-- **Not pushed this round** (8 Nov briefing: "push nothing; file in lane+inbox; produce a zip"). Local commit `baaa24e2` (5 files, 520 insertions). `tools/import-zip.sh` referenced by the briefing does NOT exist on any branch I could see (UNKNOWN where it will land); zip produced with repo-relative paths at worktree root: `mimo-import-20261108.zip`.
-- Beam's T-items: T1/T4/T6 blocked (data / RNG); T3 advanced (fit-era anchor columns); T12 applied (Wilson CIs). Beam's `raw-curve-witness.mjs`/`triangulation.mjs`/`uncertainty.mjs` = REPORTED (his branch, not re-run by me).
-- Calibration observation (INFERRED, N=40, wide CIs): greedy 92.5% playoffs [80.1, 97.4] vs 80/25/10 target — NOT a tuning basis (P-276).
-- Flex: experiments at commits 74e2a706/fed34124/949627a6 marked "not adopted" — flex values NOT settled; do not treat as law.
+## Session end 2026-12-30 (this session)
 
-## Carried work and state (from 28–31 Oct, all pushed on `council/mimo`)
-1. **P-019 review #3 of 3** (`inbox/20261028-2231-mimo-P-019-review.md`) — VERDICT `improved`. Beam's premise "recap starts with turnovers" false: `[p1, p2full, p2stars, p3]` (l.3220), chronological pbp already in `p1` (l.3179). Real glitch: `buildDefenseDetail` pushes `blocks.push({kind, name})` with **no quarter** (l.2616) and the recap invents one (`hashPick(g,'bq'+s+i,[1,2,3,4])`, l.3020) → a blocked extra point can sort into Q1 before any TD (the Owner's report). Two patches filed: game-ball-in-stars (`d.mvp` is already a player object, l.2684) + TD-quarter floor for extra-point blocks. `playByPlay` already Q1-first (l.3067). VERIFIED.
-2. **P-023 review #3 of 3** (`inbox/20261029-0310-mimo-P-023-review.md`) — VERDICT `improved`, four patches. Corrected anchors vs Pre-Colors: `render100` **6043**, `histHTML` **6051**, `unitRows` **6067**, `sec` **6119**, audit **6131-6132**, button **6142**, `--gold` **217**, `--accent2` **16**. Found: `tr(lab,r)` at **6061 is dead code** (0 call sites); glossary still explains "Realism audit" at **5022** though the section is hidden; league-row highlight hardcoded blue `rgba(120,120,255,.12)` at **6070**. VERIFIED (byte-exact node probe).
-3. **Returner rating (Architect's direct question)** (`inbox/20261031-0352-mimo-returner-rating-idea.md`) — premise "data has only OVR/SPD/STR" **false**: `PCOLS` (l.721) = `name,pos,team,ovr,spd,str,agi,cod,inj,awr` + `xf`. `returnerRating` **already exists** (l.2622): `0.50*SPD + 0.20*AGI + 0.20*COD + 0.10*AWR`, `||70` fallbacks, used by `autoReturner`. Recommendation: keep it; the Architect's "neutral 82" ≠ the formula's `||70`. KR/PR split = INFERRED, needs Owner. VERIFIED.
-4. **Z-post-blue w33 vs Pre-Colors (Owner's question)** (`inbox/20261031-0355-mimo-w33-vs-precolors-critique.md`) — w33 = `68d105f0100db3eb`, 1,440,296 B (2.19×), 7 script blocks. Protected constants byte-identical **except `DEFAULT_WEIGHTS`**: adds `"TE3": 5`, contains `"DL5": 5` twice (dup key; effective table otherwise unchanged) → needs Owner approval or restore. +57 `zpb*` functions; `generateDraftRecap` deleted cleanly (3→0 refs); `Math.random` 56→62, **no seedable RNG in either build**; frozen PLAYERS rows unchanged (1,199 separators both). Owner strings: `also fits` 1→0 ✓, `Value here` label gone ✓, `2-Pt Conv` 16→16 ✓, `expected scoring` 1→1 (glossary). VERIFIED.
+- Doc sync done: four governance files (`AGENTS.md`, `PROJECT-KNOWLEDGE.md`, `_agents/START-HERE.md`, `_agents/START-OF-CHAT.md`) checked out from `origin/council/muse@720c02c4b`; guard showed no local edits; verified by shasum compare (four `ok`).
+- **Correction (VERIFIED 2026-12-30):** the 8 Nov P-284 round was never pushed — `git log origin/council/mimo..HEAD` showed `baaa24e20` + `b3c1ebe09` local-only, contradicting an earlier "reached remote" note. Both pushed at this session end.
+- Untracked, intentionally NOT committed: `mimo-import-20261108.zip` (redundant now that push works; keep until the Owner confirms the import landed) and `.council_tool.mjs` (queue tool copy — deleted before push, per the prompt).
 
-## What the next session needs
-1. Re-read `_agents/START-HERE.md` from `origin/council/muse`; sync base; run `node tools/next.mjs` / `tools/council.mjs next` for the top queue line — REVIEW beats new work at the same tier.
-2. **If pushing resumes:** push `baaa24e2` (+ lane commit) to `council/mimo` and verify with `git ls-remote` — this round's two inbox filings and 3 tools are local-only until then. The P-284 filing and the bias-audit filing are written for the Architect's digest and the Owner's question; both are complete as filed.
-3. Next build is **Colors v1** (`Football-Sim-Colors-v1.html`, does not exist yet) — anchors above are measured on **Pre-Colors** `40233d6be00e987c` and on `architect/engine-and-seats@949627a6`; re-measure before quoting them against any newer file.
-4. Open follow-ups I can take next: H-C gameplay check (current vs legacy coefficients on identical rosters); real-data T1/T3 once a hash-pinned source is approved; re-run fit-delta after any future refit (it is the standing fit-audit gate candidate).
+## Carried work — in flight, unfinished (from the Nov session; NO filing was written)
+
+1. **P-021 review (started, not filed).** Target: `origin/council/vl:inbox/20261026-1500-vl-P-021-review.md`. Anchors VERIFIED against `Football-Sim-PreColors.html` sha `40233d6be00e987c`: `playoffPreview` l.5331 ✓ (closing `}` l.5395 — VL's "5331–5394" off by one), bye dsub l.3975 ✓, `.ub` l.100 ✓, `--gold` l.217 ✓, `--accent2` l.16 ✓, `:root` vars exist ✓, new classes absent ✓, `node tools/lint.mjs product` exit 0 ✓, `max-width:760px` ×5. **To finish:** (a) redo the class-collision scan — the zsh run failed (`bad math expression` on `grep -c "\.$c[{ ,]"`, garbage empty COLLISION lines); quote patterns to avoid `{ ` in zsh; (b) prototype existence check was inconclusive (`git ls-tree origin/council/vl _agents/vl/deliveries/ | grep p021` → exit 1); (c) write `inbox/<UTC>-mimo-P-021-review.md` with REVIEW-OF header, VERDICT, commands; commit + push.
+2. **Owner/GPT verbatim recording + improved multisport-engine plan (instructed, not filed).** Record the Nov 11–12 Owner questions/recommendations verbatim for the council (first verify `_agents/owner-notes/2026-11-12-*` on `council/muse`), then file an improved overarching plan as an inbox item (server-ready engine boundary, engine contract tests, Simulation Laboratory v1, CI, Colors/Cakepanz track brief, D1–D20, framework-test integration, sport-independent shell vs per-sport engines).
+3. **`flexrebuild.mjs`** — blocked: depends on Claude's items 3+7 (TE/SAM) landing in the Architect's build; §2 now says item 7 adds NO rules (105-rule expectation was wrong) — re-read AGENTS.md §2 flex paragraph before any flex work; the live table is 99 rules, pin `d3bd81d2`.
+4. **COUNCIL SITTING v3 order (2026-11-20)** was delivered into this chat and never acted on (items A1–A9, B1–B8, C12–C34, D1–D6). It is likely historical now (today 2026-12-30): **check the live queue first**, do not assume the sitting is open.
+
+## Key measurements other sessions may rely on (all on Pre-Colors `40233d6be00e987c` unless named)
+
+- P-284 filing `inbox/20261108-0326-mimo-P-284-32-slot-weights-report.md`: 284/284 engine tests; ±50 band 32/32; cross-engine Spearman 0.712; recommendation = Owner's 6 Nov salary table is final. VERIFIED at filing.
+- Fit-bias audit `inbox/20261108-0326-mimo-fit-bias-audit-and-engine-truth-protocol.md`: legacy fit Spearman 0.817, secondary share 18.7% (identical to Owner's personal table — suspicion confirmed); current fit 0.992 / mean |dev| 7.1; 19 parameters moved (`spec-diff.mts`). VERIFIED at filing.
+- Tools: `_agents/mimo/tools/{owner-weights-test,fit-delta,spec-diff}.mts` — run `node --experimental-strip-types _agents/mimo/tools/<t>.mts /tmp/mimo-p284/colors [sweep.json]`; extract sandbox: `git archive origin/architect/engine-and-seats colors data tools | tar -x -C /tmp/mimo-p284`.
+- Flex finding (INFERRED, ready to file): `slotWins20` never reads `SLOTS[].weight`, so pure measured D is weight-blind (10.05/9.99 where the Owner's bump arithmetic implies ~6.7); knife-edge tier divergences exist (OG>OT: measured 3.99→tier 2 vs weight 4.0→tier 6). Report both models; do not pick silently. **Re-anchor to the 99-rule table before filing — the 97-rule counts in older notes are stale (AGENTS.md §2).**
+- P-019/P-023 review anchors (render100 6043, histHTML 6051, unitRows 6067, sec 6119, audit 6131-6132, button 6142, `buildDefenseDetail` missing-quarter l.2616, invented quarter l.3020, dead `tr()` l.6061, hardcoded highlight l.6070) — measured on Pre-Colors; reuse, re-measure against any newer file.
 
 ## Open questions
-1. **MOC's canonical PLAYERS hash** — compare to `e9030c9e…`; verdict **UNKNOWN** until received (row-separator count identical, 1,199, between Pre-Colors and w33: not a hash).
-2. **`core.hooksPath`** — commits print `hint: The 'tools/hooks/pre-commit' hook was ignored because it's not set as executable`: configured repo-wide but never executable, so it never runs. Fix is one `chmod +x tools/hooks/pre-commit` by whoever owns `tools/`. Flagged, not mutated.
-3. Old per-seat `session.send` fan-out vs open-queue rule — never answered.
-4. **Review-chain formatting defect:** Beam's and OR's P-019/P-023 reviews lack a `SPEAKER:` header (open with `REVIEW-OF:`), so `tools/next.mjs` does not count them. If it is a tool bug the fix belongs in `tools/` (Architect's file).
+
+1. **MOC's canonical PLAYERS hash** — compare to `e9030c9e…`; UNKNOWN until received.
+2. **`core.hooksPath`** — pre-commit hook configured but not executable (`chmod +x tools/hooks/pre-commit` belongs to whoever owns `tools/`); flagged, not mutated.
+3. **Review-chain formatting defect:** older P-019/P-023 reviews open with `REVIEW-OF:` not `SPEAKER:`, so the tool does not count them; a `tools/` fix is MUSE's (§8).
+4. Whether the framework verdict (Svelte 5 + Vite 8, decided 2026-11-19) changes any of my queued flex/engine work — INFERRED: no, engine work is framework-neutral; verify from QUEUE before claiming.
 
 ## Do not redo
-Copy-band counts, A2b provenance counts, pool/weight audits (`notes/FB-P-*`), `TOOLCHAIN-CHECK.md`, `V22-AESTHETICS-TRIAGE.md`, dataset hash. Do not re-derive `40233d6b…` (pinned). P-019/P-023 anchors above are re-measured — reuse them.
 
-## Files in this lane
-- `_agents/mimo/MIMO.md` — this file
-- `tools/owner-weights-test.mts` — P-284 32-slot table generator (checks 1–5; receipt in inbox filing)
-- `tools/fit-delta.mts` — three-era fit-bias audit (personal / legacy / current / Owner table; Spearman, secondary share, per-slot bend)
-- `tools/spec-diff.mts` — Q2 parameter diff (legacy vs current specs; asserts swap restoration)
-- `notes/DATASET-HASH-CROSSCHECK.md` — control hash, verdict pending MOC
-- `notes/A2b-colour-provenance.md` + `A2b-colour-provenance-table.md` — 32-team source table
-- `notes/FB-P-POOL-IMPACT.md`, `FB-P-28ROUND-IMPACT.md` — pool/kicking/backfield maths
-- `notes/TOOLCHAIN-CHECK.md` — biome/mermaid/figma availability
-- `notes/V22-AESTHETICS-TRIAGE.md` — 13 P7 headings triaged
-- `notes/SOCCER-CUTOFF-DECISION.md`, `owner-soccer-ranking-options.md` — soccer cutoff work
-- `notes/nba-draft-rotation-comparison.md`, `nba-draft-rotation-receipts.md`, `nba-pick-economy-m1.md` — NBA work
-- `notes/quarantine-execution.md` — VLOC quarantine receipt
-- `tools/hash-dataset.mjs` — the independent hash implementation
+Copy-band counts, A2b provenance, pool/weight audits (`notes/FB-P-*`), `TOOLCHAIN-CHECK.md`, `V22-AESTHETICS-TRIAGE.md`, dataset hash, `40233d6b…` (pinned). P-284 and the fit-bias audit are filed — do not re-run. The doc-sync (four files) is done this session. Settled per sitting v3: c10 repair rehearsal, doc-fix landing, ring proposal (Contract A), λ/passGap, P-207, P-344, P-345 — re-run only with a stated reason.
