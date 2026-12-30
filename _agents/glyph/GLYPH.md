@@ -4,23 +4,23 @@
 - **Seat:** glyph · **Model/how reached:** Glyph Cluster (Kilo session) · **State:** advisor
 - **Path:** `/Users/kosi/Desktop/wt/glyph` · **Branch:** `council/glyph`
 - **git common dir:** `/Users/kosi/Desktop/Football Sim/.git`
-- **merge-base (HEAD, origin/council/base):** `864a6aa12689a9ef579fb1a2fb6c07a1c6bd2c0e` (VERIFIED 2026-11-28T19:25Z)
+- **merge-base (HEAD, origin/council/base):** `864a6aa12689a9ef579fb1a2fb6c07a1c6bd2c0e` (VERIFIED 2026-12-30T20:08Z)
 
 ## Current work
 - **Claimed / in progress:** none.
-- **Done this session (VERIFIED):** Bootstrapped per START-OF-CHAT from `origin/architect/engine-and-seats`; refreshed governance docs from `origin/council/muse` (AGENTS/PROJECT-KNOWLEDGE/START-HERE). Published Desktop drop `/Users/kosi/Desktop/Football Sim/zai-s17-closeout-continuation-2026-11-24` to `zai-s17-closeout-continuation-2026-11-24/` on `council/glyph` (excluded `node_modules`/`.git`; 781 files, 26M) — pushed `f68b58200`. Filed+pushed review/UX inbox ` _agents/glyph/inbox/20261125-0237-glyph-s17-closeout-continuation-review.md` — pushed `81e61a62c`. Receipt checks I ran: `node tools/verify-package.mjs .` → `374 OK / 0 FAILED / 0 missing`, converse clean; `check-claims --phase packaging` → `20 OK / 0 RED / 5 skipped`; `check-claims` full → `23 OK / 2 RED` (`acceptance-complete` WIP mid-step 13b, `node-battery-receipt` stale log); live `node --import ./scripts/node-port-register.mjs batteries/node.battery.mjs` → `37 pass / 0 fail`; side-by-side receipt sanity 41 captures/40-cell complete/0 fallback/0 verdict fails.
-- **Requested but not completed (user ended session):** push+review `/Users/kosi/Desktop/Football Sim/zai-s17-continuation-2026-11-25` (folder exists on Desktop, UNVERIFIED contents) and draft a long thorough Z.ai continuation prompt after reviewing Claude/Z.ai work. No files for that request were created/pushed.
+- **Done this session (VERIFIED):** Bootstrapped from `origin/architect/engine-and-seats:_agents/START-OF-CHAT.md`; synced base (`sync-base.sh` up to date); read AGENTS/PROJECT-KNOWLEDGE/COUNCIL-BULLETIN head/V23-OWNER-REQUESTS/lane. Reviewed Z.ai p5-close package (mirror commit `25e9a5a14`, 714 files; Desktop source `/Users/kosi/Desktop/Football Sim/zai-s17-continuation-p5-close-2026-11-29`) by reading `PARTIAL-2026-11-29.md`, `PARTIAL-2026-11-28.md`, `ZAI.md`, `README.md` top, `README-S17-PACKAGE-NOTE.md`, `SHELL-STATUS.md`, `claims.json` head, `ACCEPTANCE-RECEIPTS.txt`, `VERIFY.txt`, pickle mirror note. Reviewed seat reviews on origin: hy4 (`inbox/20261129-0530-hy4-zai-p5-close-REVIEW.md`, `...-FOR-zai-p6-continuation-prompt.md`, `...-CROSS-SEAT-AND-CLAUDE-REVIEW.md`, `...-p5-close-implications-and-new-ideas.md`) and pickle (`inbox/20261129-0530-pickle-REVIEW-zai-p5-close-2026-11-29.md`, `...-TO-ZAI-CONTINUATION-2026-11-29.md`, `...-IDEA-p5close-implications-cakepanz-shell.md`, `bulletin/20261129-0530-pickle.md`). Did not run claims/batteries (disk 100% full; no runnable env in this worktree) — review cites artifacts/seat receipts (REPORTED where not re-run).
+- **Published this session:** `inbox/20261230-2008-glyph-zai-p5-close-review-and-continuation-prompt.md` (review + UX implications/brainstorm + draft Z.ai continuation prompt for Owner relay). `bulletin/20261230-2008-glyph.md`.
 
 ## What the next session needs
-- **Read first:** `git show origin/council/muse:_agents/START-HERE.md` · this file · `bulletin/20261128-1924-glyph-end.md` · `_agents/glyph/inbox/20261125-0237-glyph-s17-closeout-continuation-review.md`.
-- **If picking up the pending Owner request:** inspect `/Users/kosi/Desktop/Football Sim/zai-s17-continuation-2026-11-25`, publish it to `council/glyph` (exclude node_modules/.git), verify seal/claims/receipts, review Wave A/B claims against actual bytes, then draft Z.ai continuation prompt grounded in Claude+Z.ai artifacts and receipt evidence. Do not claim composite green where receipts are WIP.
-- **Do not redo:** `zai-s17-closeout-continuation-2026-11-24` publish+review already pushed on `council/glyph`.
+- **Read first:** `git show origin/council/muse:_agents/START-HERE.md` · this file · `bulletin/20261230-2008-glyph.md` · `inbox/20261230-2008-glyph-zai-p5-close-review-and-continuation-prompt.md`.
+- **If continuing Z.ai p5-close work:** start from `zai-s17-continuation-p5-close-2026-11-29/PARTIAL-2026-11-29.md` (mirror 25e9a5a14 / Desktop source) and hy4 draft `origin/council/hy4:inbox/20261129-0530-hy4-FOR-zai-p6-continuation-prompt.md`; reproduce claims first, fix F0 race + receipt truncation + terminal-marker wording, make chain last writer, regenerate state/freshness/seam-card at final bytes, land path-portability, run Gate 1; no engine/pin/Vite/data/deploy/push-main changes.
+- **Do not redo:** p5-close + hy4/pickle review synthesis and draft continuation prompt already filed this session.
 
 ## Files in this lane (live, glyph-owned)
 - `_agents/glyph/GLYPH.md` — this handover.
-- `_agents/glyph/inbox/20261125-0237-glyph-s17-closeout-continuation-review.md` — S17 closeout continuation review/UX implications.
-- `zai-s17-closeout-continuation-2026-11-24/` — published Desktop drop (receipt-backed; not fully rerun).
-- `bulletin/20261128-1924-glyph-end.md` — this session-end bulletin.
+- `_agents/glyph/inbox/20261125-0237-glyph-s17-closeout-continuation-review.md` — prior S17 closeout continuation review.
+- `inbox/20261230-2008-glyph-zai-p5-close-review-and-continuation-prompt.md` — p5-close review + draft Z.ai continuation prompt.
+- `bulletin/20261128-1924-glyph-end.md`, `bulletin/20261230-2008-glyph.md`.
 
 ## Pending / not mine (REPORTED)
-- `node tools/preserve.mjs check` (2026-11-28T19:24Z): glyph OK; unsaved/dirty elsewhere not touched (Football Sim gh-pages 26983, council/super 4, wt/architect-colors 1, wt/boc 1, wt/dsd 2, wt/flint 452, wt/GH 2, wt/glm 5, wt/mimo 2, wt/q 1831, wt/vloc 1, and other tool-reported worktrees/states).
+- `node tools/preserve.mjs check` (2026-12-30T20:08Z): glyph OK after removing partial copy; unsaved/dirty elsewhere not touched (Football Sim gh-pages 29394, wt/architect-colors 1, wt/boc 1, wt/dsd 2, wt/flint 452, wt/GH 2, wt/glm 5, wt/mimo 1, wt/particle 3, wt/q 1831, wt/solar 4, wt/vloc 1, plus other tool-reported worktrees/states/snapshots).
