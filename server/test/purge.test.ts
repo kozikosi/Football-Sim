@@ -44,7 +44,7 @@ test('purge removes sign-in records once they have expired, as the sign-in libra
   const db = await memoryD1();
   const auth = await authFor({ DB: db, BASE_URL: 'https://play.76pancakes.workers.dev', BETTER_AUTH_SECRET: 'purge-test-' + 'p4$Wm8&tRz2!'.repeat(4), GITHUB_CLIENT_ID: 'g', GITHUB_CLIENT_SECRET: 's' });
   const { internalAdapter } = await auth.$context;
-  await db.run('INSERT INTO "user" VALUES (\'u\', \'u\', \'u@example.com\', 1, NULL, ?, ?)', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z');
+  await db.run('INSERT INTO "user" (id, name, email, "emailVerified", image, "createdAt", "updatedAt") VALUES (\'u\', \'u\', \'u@example.com\', 1, NULL, ?, ?)', '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z');
   const start = Date.now();
   await internalAdapter.createSession('u');                                                                                  // lasts 30 days
   await internalAdapter.createVerificationValue({ identifier: 'abandoned-sign-in', value: '{}', expiresAt: new Date(start + 600000) });   // lasts 10 minutes

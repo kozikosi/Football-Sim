@@ -6,7 +6,7 @@ import { getMigrations } from 'better-auth/db/migration';
 import { authOptions } from '../src/auth.ts';
 
 export async function compileAuthSql(): Promise<string> {
-  const opts = authOptions({ DB: new DatabaseSync(':memory:'), BASE_URL: 'https://example.invalid', BETTER_AUTH_SECRET: 'x'.repeat(40), GITHUB_CLIENT_ID: 'x', GITHUB_CLIENT_SECRET: 'x' });
+  const opts = authOptions({ DB: new DatabaseSync(':memory:'), BASE_URL: 'https://example.invalid', BETTER_AUTH_SECRET: 'x'.repeat(40) });
   const { compileMigrations } = await getMigrations(opts as never);
   return await compileMigrations();
 }

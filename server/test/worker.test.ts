@@ -13,7 +13,7 @@ const SECRET = 'worker-test-' + 'k7!Qz2#mVx9@'.repeat(4);
 async function signedIn() {
   const db = await memoryD1();
   const now = new Date().toISOString(), later = new Date(Date.now() + 864e5 * 30).toISOString();
-  await db.run('INSERT INTO "user" VALUES (\'u\', \'u\', \'u@example.com\', 1, NULL, ?, ?)', now, now);
+  await db.run('INSERT INTO "user" (id, name, email, "emailVerified", image, "createdAt", "updatedAt") VALUES (\'u\', \'u\', \'u@example.com\', 1, NULL, ?, ?)', now, now);
   await db.run('INSERT INTO "session" VALUES (\'s\', ?, \'tok\', ?, ?, NULL, NULL, \'u\')', later, now, now);
   const env = { DB: db, BASE_URL: ORIGIN, BETTER_AUTH_SECRET: SECRET, GITHUB_CLIENT_ID: 'g', GITHUB_CLIENT_SECRET: 's' };
   const cookie = '__Secure-better-auth.session_token=' + encodeURIComponent('tok.' + createHmac('sha256', SECRET).update('tok').digest('base64'));

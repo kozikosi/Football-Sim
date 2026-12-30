@@ -1,16 +1,82 @@
-// Better Auth wiring (contract section 4). GitHub at v1; Google only when both of its secrets are set (it is not verified against Google yet).
-// Credentials never touch our code: the library owns OAuth state, PKCE, tokens and the session cookie. Email/password is off.
+// Better Auth wiring (contract section 4; Owner 29 Dec: every practical way to sign up, none requiring GitHub).
+// Outside services appear only when BOTH their keys are set. Passkeys and username + password need no outside service.
+// No email address is ever stored: every account gets a placeholder under users.invalid, so nothing can be merged, guessed or leaked by email.
 import { betterAuth } from 'better-auth';
+import { APIError, createAuthMiddleware, getSessionFromCtx } from 'better-auth/api';
+import { username } from 'better-auth/plugins/username';
+import { passkey } from '@better-auth/passkey';
 
-export interface AuthEnv {
+export const SOCIAL = ['github', 'google', 'discord', 'microsoft', 'facebook', 'twitch'] as const;
+export type Social = (typeof SOCIAL)[number];
+
+export type AuthEnv = {
   DB: unknown;                       // the D1 binding; Better Auth detects it (batch/exec/prepare) and uses its built-in D1 dialect
-  BASE_URL: string;                  // fixed public origin, e.g. https://play.76pancakes.workers.dev (a var, not derived from the request)
+  BASE_URL: string;                  // fixed public origin (a var, not derived from the request). Passkeys are tied to its hostname.
   BETTER_AUTH_SECRET: string;        // `wrangler secret put`, set by the Owner, 32+ random bytes
-  GITHUB_CLIENT_ID: string;
-  GITHUB_CLIENT_SECRET: string;      // `wrangler secret put`
-  GOOGLE_CLIENT_ID?: string;
-  GOOGLE_CLIENT_SECRET?: string;
+} & { [K in `${Uppercase<Social>}_CLIENT_ID` | `${Uppercase<Social>}_CLIENT_SECRET`]?: string };
+
+const keysOf = (env: AuthEnv, p: Social): { clientId: string; clientSecret: string } | null => {
+  const up = p.toUpperCase() as Uppercase<Social>, clientId = env[`${up}_CLIENT_ID`], clientSecret = env[`${up}_CLIENT_SECRET`];
+  return clientId && clientSecret ? { clientId, clientSecret } : null;
+};
+export const signInMethods = (env: AuthEnv) => ({ social: SOCIAL.filter((p) => keysOf(env, p) !== null), passkey: true, password: true });
+
+const placeholder = (kind: string, id: unknown): string => `${kind}-${String(id).toLowerCase()}@users.invalid`;
+// Each service's stable account id. The email and picture it sends are dropped here, before anything is written.
+const ID_OF: Record<Social, string> = { github: 'id', google: 'sub', discord: 'id', microsoft: 'oid', facebook: 'id', twitch: 'sub' };
+// Ask for as little as each service allows: nothing here uses an email address.
+const EXTRA: Partial<Record<Social, Record<string, unknown>>> = {
+  discord: { disableDefaultScope: true, scope: ['identify'] },
+  facebook: { disableDefaultScope: true, scope: ['public_profile'] },
+  microsoft: { tenantId: 'common', disableProfilePhoto: true },
+};
+function socialProviders(env: AuthEnv): Record<string, unknown> {
+  return Object.fromEntries(SOCIAL.flatMap((p) => {
+    const keys = keysOf(env, p);
+    return keys ? [[p, { ...keys, ...EXTRA[p], mapProfileToUser: (profile: Record<string, unknown>) => ({ email: placeholder(p, profile[ID_OF[p]] ?? profile.sub), emailVerified: false, image: undefined }) }]] : [];
+  }));
 }
+
+// Password accounts. The browser stretches the password (PBKDF2, 600,000 rounds, colors/public/account/account.js) and sends the 64-hex result,
+// because doing that here would take about 56 ms and the free plan allows 10 per request. The server keeps a salted hash of what it receives.
+const STRETCHED = /^[0-9a-f]{64}$/;
+const hex = (b: ArrayBuffer | Uint8Array): string => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
+const digest = async (salt: string, key: string): Promise<string> => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + key)));
+const password = {
+  hash: async (key: string) => { const salt = hex(crypto.getRandomValues(new Uint8Array(16))); return `s1$${salt}$${await digest(salt, key)}`; },
+  verify: async ({ hash, password: key }: { hash: string; password: string }) => {
+    const [v, salt, want] = hash.split('$');
+    if (v !== 's1' || !salt || !want) return false;
+    const got = await digest(salt, key);
+    let diff = got.length ^ want.length;
+    for (let i = 0; i < got.length; i++) diff |= got.charCodeAt(i) ^ want.charCodeAt(i);
+    return diff === 0;
+  },
+};
+
+const PASSKEY_ADD_MINUTES = 10;   // adding a passkey to an existing account needs a sign-in this recent
+function passkeys(env: AuthEnv) {
+  const origin = new URL(env.BASE_URL);
+  return passkey({
+    rpID: origin.hostname, rpName: '76 Pancakes', origin: origin.origin,
+    authenticatorSelection: { residentKey: 'required', userVerification: 'required' },
+    registration: {
+      requireSession: false,
+      // Nothing is written here: the account is created only after the passkey has been checked.
+      resolveUser: async ({ context }: { context?: string | null }) => ({ id: crypto.randomUUID(), name: cleanName(context), displayName: cleanName(context) }),
+      afterVerification: async ({ ctx, user }) => {
+        const session = await getSessionFromCtx(ctx);
+        if (session) {
+          if (Date.now() - new Date(session.session.createdAt).getTime() > PASSKEY_ADD_MINUTES * 60000) throw new APIError('FORBIDDEN', { message: 'Sign out and in again, then add the passkey.' });
+          return;
+        }
+        const made = await ctx.context.internalAdapter.createUser({ name: user.name, email: placeholder('pk', user.id), emailVerified: false });
+        return { userId: made.id };
+      },
+    },
+  });
+}
+const cleanName = (s: unknown): string => (typeof s === 'string' ? s.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 40) : '') || 'Player';
 
 export function authOptions(env: AuthEnv) {
   return {
@@ -18,11 +84,19 @@ export function authOptions(env: AuthEnv) {
     baseURL: env.BASE_URL,
     basePath: '/api/auth',
     secret: env.BETTER_AUTH_SECRET,
-    emailAndPassword: { enabled: false },
-    account: { encryptOAuthTokens: true },   // GitHub's access/refresh tokens are not needed after sign-in; if stored at all they are encrypted
-    socialProviders: {
-      github: { clientId: env.GITHUB_CLIENT_ID, clientSecret: env.GITHUB_CLIENT_SECRET },
-      ...(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET } } : {}),
+    emailAndPassword: { enabled: true, minPasswordLength: 64, maxPasswordLength: 64, password },
+    account: { encryptOAuthTokens: true, accountLinking: { disableImplicitLinking: true } },
+    socialProviders: socialProviders(env),
+    plugins: [username(), passkeys(env)],
+    hooks: {
+      // Username sign-up arrives on the library's email route: require the username and set the email and name ourselves.
+      before: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== '/sign-up/email') return;
+        const b = (ctx.body ?? {}) as Record<string, unknown>;
+        if (typeof b.username !== 'string' || !b.username) throw new APIError('BAD_REQUEST', { message: 'Choose a username.' });
+        if (typeof b.password !== 'string' || !STRETCHED.test(b.password)) throw new APIError('BAD_REQUEST', { message: 'This password was not prepared by the sign-up page.' });
+        return { context: { body: { username: b.username, password: b.password, name: b.username, email: placeholder('u', b.username) } } };
+      }),
     },
     session: { expiresIn: 60 * 60 * 24 * 30, updateAge: 60 * 60 * 24 },   // 30 days, refreshed at most once a day (one D1 row write)
     // Per-address limit on /api/auth/* (sign-in: 3 in 10 seconds). Counted in each server instance's memory, so it slows a hammering visitor
@@ -35,11 +109,14 @@ export function authOptions(env: AuthEnv) {
   };
 }
 
-// The ONLY auth routes reachable from outside. Better Auth ships ~30 (change-email, delete-user, set-password, reset-password...);
+// The ONLY auth routes reachable from outside. The library ships ~40 (change-email, delete-user, link-social, list-passkeys...);
 // none of them is wanted at v1, so the Worker forwards nothing outside this list (a test enforces it, end to end).
 export const AUTH_ALLOW: readonly [string, RegExp][] = [
-  ['POST', /^\/api\/auth\/sign-in\/social$/],
-  ['GET', /^\/api\/auth\/callback\/(github|google)$/],
+  ['POST', /^\/api\/auth\/sign-in\/(social|username)$/],
+  ['POST', /^\/api\/auth\/sign-up\/email$/],   // username sign-up (see the hook above)
+  ['GET', /^\/api\/auth\/callback\/(github|google|discord|microsoft|facebook|twitch)$/],
+  ['GET', /^\/api\/auth\/passkey\/generate-(register|authenticate)-options$/],
+  ['POST', /^\/api\/auth\/passkey\/verify-(registration|authentication)$/],
   ['GET', /^\/api\/auth\/get-session$/],
   ['POST', /^\/api\/auth\/sign-out$/],
   ['GET', /^\/api\/auth\/(ok|error)$/],

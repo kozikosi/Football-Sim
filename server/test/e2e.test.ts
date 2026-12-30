@@ -90,7 +90,7 @@ test('e2e: sign-in, isolation, CSRF, route allowlist, sign-out, token encryption
   assert.equal(((await (await send('/api/saves/nfl/A', { cookie: alice.cookie })).json()) as any).envelope.saveRevision, 1, 'the cross-origin write changed nothing');
 
   // Only the allowlisted auth routes exist.
-  for (const [method, path] of [['POST', '/api/auth/sign-up/email'], ['POST', '/api/auth/sign-in/email'], ['POST', '/api/auth/change-email'], ['POST', '/api/auth/change-password'],
+  for (const [method, path] of [['POST', '/api/auth/sign-in/email'], ['POST', '/api/auth/change-email'], ['POST', '/api/auth/change-password'],
     ['POST', '/api/auth/delete-user'], ['POST', '/api/auth/set-password'], ['POST', '/api/auth/request-password-reset'], ['GET', '/api/auth/list-sessions'], ['POST', '/api/auth/update-user']])
     assert.equal((await send(path, { method, cookie: alice.cookie, body: method === 'POST' ? '{}' : undefined })).status, 404, method + ' ' + path);
 
@@ -110,8 +110,8 @@ test('e2e: DELETE /api/account removes the user and every row, kills the session
   const del = (cookie: string, body: unknown, origin: string | null = ORIGIN) => send('/api/account', { method: 'DELETE', cookie, origin, body: JSON.stringify(body) });
   for (const c of [carol, dave])
     assert.equal((await send('/api/saves/nfl/A', { method: 'PUT', cookie: c.cookie, body: JSON.stringify({ envelope: draftEnv('A', 'lineage-' + c.cookie.slice(-6), 1), base: null }) })).status, 200);
-  const userId = async (email: string) => ((await d1.prepare('SELECT id FROM "user" WHERE email = ?').bind(email).first()) as any)?.id as string | undefined;
-  const carolId = (await userId('carol@example.com'))!, daveId = (await userId('dave@example.com'))!;
+  const userId = async (name: string) => ((await d1.prepare('SELECT id FROM "user" WHERE name = ?').bind(name).first()) as any)?.id as string | undefined;
+  const carolId = (await userId('carol'))!, daveId = (await userId('dave'))!;
   assert.ok(carolId && daveId);
 
   assert.equal((await del(carol.cookie, { confirm: true }, 'https://evil.example')).status, 403, 'cross-origin delete refused');
@@ -123,14 +123,14 @@ test('e2e: DELETE /api/account removes the user and every row, kills the session
   assert.equal(((await r.json()) as any).deleted.users, 1);
   for (const t of ['saves', 'save_history', 'runs', 'shares']) assert.equal(((await d1.prepare(`SELECT COUNT(*) n FROM ${t} WHERE user_id = ?`).bind(carolId).first()) as any).n, 0, t);
   for (const t of ['session', 'account']) assert.equal(((await d1.prepare(`SELECT COUNT(*) n FROM "${t}" WHERE "userId" = ?`).bind(carolId).first()) as any).n, 0, t);
-  assert.equal(await userId('carol@example.com'), undefined);
+  assert.equal(await userId('carol'), undefined);
   assert.equal((await send('/api/saves', { cookie: carol.cookie })).status, 401, 'her old cookie no longer works');
   assert.equal((await send('/api/saves', { cookie: dave.cookie })).status, 200, "Dave's session is unaffected");
   assert.equal(((await (await send('/api/saves', { cookie: dave.cookie })).json()) as any).saves.length, 1);
 
   const again = await login('carol');
   assert.deepEqual(((await (await send('/api/saves', { cookie: again.cookie })).json()) as any).saves, [], 'a fresh, empty account');
-  assert.notEqual(await userId('carol@example.com'), carolId, 'a new user id');
+  assert.notEqual(await userId('carol'), carolId, 'a new user id');
 });
 
 // Sign-in is the one part anyone on the internet can call, so it is checked from outside, as a stranger would call it.

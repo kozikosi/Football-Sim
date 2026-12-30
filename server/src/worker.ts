@@ -1,7 +1,7 @@
 // The deployed entry point. Static assets are served by Cloudflare before this runs; `run_worker_first: ["/api/*"]` sends only /api/* here.
 import { failure, handle, refusal } from './api.ts';
 import { purgeExpired } from './store.ts';
-import { authFor, authPathAllowed } from './auth.ts';
+import { authFor, authPathAllowed, signInMethods } from './auth.ts';
 import type { AuthEnv } from './auth.ts';
 import type { Env } from './api.ts';
 import type { D1Like } from './d1.ts';
@@ -11,13 +11,14 @@ const json = (status: number, body: unknown): Response => new Response(JSON.stri
 export default {
   async fetch(req: Request, env: AuthEnv & Env): Promise<Response> {
     const url = new URL(req.url);
+    // Every state-changing request must come from our own origin (CSRF defence in depth on top of SameSite=Lax), sign-in and sign-up included.
+    if (req.method !== 'GET' && req.method !== 'HEAD' && req.headers.get('origin') !== new URL(env.BASE_URL).origin) return json(403, { error: 'bad-origin', message: 'cross-origin request refused' });
+    if (req.method === 'GET' && url.pathname === '/api/sign-in-methods') return json(200, signInMethods(env));
     if (url.pathname.startsWith('/api/auth/') || url.pathname === '/api/auth') {
       if (!authPathAllowed(req.method, url.pathname)) return json(404, { error: 'not-found', message: 'unknown route' });
       try { return (await refusal(env.DB)) ?? (await (await authFor(env)).handler(req)); }
       catch (e) { return failure(e, new Date(), req); }
     }
-    // CSRF defence in depth on top of SameSite=Lax: every state-changing request must come from our own origin.
-    if (req.method !== 'GET' && req.method !== 'HEAD' && req.headers.get('origin') !== new URL(env.BASE_URL).origin) return json(403, { error: 'bad-origin', message: 'cross-origin request refused' });
     return handle(req, env, async (r) => (await (await authFor(env)).api.getSession({ headers: r.headers }))?.user.id ?? null);
   },
   // Cron trigger (wrangler.jsonc `triggers.crons`): daily cleanup of saves deleted 30+ days ago.

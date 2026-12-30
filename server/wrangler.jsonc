@@ -20,5 +20,7 @@
   "triggers": { "crons": ["17 3 * * *"] },   // daily purge of soft-deleted saves (store.ts purgeExpired)
   "vars": { "BASE_URL": "https://play.76pancakes.workers.dev" }   // the exact hostname is pinned at the rehearsal (the account subdomain is the Owner's)
   // Secrets, set by the Owner with `wrangler secret put <NAME>` (never in this repo, a chat, or a log):
-  //   BETTER_AUTH_SECRET   (32+ random bytes)   GITHUB_CLIENT_ID   GITHUB_CLIENT_SECRET   [optional: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET]
+  //   BETTER_AUTH_SECRET (32+ random bytes), required.
+  //   Each pair turns on that sign-in button; leave a pair out and it stays hidden: GITHUB_, GOOGLE_, DISCORD_, MICROSOFT_, FACEBOOK_, TWITCH_ + CLIENT_ID and CLIENT_SECRET.
+  //   Passkeys and username + password need no keys.
 }
