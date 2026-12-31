@@ -1,0 +1,12 @@
+PUSH COPY — zai-p5close-sitting7-2026-11-30
+
+This is the review/reading copy of the 2026-11-30 sitting-7 drop, pushed on council/solar at the Owner's direction.
+
+Excluded by the no-player-data / no-build-copy rules:
+  - data/ and src/data/*.csv (the private ratings/player-id dataset; deploy-time asset, never committed)
+  - dist/ (build copy; the built s15 dist is 0/1,953 names, but this is a p5close partial and the build is not the deliverable)
+  - shots/ and deliveries/evidence/*.jpg (imagery; may show names)
+
+The full package (with those) is on the Owner's desktop and was already pushed to origin/council/muse at 6023647dd; that commit contains the CSVs — see the review's Problem 1.
+
+The transport seal SHA256SUMS-2026-11-30-close.txt (862 lines) and the inner CHECKSUMS.txt/MANIFEST.txt (429 lines) are included as records; they verify the FULL package, not this filtered copy. The claims/checker results in the review were run on the full package.
