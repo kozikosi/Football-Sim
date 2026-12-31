@@ -25,6 +25,7 @@
     "types": ["vite/client"],
     "noEmit": true
   },
+  // The product UI (src/ui) is checked by tsconfig.ui.json with a bundler's module rules.
   "include": ["src/**/*.ts"],
-  "exclude": ["node_modules", "test", "tools"]
+  "exclude": ["node_modules", "test", "tools", "src/ui"]
 }

@@ -1,73 +1,86 @@
 <!doctype html>
+<!-- The player's own account page, served at /account/ by every build (Cloudflare Workers Static Assets copies
+     public/ to the root). LOGIC: Architect's colors/public/account/account.js, vendored BYTE-IDENTICAL
+     (git blob d051e15ac7652a6026736c188486971f7e3889fe at architect/engine-and-seats@272ce09) — his server
+     tests (server/test/account-page.test.ts) import that file and describe it. LOOK: S16 (Z.ai, the UI/UX
+     executor; the Owner: "w89 is a guideline… always improve") — this document restyles the page in the
+     shell's chrome (the w89 sky, the wordmark, the glass panel, the pill buttons, Cinzel for headings).
+     Every id, data-view, button type and label/for pair the script touches is kept exactly; the copy is
+     the Architect's, with one added line under the Owner's unsigned-play rule (2026-12-30). The script
+     never reads or writes the browser's storage, so saves on the device stay whatever happens here. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your account · 76 Pancakes</title>
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-<style>
-  :root { color-scheme: light dark; }
-  body { font: 17px/1.5 system-ui, sans-serif; max-width: 32rem; margin: 0 auto; padding: 24px 16px; overflow-wrap: anywhere; }
-  h1 { font-size: 1.4rem; margin: 0 0 16px; }
-  button { font: inherit; padding: 10px 16px; margin: 0 8px 8px 0; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
-  button.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
-  button:disabled { opacity: .5; }
-  input { font: inherit; box-sizing: border-box; width: 100%; padding: 10px; margin: 4px 0 12px; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; }
-  h2 { font-size: 1.1rem; margin: 24px 0 8px; }
-  #social { display: flex; flex-direction: column; gap: 8px; }
-  #social button { margin: 0; }
-  [hidden] { display: none !important; }
-</style>
+<link rel="stylesheet" href="/account/account.css">
 </head>
 <body>
-<h1>Your account</h1>
-<p id="status" role="status"></p>
-<noscript><p>This page needs JavaScript.</p></noscript>
+<header class="acct-bar">
+  <span class="acct-brand" aria-label="76 Pancakes">76 P<strong>a</strong>ncakes</span>
+  <a class="acct-back" href="/">Back to the game</a>
+</header>
+<main class="acct-panel" aria-labelledby="acct-title">
+  <h1 id="acct-title" class="acct-title">Your account</h1>
+  <p class="acct-lede">Signing in is optional. Everything works on this device without an account — an account only carries your saves between devices and keeps your season results.</p>
+  <p id="status" class="acct-status" role="status"></p>
+  <noscript><p>This page needs JavaScript.</p></noscript>
 
-<section data-view="out" hidden>
-  <p>Create an account or sign in. We never ask for your email. To delete an account, sign in the way you created it.</p>
-  <div id="social"></div>
+  <section data-view="out" hidden>
+    <p class="acct-line">Create an account or sign in. We never ask for your email. To delete an account, sign in the way you created it.</p>
+    <div id="social" class="acct-social"></div>
 
-  <div id="passkeys" hidden>
-    <h2>Passkey</h2>
-    <p>Use your face, fingerprint or screen lock. No password.</p>
-    <label for="display">Name to show (new accounts)</label>
-    <input id="display" maxlength="40" autocomplete="nickname">
-    <button type="button" id="passkey-create">Create with a passkey</button>
-    <button type="button" id="passkey-signin">Sign in with a passkey</button>
-  </div>
+    <div id="passkeys" class="acct-block" hidden>
+      <h2 class="acct-h2">Passkey</h2>
+      <p class="acct-line">Use your face, fingerprint or screen lock. No password.</p>
+      <label class="acct-label" for="display">Name to show (new accounts)</label>
+      <input id="display" class="acct-input" maxlength="40" autocomplete="nickname">
+      <div class="acct-row">
+        <button type="button" id="passkey-create" class="acct-btn acct-primary">Create with a passkey</button>
+        <button type="button" id="passkey-signin" class="acct-btn">Sign in with a passkey</button>
+      </div>
+    </div>
 
-  <form id="password-form" hidden>
-    <h2>Username and password</h2>
-    <label for="username">Username</label>
-    <input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30">
-    <label for="password">Password (10 characters or more)</label>
-    <input id="password" type="password" autocomplete="current-password">
-    <button type="submit">Sign in</button>
-    <button type="button" id="password-create">Create account</button>
-    <p>There is no password reset, because we hold no email. Keep your password somewhere safe.</p>
-  </form>
-</section>
+    <form id="password-form" class="acct-block" hidden>
+      <h2 class="acct-h2">Username and password</h2>
+      <label class="acct-label" for="username">Username</label>
+      <input id="username" class="acct-input" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30">
+      <label class="acct-label" for="password">Password (10 characters or more)</label>
+      <input id="password" class="acct-input" type="password" autocomplete="current-password">
+      <div class="acct-row">
+        <button type="submit" class="acct-btn acct-primary">Sign in</button>
+        <button type="button" id="password-create" class="acct-btn">Create account</button>
+      </div>
+      <p class="acct-note">There is no password reset, because we hold no email. Keep your password somewhere safe.</p>
+    </form>
+    <p class="acct-note acct-note-last">Use the same sign-in method next time — two methods make two accounts.</p>
+  </section>
 
-<section data-view="in" hidden>
-  <p>Signed in as <strong id="who"></strong></p>
-  <button id="delete" class="danger">Delete my account</button>
-  <button id="addpasskey" hidden>Add a passkey</button>
-  <button id="signout">Sign out</button>
-</section>
+  <section data-view="in" hidden>
+    <p class="acct-line acct-signed">Signed in as <strong id="who" class="acct-who"></strong></p>
+    <div class="acct-row">
+      <button id="addpasskey" class="acct-btn" hidden>Add a passkey</button>
+      <button id="signout" class="acct-btn">Sign out</button>
+      <button id="delete" class="acct-btn acct-danger">Delete my account</button>
+    </div>
+    <p class="acct-note">Signing out never removes the saves on this device.</p>
+  </section>
 
-<section data-view="confirm" hidden>
-  <p><strong>Delete your account for good?</strong> This removes your cloud saves, season results, share links and sign-in details. It cannot be undone here.</p>
-  <p>Saves stored in this browser stay. Server logs and recovery copies expire within 7 days. A passkey stays in your device's password settings until you remove it there.</p>
-  <button id="confirm" class="danger">Yes, delete everything</button>
-  <button id="cancel">Cancel</button>
-</section>
+  <section data-view="confirm" hidden>
+    <p class="acct-line"><strong>Delete your account for good?</strong> This removes your cloud saves, season results, share links and sign-in details. It cannot be undone here.</p>
+    <p class="acct-line">Saves stored in this browser stay. Server logs and recovery copies expire within 7 days. A passkey stays in your device's password settings until you remove it there.</p>
+    <div class="acct-row">
+      <button id="confirm" class="acct-btn acct-danger">Yes, delete everything</button>
+      <button id="cancel" class="acct-btn">Cancel</button>
+    </div>
+  </section>
 
-<section data-view="done" hidden>
-  <p><strong>Your account is deleted.</strong> You are signed out.</p>
-</section>
-
-<p><a href="/">Back to the game</a></p>
+  <section data-view="done" hidden>
+    <p class="acct-line"><strong>Your account is deleted.</strong> You are signed out. The saves on this device are untouched.</p>
+  </section>
+</main>
 <script type="module" src="/account/account.js"></script>
 </body>
 </html>
