@@ -1,0 +1,106 @@
+{
+  "at": "2026-12-31T17:01:41.549Z",
+  "mapping": "zai-A (gold = won the Super Bowl)",
+  "results": [
+    {
+      "law": "G1 the default mapping: every engine outcome → its tier (missed → none · wild-card → bronze · a playoff win → silver · Super Bowl loss → silver · champion → gold · 20-0 → legendary)",
+      "verdict": "PASS",
+      "detail": "missed-playoffs/0w→null wild-card/0w→bronze divisional/1w→silver divisional/0w→bronze conference/2w→silver super-bowl-loss/3w→silver champion/3w→gold champion/3w/perfect→legendary"
+    },
+    {
+      "law": "G1b the Super Bowl loss is captioned honestly under the default (silver, \"reached the Super Bowl\")",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "law": "G2 the 20-0 law: a perfect champion is legendary; a champion with a loss or a tie is gold",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "law": "G2b from the payload: 17 regular wins + the title with every playoff game won → perfect → legendary (the playoff wins counted, 4 rounds)",
+      "verdict": "PASS",
+      "detail": "playoffWins=4 perfect=true"
+    },
+    {
+      "law": "G2c from the payload: one tie anywhere ends \"perfect\" (a 16-0-1 champion is gold, never legendary)",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "law": "G3 a team keeps its highest tier across seasons (KC: a title, then a missed season → still gold); franchises are independent (BUF silver)",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "law": "G3b the team row carries its seasons, best record and the caption of its best run",
+      "verdict": "PASS",
+      "detail": "{\"team\":\"Kansas City Chiefs\",\"tier\":\"gold\",\"seasons\":3,\"bestW\":11,\"bestL\":6,\"bestT\":0,\"bestAt\":\"2027-01-01T00:00:00.000Z\",\"caption\":\"won the Super Bowl\"}"
+    },
+    {
+      "law": "G4 the mapping is DATA: switching gold to \"reached the Super Bowl\" moves the Super Bowl loss to gold and keeps the champion captioned \"won\"; the default id names proposal A",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "law": "G5 the ledger: idempotent on (team, year, at); corrupt, foreign-version and absent text → an EMPTY ledger, never a repair",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "law": "G5b the ledger caps at 2,000 rows (the oldest drop)",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "law": "G6 facts come from the payload: a bye team that lost its first playoff game has 0 playoff wins (bronze under the default); w/l/t read the table; a payload without a table still yields a fact",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "law": "G7 no numeric score: the module never reads a points value; no tier output and no career row carries a points or score field (the Owner rejected the number)",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "law": "G8 colour is never alone: every badge has a screen-reader label in words (tier + caption + team)",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "law": "G9 the server fold merges as MINIMUM tiers (titles → gold, playoffs → bronze), never adds a row for a team the device already proved, never downgrades a local fact; legendPoints is ignored",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "law": "G9b a single-franchise perfectSeasons → one legendary row; two franchises → never (the fold cannot say which team)",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "law": "G10 a tier rise is reported for each NEW tier (first playoff season → bronze; a later conference run → silver) and never for a repeat or a lower tier",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "law": "G11 the career list: every season recorded on this device, the most recently finished first; a server fold (at \"server\") is a tier, never a season",
+      "verdict": "PASS",
+      "detail": "Miami Dolphins 2030 > Buffalo Bills 2029 > Kansas City Chiefs 2028 > Kansas City Chiefs 2027"
+    },
+    {
+      "law": "G12 each career row carries the tier and the caption its OWN season earned (a missed season reads \"No tier · missed the playoffs\")",
+      "verdict": "PASS",
+      "detail": "none: missed the playoffs | silver: reached the Super Bowl | gold: won the Super Bowl | bronze: reached the playoffs"
+    },
+    {
+      "law": "G13 the playoff run is the record the results support: a Super Bowl lost after three wins reads 3-1; a champion with the bye reads 3-0; a row recorded before the games were stored reads as wins only — its losses are null, never a guess",
+      "verdict": "PASS",
+      "detail": "{\"w\":3,\"l\":1} · {\"w\":3,\"l\":0} · {\"w\":3,\"l\":null}"
+    },
+    {
+      "law": "G14 the ledger round-trips the playoff games played; a row stored before the field existed parses with 0 and reads as wins only",
+      "verdict": "PASS",
+      "detail": ""
+    }
+  ]
+}

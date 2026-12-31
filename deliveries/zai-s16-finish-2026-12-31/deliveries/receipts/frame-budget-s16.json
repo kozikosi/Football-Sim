@@ -1,0 +1,163 @@
+{
+  "at": "2026-12-31T17:02:13.006Z",
+  "convention": {
+    "phone": "390×844 · 2× · touch · CPU 4× (the DevTools protocol throttle; Lighthouse's mid-range-phone convention)",
+    "desktop": "1280×800 · 1× · no throttle",
+    "renderer": "headless Chromium, software rasterisation (no GPU) — read the scenes against each other on one device",
+    "frame": "16.7 ms is one 60 Hz frame; over 50 ms is a visible hitch"
+  },
+  "js": "assets/index-GBkCICAA.js",
+  "scenes": {
+    "phone": {
+      "throttle": 4,
+      "boot": {
+        "teamSelect": 440,
+        "dcl": 112,
+        "load": 112,
+        "longTasks": 2,
+        "longTaskMs": 209,
+        "longest": 131
+      },
+      "boardScroll": {
+        "samples": 215,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 33.4,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "longestTask": 0
+      },
+      "pick": {
+        "clicks": 5,
+        "medianFeedbackMs": 1403,
+        "medianOddsMs": 9701,
+        "maxTaskMs": 717,
+        "picks": [
+          {
+            "feedback": 1577,
+            "odds": 10418,
+            "longestTask": 717,
+            "tasks": 30
+          },
+          {
+            "feedback": 507,
+            "odds": 525,
+            "longestTask": 402,
+            "tasks": 1
+          },
+          {
+            "feedback": 1403,
+            "odds": 9701,
+            "longestTask": 643,
+            "tasks": 30
+          },
+          {
+            "feedback": 532,
+            "odds": 557,
+            "longestTask": 447,
+            "tasks": 2
+          },
+          {
+            "feedback": 1432,
+            "odds": 9968,
+            "longestTask": 660,
+            "tasks": 30
+          }
+        ]
+      },
+      "atmosphere": {
+        "embers": 14,
+        "rays": true,
+        "beam": true,
+        "onScreen": true,
+        "samples": 211,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "longestTask": 0
+      }
+    },
+    "desktop": {
+      "throttle": 1,
+      "boot": {
+        "teamSelect": 148,
+        "dcl": 48,
+        "load": 48,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "longest": 0
+      },
+      "boardScroll": {
+        "samples": 208,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 33.4,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "longestTask": 0
+      },
+      "pick": {
+        "clicks": 5,
+        "medianFeedbackMs": 155,
+        "medianOddsMs": 158,
+        "maxTaskMs": 188,
+        "picks": [
+          {
+            "feedback": 418,
+            "odds": 2730,
+            "longestTask": 188,
+            "tasks": 29
+          },
+          {
+            "feedback": 155,
+            "odds": 158,
+            "longestTask": 104,
+            "tasks": 1
+          },
+          {
+            "feedback": 369,
+            "odds": 2522,
+            "longestTask": 171,
+            "tasks": 29
+          },
+          {
+            "feedback": 127,
+            "odds": 130,
+            "longestTask": 96,
+            "tasks": 1
+          },
+          {
+            "feedback": 5,
+            "odds": 7,
+            "longestTask": 0,
+            "tasks": 0
+          }
+        ]
+      },
+      "atmosphere": {
+        "embers": 14,
+        "rays": true,
+        "beam": true,
+        "onScreen": true,
+        "samples": 209,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "longestTask": 0
+      }
+    }
+  },
+  "holes": []
+}

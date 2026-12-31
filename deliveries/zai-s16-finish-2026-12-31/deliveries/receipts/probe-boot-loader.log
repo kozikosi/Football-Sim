@@ -1,0 +1,18 @@
+PASS · B9 dist/single.html exists and its inlined script equals index-GBkCICAA.js byte for byte
+PASS · B1 /dataset/nfl.json answered 200 in memory (preview-in-memory; dataVersion sha256:e583aec0d2107…; 1941 ratings rows)
+PASS · B1 dist/ holds NO dataset/ folder (the asset is never written)
+PASS · B1 ?dev=1: app booted (gate=0, console errors=0), window.__cp PRESENT (object)
+PASS · B2 (no query): app booted (gate=0, console errors=0), window.__cp ABSENT (undefined)
+PASS · B3 no-asset host: gate code=no-dataset, upload control=1, program errors=0, the asset 404=present, other 404s=[/api/auth/get-session], browser resource logs=2
+PASS · B3 the loader's own no-dataset text is NOT shown (message paragraphs=0; the shell writes its line)
+PASS · B3 the gate at 390px: scrollWidth=390 (no horizontal scroll)
+PASS · B4 file://: gate code=no-dataset, non-file requests=0, console errors=0
+PASS · B5 upload through the control → the app booted; the CSV is stored (85008 chars under sim:nfl:dataset:user)
+PASS · B6 reload on file:// → still booted (the stored CSV is found first)
+PASS · B7 corrupt stored CSV → gate code=user-invalid, "Remove the stored file" control=1
+PASS · B7 remove → the gate returns to no-dataset (the stored file is gone)
+PASS · B8 publishability: 39 player names probed across dist/assets + dist/single.html → 0 found
+PASS · B8 no ratings data row in dist (first row "Ja'Marr Chase,WR,Cincinnati Be…" probed; the header string alone is the engine's own validation constant and the gate's hint, not data)
+PASS · B8 no SHELL file IMPORTS a .csv (import specifiers scanned over 75 files under src/lib, App.svelte, main.ts: clean)
+PASS · B8 src/data/ is gone (the bundled CSVs are deleted)
+== BOOT LOADER PROBE · 17 pass · 0 fail ==

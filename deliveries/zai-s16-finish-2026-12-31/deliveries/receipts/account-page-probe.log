@@ -1,0 +1,11 @@
+# probe-account-page.mjs — 2026-12-31T17:01:42.921Z
+PASS · A1 GET /account/ → 200 text/html · data-views out/in/confirm/done · #status[role=status] · the module script · no email input
+PASS · A2 GET /account/account.js → 200 · 9696 B equal to public/account/account.js · git blob d051e15ac7652a6026736c188486971f7e3889fe == the Architect's · sha256 e9a841fc07d6d009…
+PASS · A3 the look ships: account.css 200 · cinzel.woff2 200 · cinzel-decorative.woff2 200 · no remote font reference
+PASS · A4 no server: status "The server could not be reached. Check your conn…" · the unsigned-play line visible · back → / · page errors 0 · scrollW 390 ≤ 390
+PASS · A5 signed out: social Continue with GitHub | Continue with Google · passkey block true · password form true · email fields 0 · smallest visible button 44px (≥44) · scrollW 390
+PASS · A6 signed in as "Ann" · Delete → confirm → DELETE /api/account body {"confirm":true} header x-sync-user u1 → the done view
+PASS · A6b Sign out → POST /api/auth/sign-out (sent) → the out view
+PASS · A6c zero page errors across the whole walk (0)
+PASS · A7 the account panel links /account/ 2× (sign-in · manage)
+== ACCOUNT PAGE PROBE · 9 pass · 0 fail ==

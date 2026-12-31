@@ -1,0 +1,141 @@
+node-port: src/engine-node missing (never generated) — regenerating (npm run precompile does the same step explicitly)
+node-port: engine-node: generated 69 files (1 transformed: platform/localstorage.ts) — snapshot untouched
+== NODE BATTERY environment · node v24.24.0 · engines.node >=24 ==
+
+== NODE BATTERY complete — framework-blind, browser-free ==
+✔ M1: no svelte file imports the snapshot (the grep is the law; empty outside the port is the PASS) (5.224739ms)
+✔ M1b: only port/seam.ts imports src/engine (the ONE door) (4.121276ms)
+✔ M2: the swap cone — deleting src/engine roots every missing module at the adapter (throwaway copy) (462.001198ms)
+✔ N4a: the fixture marshal is deterministic (same bytes twice) (1027.162746ms)
+✔ N4b: the fixture draft is a FULL 1,024-pick league (32 x 32) (0.170291ms)
+✔ P-317: newDraft honours a custom order (the user picks FIRST at their chosen slot) (872.855351ms)
+✔ N9a: the stepper plays week 1 and the week view is done (18.218296ms)
+✔ N9b: standings through week 18 equal the engine's own table (285.6466ms)
+✔ N9c: the bracket derives from the engine seeding and plays out to a champion (60.89804ms)
+✔ N9d: the season's playoff games replay identically from their stored gameSeed (0.26582ms)
+✔ N10: the stats accumulator folds every played week into the engine SeasonStats (177.895426ms)
+✔ N11: the review re-renders the engine recap — no "expected scoring", no "sudden death", turnovers named (8.359134ms)
+✔ N12a: the week payload round-trips (serialize → restore → hydrate) (3.590392ms)
+✔ N12b: a corrupt blob is REFUSED verbatim (never repaired) (0.115107ms)
+✔ N12c: a NEWER-build save is refused by VERSION (never silently accepted) (0.092761ms)
+✔ N13: settings persist and a corrupt blob falls back to defaults (0.123053ms)
+✔ N14: every shareable card is ONE self-contained blob (no CDN, no network, provenance inside) (0.626939ms)
+✔ N15: the board rows print integers except Wins/Priority (one decimal) (1278.520689ms)
+✔ N14b: the season brag names the REAL champion and the honest record (case-insensitive) (0.355416ms)
+✖ N19: gone% values are TRUE — a direct engine replay agrees with the board, and the envelopes hold (1501.680524ms)
+✔ N16: port/ is framework-blind (no svelte/vue/react imports, no runes anywhere below the render layer) (2.947776ms)
+✔ N17: the w88 feed anatomy rides the shell (zrl-* classes + the me glow + reduced-motion off) (1.271035ms)
+✔ N18: the team remap is the 32-team palette (zpb json) + the .ub law lives in the shell law set (0.334559ms)
+✔ N20 (F8): the save service refuses a slot/key mismatch — the engine asserts the pair, the composition wires it (0.30761ms)
+✔ N21: the older-build note names another build on the slot card, and is silent for the running one (Part F) (1.282751ms)
+✔ N22 (the packs law): the sim boots on a non-empty pool, and the current-era pack hashes to the pin value (476.967789ms)
+✔ N23 (Part A): picking a team changes at least three accent tokens, and --zcream is unchanged (6.687211ms)
+✔ N24 (Part D): the body copy is a system sans, the slogan rides home + Guide, the 900 faces are inlined, and the label is one constant (8.023647ms)
+✔ N25 (HYDRATE, Slice 3): a refresh mid-draft lands back on the same board — the full AppState rehydrates from the saver (2065.772722ms)
+✔ N26 (Slice 3, D2/D3 re-anchor 2026-11-19 · T4 re-anchor 2026-11-20): the gone-odds tooltip surfaces the engine's own method on hover only, is aria-hidden, the method is in-flow in the row detail AND programmatically on the cell (L7b + T4) (1048.005959ms)
+✔ N27 (Slice 3): the "my needs" sticky row shows exactly the roster's empty slots, is clickable, and the count moves (50.827802ms)
+✔ N28 (RESUME, cakepanz-8 A1): a refresh with BOTH autosaves lands on the hub — the season outranks the finished draft's screen (1007.075738ms)
+✔ N29 (DONE-DRAFT, cakepanz-8 A1): a refresh with a done draft and no week lands on Complete — never a blank board (944.255984ms)
+✖ N34: the SEAM GOLDEN — boardVM/goneOdds/lineupFor at the fixed seed equal the committed VM→JSON map (a re-pin that silently changes engine output fails here, not at the Owner's first draft — the data-export law) (1506.464791ms)
+✔ N35: the b36 payload is ANCHORED — a malformed prefixed code (`b36:12abc###`, `b36:1.5`, `b36:12 34`, `b36:`) returns null and the caller falls back to the random draw; every VALID form still parses (S13, Ernie D4/Pickle minor) (1.355218ms)
+✔ N36: the envelope stamp is TRUTHFUL — App.svelte stamps the RUNNING engineVersion() (the hardcoded previous-pin literal is gone; the stale-stamp class made the saves panel flag every first save as foreign, the work order §4.4) (0.449468ms)
+✔ N37: the P-209 brag text — the season template is exact, the link rides ONLY the build-time constant (unset here → no link, no broken link shipped), the card paste strips tags and drops the seed-bearing stamp, and no download path remains in the Share screen (the work order §4.8) (1.725776ms)
+✖ M38: the batched gone-odds replays equal the ONE-CALL replays — entry for entry at every batch size; the main thread is released between batches; a retired loop resolves null; the replay offset maps the engine's per-replay fork onto the base series (port/goneOddsBatched.ts never changes a number the board shows) (3477.52904ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 35
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17366.175225
+
+✖ failing tests:
+
+test at batteries/node.battery.mjs:270:1
+✖ N19: gone% values are TRUE — a direct engine replay agrees with the board, and the envelopes hold (1501.680524ms)
+  AssertionError [ERR_ASSERTION]: with 60 picks before the next turn the top row gone% must be >= 50, got 0%
+      at TestContext.<anonymous> (file:///tmp/cp-falsify-uomZbi/batteries/node.battery.mjs:289:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at batteries/node.battery.mjs:742:1
+✖ N34: the SEAM GOLDEN — boardVM/goneOdds/lineupFor at the fixed seed equal the committed VM→JSON map (a re-pin that silently changes engine output fails here, not at the Owner's first draft — the data-export law) (1506.464791ms)
+  AssertionError [ERR_ASSERTION]: the seam output drifted from batteries/seam-golden.json (sha expected e8fed8ab7ca1493b7dd20298fa2e85947188bed7ecc1d6f865b187ead1e024e8, actual c9d7fefc76f14a6bb44bd4e303b98eb63d4727a84edd76f14df78d6b2823ae67) — a deliberate re-pin regenerates with --write
+  + actual - expected
+  ... Skipped lines
+  
+    '{\n' +
+      ' "goldenVersion": 1,\n' +
+      ' "seed": 2026,\n' +
+      ' "userTeam": 1,\n' +
+      ' "engine": "nfl1.1ac56c28928eff",\n' +
+  ...
+      '    "wins": "+3.3",\n' +
+  +   '    "priority": "+0.0",\n' +
+  +   '    "gone": "0%",\n' +
+  -   '    "priority": "+3.3",\n' +
+  -   '    "gone": "99%",\n' +
+      '    "slotId": "QB",\n' +
+      '    "tone": "good"\n' +
+      '   },\n' +
+      '   {\n' +
+      '    "id": "nfl-p00009",\n' +
+  ...
+      '    "wins": "+3.2",\n' +
+  +   '    "priority": "+0.0",\n' +
+  +   '    "gone": "0%",\n' +
+  -   '    "priority": "+3.2",\n' +
+  -   '    "gone": "99%",\n' +
+      '    "slotId": "QB",\n' +
+      '    "tone": "good"\n' +
+      '   },\n' +
+      '   {\n' +
+      '    "id": "nfl-p00016",\n' +
+  ...
+      '    "wins": "+3.0",\n' +
+  +   '    "priority": "+0.0",\n' +
+  +   '    "gone": "0%",\n' +
+  -   '    "priority": "+3.0",\n' +
+  -   '    "gone": "99%",\n' +
+      '    "slotId": "QB",\n' +
+      '    "tone": "good"\n' +
+      '   }\n' +
+      '  ],\n' +
+      '  "footer": {\n' +
+  
+      at TestContext.<anonymous> (file:///tmp/cp-falsify-uomZbi/batteries/node.battery.mjs:746:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '{\n "goldenVersion": 1,\n "seed": 2026,\n "userTeam": 1,\n "engine": "nfl1.1ac56c28928eff",\n "poolSha256": "70bd603bfcaf001f36e295ce155db96053bb487e0607b467b2a08e7ad51370b1",\n "board": {\n  "sort": "wins",\n  "header": {\n   "teamName": "Miami Dolphins",\n...',
+    expected: '{\n "goldenVersion": 1,\n "seed": 2026,\n "userTeam": 1,\n "engine": "nfl1.1ac56c28928eff",\n "poolSha256": "70bd603bfcaf001f36e295ce155db96053bb487e0607b467b2a08e7ad51370b1",\n "board": {\n  "sort": "wins",\n  "header": {\n   "teamName": "Miami Dolphins",\n...',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at batteries/node.battery.mjs:790:1
+✖ M38: the batched gone-odds replays equal the ONE-CALL replays — entry for entry at every batch size; the main thread is released between batches; a retired loop resolves null; the replay offset maps the engine's per-replay fork onto the base series (port/goneOddsBatched.ts never changes a number the board shows) (3477.52904ms)
+  AssertionError [ERR_ASSERTION]: the state has real replays to compare (0 entries)
+      at TestContext.<anonymous> (file:///tmp/cp-falsify-uomZbi/batteries/node.battery.mjs:804:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,11 @@
+PASS · L1 empty state: "No legends yet — finish a season. " · seasons=0 · tiles=0 · mapping zai-A (gold = won the Super Bowl) · page errors 0
+PASS · L2 390 light: tiles 32 · tiered 4 (KC gold · BUF silver · MIA silver · PHI legendary) · list legendary:a 20-0 season · Feb 2030 | gold:won the Super Bowl · Feb 2027 | silver:won a playoff game · Feb 2029 | silver:reached the Super Bowl · Feb 2027 · SR labels 4 · mid-word splits 0 · scrollW 390 ≤ 390 · errors 0
+PASS · L3 team select: 32 pills · 4 carry a legend badge (Buffalo Bills=silver, Miami Dolphins=silver, Kansas City Chiefs=gold, Philadelphia Eagles=legendary) · the pill text is still exactly the team name
+PASS · L2 390 dark: tiles 32 · tiered 4 (KC gold · BUF silver · MIA silver · PHI legendary) · list legendary:a 20-0 season · Feb 2030 | gold:won the Super Bowl · Feb 2027 | silver:won a playoff game · Feb 2029 | silver:reached the Super Bowl · Feb 2027 · SR labels 4 · mid-word splits 0 · scrollW 390 ≤ 390 · errors 0
+PASS · L2 1280 light: tiles 32 · tiered 4 (KC gold · BUF silver · MIA silver · PHI legendary) · list legendary:a 20-0 season · Feb 2030 | gold:won the Super Bowl · Feb 2027 | silver:won a playoff game · Feb 2029 | silver:reached the Super Bowl · Feb 2027 · SR labels 4 · mid-word splits 0 · scrollW 1280 ≤ 1280 · errors 0
+PASS · L2 1280 dark: tiles 32 · tiered 4 (KC gold · BUF silver · MIA silver · PHI legendary) · list legendary:a 20-0 season · Feb 2030 | gold:won the Super Bowl · Feb 2027 | silver:won a playoff game · Feb 2029 | silver:reached the Super Bowl · Feb 2027 · SR labels 4 · mid-word splits 0 · scrollW 1280 ≤ 1280 · errors 0
+PASS · L4 a season played to its end (22 steps): the ledger holds 1 row — Buffalo Bills 15-2-0 champion · playoff wins 3 · perfect false · errors 0
+PASS · L4b the earned toast: seen "Buffalo Bills reached GOLD — won the Super Bowl"
+PASS · L5 the LEGENDS dock pill → /#/legends · current pill "LEGENDS"
+
+== LEGENDS PROBE · 9 pass · 0 fail ==

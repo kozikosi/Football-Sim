@@ -1,0 +1,112 @@
+== SPACED-PATH GATE ==
+spaced root: /home/z/projects/Football-Sim/work/space test/s16
+source root: /home/z/projects/Football-Sim/work/s16
+copying the sealed tree (excluding .git) — node_modules included so the gates run for real…
+copy done (61 top-level entries)
+
+$ node tools/verify-package.mjs .    # cwd: /home/z/projects/Football-Sim/work/space test/s16
+verify-package: 552 OK / 0 FAILED / 0 missing (552 entries in CHECKSUMS.txt)
+verify-package: converse clean — the tree carries no unlisted file
+EXIT_CODE=0
+
+$ node scripts/gate-manifest.mjs    # cwd: /home/z/projects/Football-Sim/work/space test/s16
+boot target: 2 referenced asset(s) checked against the manifest
+gate-manifest: PASS (552 entries verified, dist/ covered, converse clean)
+EXIT_CODE=0
+
+$ node scripts/gate-numerals.mjs    # cwd: /home/z/projects/Football-Sim/work/space test/s16
+gate-numerals: CLEAN ×2 (old pin named only in correction context; no unfilled markers)
+EXIT_CODE=0
+
+$ node scripts/gate-numerals.mjs    # cwd: /home/z/projects/Football-Sim/work/space test/s16
+gate-numerals: CLEAN ×2 (old pin named only in correction context; no unfilled markers)
+EXIT_CODE=0
+
+$ node scripts/check-claims.mjs --phase packaging    # cwd: /home/z/projects/Football-Sim/work/space test/s16
+OK    [claims-exist] the claim list itself is on the tree (the T2 protocol is installed)
+OK    [claims-tool-exists] the claims checker is on the tree
+OK    [seal-count] the seal count is the GENERATED manifest-facts.json's sealLines/contentEntries re-derived from the live bytes — the live CHECKSUMS.txt line count equals both, every excluded path (the meta layer, the SHA256SUMS transport sidecars, the receipt layer) is named in skipped[], and no sidecar on the tree goes unnamed (item 1: three counts disagreed — 401 seal lines, 385 in generated docs, 380 in the cutover proof — a checksum file cannot seal itself, so the rule is a named predicate, never a dated literal)
+OK    [manifest-identity] MANIFEST.txt is byte-identical to CHECKSUMS.txt (the regen writes both; the ernie check, in code)
+OK    [seal-verifies] verify-package green at these bytes: every entry OK, zero FAILED/missing, converse clean, and OK + the dataset entries the zip never carries (each a data/nfl CSV the placeholder note names) == the seal count
+OK    [dist-in-seal-and-status] the GENERATED dist-manifest.json is joined to the live dist walk byte-for-byte AND every dist file's sha256 prefix is exactly what SHELL-STATUS.md prints — the status renders the manifest, never a stale hash (item 2)
+OK    [node-battery-live] the node battery ran LIVE in the SHELL-STATUS regen: 38 pass / 0 fail in the native node:test format (the 2026-11-23 RED's claim-2 expectation, corrected to the real format)
+OK    [contrast-live] the contrast guardrail ran LIVE in the SHELL-STATUS regen: 2 pass · 0 fail
+OK    [freshness-content-based] the browser-battery freshness verdicts are CONTENT-based (the T1 rule) — no bare clock-age STALE flag survives in the generated status
+OK    [no-bare-stale-flag] the retired misleading signal is gone: no 'STALE — re-run the battery' line next to green receipts
+OK    [sbs-receipt] the side-by-side receipt: 41 captures, the 40-cell matrix COMPLETE, zero fallback captures, zero right-verdict FAIL rows, and the doc's fallback cells equal the receipt's fallbacks (0)
+OK    [sbs-orphan-renamed] the orphan Settings capture is named new-only-… (the orcads F4 rename)
+OK    [lineage-note] the package identity + lineage note exists (the porca/pickle finding)
+OK    [r13-plan-filed] the CAKEPANZ VITE-8 MIGRATION RECEIPT PLAN is filed under its correct (non-R-13) name — R-13 is CLOSED (Owner 2026-11-19); plan only, no dependency change (the S17 A5 rename)
+OK    [no-stale-zip-claim] the 2026-11-22 zip promise is RETRACTED in the hand-over prose (the hy4 finding) — the promise sentence no longer stands
+OK    [no-zip-file-claim-active] no doc still claims the 2026-11-22 continuation SHIPPED the named zip (the sentence is gone, not hedged)
+OK    [boot-docs-current] the boot docs carry the 2026-12-31 S15 merge sitting's state blocks
+OK    [start-doc-current] the START file's state block is the 2026-12-31 S15 merge sitting (COMPLETE at the final bytes)
+OK    [handover-left-correction] the hand-over §13.3 carries the 2026-11-24 LEFT s1–s3 correction (boot-state fallbacks named, re-drive pointed at)
+SKIP  [acceptance-complete] not in phase packaging
+SKIP  [acceptance-no-stops] not in phase packaging
+SKIP  [engine-430] not in phase packaging
+SKIP  [node-battery-receipt] not in phase packaging
+SKIP  [falsifier-verdicts] not in phase packaging
+OK    [sbs-nonvacuity] the STRUCTURED non-vacuity check (the S17 A4 replacement for hy4 N4's raw count — a planted '"met": "true"' string or a count fudge cannot satisfy it): every one of the 41 captures joins 1:1 to its nonVacuity record on (side,scene,w,h,theme) and every joined record carries met === true — no false, no null, no string, no missing twin
+SKIP  [status-acceptance-agrees] not in phase packaging
+SKIP  [status-freshness-agrees] not in phase packaging
+OK    [no-contradictory-acceptance-line] PROMOTED to the packaging phase (the S17 A4 bullet 4 — the packaging gate is what ran green while the full phase was RED): the SHELL-STATUS acceptance line and the receipt's terminal marker agree in BOTH directions, at ANY phase — no contradictory COMPLETE line can ship again
+SKIP  [acceptance-attestation] not in phase packaging
+SKIP  [freshness-map] not in phase packaging
+SKIP  [state-blocks-fresh] not in phase packaging
+SKIP  [waveb-battery] not in phase packaging
+SKIP  [offline-tent] not in phase packaging
+OK    [seam-card-agrees] the dev chip and the claims gate read the same generated provenance file: seam-card.json's pin equals SNAPSHOT.md's engine commit and its sealCount equals the live CHECKSUMS.txt lines (W1b — never a hardcoded pin or count)
+SKIP  [acceptance-covers-this-tree] not in phase packaging
+SKIP  [path-portability] not in phase packaging
+OK    [battery-syntax] every batteries/*.mjs parses under node --check and zero TypeScript tokens (as const / interface / type aliases / annotations outside string literals) survive in .mjs — the `as const` SyntaxError class that silenced the Wave B battery at the delivered bytes (item 5, HY4 N5)
+SKIP  [legends-career-lawed] not in phase packaging
+SKIP  [frame-budget-receipt] not in phase packaging
+check-claims: 23 OK · 0 RED · 16 skipped (phase packaging; the claim list is claims.json — the T2 protocol, the orcads F2 fix)
+EXIT_CODE=0
+
+$ node scripts/check-claims.mjs    # cwd: /home/z/projects/Football-Sim/work/space test/s16
+env: CP_SKIP_PATH_PORTABILITY=1 CP_CLAIMS_SKIP_STATEBLOCKS=1   # R4 recursion guards — the skipped rows are named and re-checked at the original root
+OK    [claims-exist] the claim list itself is on the tree (the T2 protocol is installed)
+OK    [claims-tool-exists] the claims checker is on the tree
+OK    [seal-count] the seal count is the GENERATED manifest-facts.json's sealLines/contentEntries re-derived from the live bytes — the live CHECKSUMS.txt line count equals both, every excluded path (the meta layer, the SHA256SUMS transport sidecars, the receipt layer) is named in skipped[], and no sidecar on the tree goes unnamed (item 1: three counts disagreed — 401 seal lines, 385 in generated docs, 380 in the cutover proof — a checksum file cannot seal itself, so the rule is a named predicate, never a dated literal)
+OK    [manifest-identity] MANIFEST.txt is byte-identical to CHECKSUMS.txt (the regen writes both; the ernie check, in code)
+OK    [seal-verifies] verify-package green at these bytes: every entry OK, zero FAILED/missing, converse clean, and OK + the dataset entries the zip never carries (each a data/nfl CSV the placeholder note names) == the seal count
+OK    [dist-in-seal-and-status] the GENERATED dist-manifest.json is joined to the live dist walk byte-for-byte AND every dist file's sha256 prefix is exactly what SHELL-STATUS.md prints — the status renders the manifest, never a stale hash (item 2)
+OK    [node-battery-live] the node battery ran LIVE in the SHELL-STATUS regen: 38 pass / 0 fail in the native node:test format (the 2026-11-23 RED's claim-2 expectation, corrected to the real format)
+OK    [contrast-live] the contrast guardrail ran LIVE in the SHELL-STATUS regen: 2 pass · 0 fail
+OK    [freshness-content-based] the browser-battery freshness verdicts are CONTENT-based (the T1 rule) — no bare clock-age STALE flag survives in the generated status
+OK    [no-bare-stale-flag] the retired misleading signal is gone: no 'STALE — re-run the battery' line next to green receipts
+OK    [sbs-receipt] the side-by-side receipt: 41 captures, the 40-cell matrix COMPLETE, zero fallback captures, zero right-verdict FAIL rows, and the doc's fallback cells equal the receipt's fallbacks (0)
+OK    [sbs-orphan-renamed] the orphan Settings capture is named new-only-… (the orcads F4 rename)
+OK    [lineage-note] the package identity + lineage note exists (the porca/pickle finding)
+OK    [r13-plan-filed] the CAKEPANZ VITE-8 MIGRATION RECEIPT PLAN is filed under its correct (non-R-13) name — R-13 is CLOSED (Owner 2026-11-19); plan only, no dependency change (the S17 A5 rename)
+OK    [no-stale-zip-claim] the 2026-11-22 zip promise is RETRACTED in the hand-over prose (the hy4 finding) — the promise sentence no longer stands
+OK    [no-zip-file-claim-active] no doc still claims the 2026-11-22 continuation SHIPPED the named zip (the sentence is gone, not hedged)
+OK    [boot-docs-current] the boot docs carry the 2026-12-31 S15 merge sitting's state blocks
+OK    [start-doc-current] the START file's state block is the 2026-12-31 S15 merge sitting (COMPLETE at the final bytes)
+OK    [handover-left-correction] the hand-over §13.3 carries the 2026-11-24 LEFT s1–s3 correction (boot-state fallbacks named, re-drive pointed at)
+OK    [acceptance-complete] the acceptance run of record is COMPLETE: exactly one COMPLETE marker, zero STOPPED, zero non-zero exit codes
+OK    [acceptance-no-stops] no step stopped and no non-zero exit code exists in the run of record
+OK    [engine-430] the engine suite at these bytes: 430 pass / 0 fail in the native node:test format
+OK    [node-battery-receipt] the refreshed node-battery receipt at the final bytes: 38 pass / 0 fail
+OK    [falsifier-verdicts] the falsifier gauntlet at these bytes: every verdict is a DIED (the floors line in the acceptance receipt names the DIED count; zero TAUTOLOGY / COULD-NOT-RUN tokens)
+OK    [sbs-nonvacuity] the STRUCTURED non-vacuity check (the S17 A4 replacement for hy4 N4's raw count — a planted '"met": "true"' string or a count fudge cannot satisfy it): every one of the 41 captures joins 1:1 to its nonVacuity record on (side,scene,w,h,theme) and every joined record carries met === true — no false, no null, no string, no missing twin
+OK    [status-acceptance-agrees] status acceptance line derives from ACCEPTANCE-RECEIPTS.txt (the S17 A4 kind — expect COMPLETE — A1's composite landed 2026-11-25 (the script-generated COMPLETE marker; log_sha256 attested))
+OK    [status-freshness-agrees] visual/slot freshness lines match receipt distHash vs shipped dist/ AND the GENERATED dist-manifest.json fingerprint equals the live dist walk (item 2's join: manifest, receipts and directory agree, or the drift is named)
+OK    [no-contradictory-acceptance-line] PROMOTED to the packaging phase (the S17 A4 bullet 4 — the packaging gate is what ran green while the full phase was RED): the SHELL-STATUS acceptance line and the receipt's terminal marker agree in BOTH directions, at ANY phase — no contradictory COMPLETE line can ship again
+OK    [acceptance-attestation] the S17 A1/A3 seal-over-the-log gate: receipt-attestation.json's last run record is COMPLETE, its log_sha256 equals the live sha256(ACCEPTANCE-RECEIPTS.txt) recomputed here, every per-step exit code is 0, and tree_sha_start/tree_sha_end are present — a hand-edited receipt or a stale terminal marker fails loud with the mismatch named
+OK    [freshness-map] the S17 A3 freshness map: every generated file's recorded input hashes equal the live bytes (a changed receipt byte turns this RED with the file NAMED), freshness.acceptanceSha equals the live ACCEPTANCE-RECEIPTS.txt hash, and SHELL-STATUS prints the same acceptanceSha value
+SKIP  [state-blocks-fresh] recursion guard (stateBlocks renders outside its own output)
+OK    [waveb-battery] the Wave B node battery (one law per theme: the seam card, the provenance+tie honesty, the display-parse ban, the hook registry, the static offline complement, the decision surface, the contract golden, the pace clamp, the takeover tint receipt, the dev-gated tape, the composed brag regex)
+OK    [offline-tent] the offline tent: dist/single.html under file:// ON THE ?dev=1 LABELLED-DEV BOOT (the Architect's Wave 4 contract — ?dev=1 is the chip + probe only; data enters through the gate's upload control; the receipt names the run path) plays a draft turn (pick + reload + restore) with ZERO external requests, each law naming any URL that fires
+OK    [seam-card-agrees] the dev chip and the claims gate read the same generated provenance file: seam-card.json's pin equals SNAPSHOT.md's engine commit and its sealCount equals the live CHECKSUMS.txt lines (W1b — never a hardcoded pin or count)
+OK    [acceptance-covers-this-tree] the attested tree_sha_end and the acceptance dist fingerprint cover the live tree/dist — or SHELL-STATUS carries the honest `COMPLETE at tree X; current tree Y` line naming the move (item 2: a Wave A acceptance cannot certify Wave B bytes; a lying status fails, an honest move passes)
+SKIP  [path-portability] recursion guard (the gate runs check-claims before its own receipt exists)
+OK    [battery-syntax] every batteries/*.mjs parses under node --check and zero TypeScript tokens (as const / interface / type aliases / annotations outside string literals) survive in .mjs — the `as const` SyntaxError class that silenced the Wave B battery at the delivered bytes (item 5, HY4 N5)
+OK    [legends-career-lawed] the legends battery receipt carries the per-season career laws green: G11 the newest-first career with no server row, G13 the playoff run the results support (3-1, 3-0, wins only on an older row)
+OK    [frame-budget-receipt] the frame-budget receipt exists with every scene sampled on both devices (no holes) and the recap atmosphere on screen (14 embers): boot, board scrolling, five picks, the atmosphere — phone 390 at 2x under 4x CPU throttle, desktop 1280 unthrottled
+check-claims: 37 OK · 0 RED · 2 skipped (phase full; the claim list is claims.json — the T2 protocol, the orcads F2 fix)
+EXIT_CODE=0
+
+SPACED-PATH GATE: PASS — the whole gate battery is green from a path containing a space

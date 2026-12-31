@@ -1,0 +1,17 @@
+# probe-legends.mjs — 2026-12-31T17:02:11.179Z
+PASS · L1 empty state: "No legends yet — finish a season. " · seasons=0 · tiles=0 · mapping zai-A (gold = won the Super Bowl) · page errors 0
+PASS · L2 390 light: tiles 32 · tiered 4 (KC gold · BUF silver · MIA silver · PHI legendary) · list legendary:a 20-0 season · Feb 2030 | gold:won the Super Bowl · Feb 2027 | silver:won a playoff game · Feb 2029 | silver:reached the Super Bowl · Feb 2027 · SR labels 4 · mid-word splits 0 · scrollW 390 ≤ 390 · errors 0
+PASS · L3 team select: 32 pills · 4 carry a legend badge (Buffalo Bills=silver, Miami Dolphins=silver, Kansas City Chiefs=gold, Philadelphia Eagles=legendary) · the pill text is still exactly the team name
+PASS · L2 390 dark: tiles 32 · tiered 4 (KC gold · BUF silver · MIA silver · PHI legendary) · list legendary:a 20-0 season · Feb 2030 | gold:won the Super Bowl · Feb 2027 | silver:won a playoff game · Feb 2029 | silver:reached the Super Bowl · Feb 2027 · SR labels 4 · mid-word splits 0 · scrollW 390 ≤ 390 · errors 0
+PASS · L2 1280 light: tiles 32 · tiered 4 (KC gold · BUF silver · MIA silver · PHI legendary) · list legendary:a 20-0 season · Feb 2030 | gold:won the Super Bowl · Feb 2027 | silver:won a playoff game · Feb 2029 | silver:reached the Super Bowl · Feb 2027 · SR labels 4 · mid-word splits 0 · scrollW 1280 ≤ 1280 · errors 0
+PASS · L2 1280 dark: tiles 32 · tiered 4 (KC gold · BUF silver · MIA silver · PHI legendary) · list legendary:a 20-0 season · Feb 2030 | gold:won the Super Bowl · Feb 2027 | silver:won a playoff game · Feb 2029 | silver:reached the Super Bowl · Feb 2027 · SR labels 4 · mid-word splits 0 · scrollW 1280 ≤ 1280 · errors 0
+PASS · L4 a season played to its end (22 steps): the ledger holds 1 row — Buffalo Bills 15-2-0 champion · playoff wins 3 · perfect false · errors 0
+PASS · L4b the earned toast: seen "Buffalo Bills reached GOLD — won the Super Bowl"
+PASS · L6 390 light: the career list shows 10 of 12 seasons, the newest first (2038 Philadelphia Eagles 13-4 · Silver won a playoff game · playoffs 2-1 · Feb 2038) · button "Show all 12 seasons" · mid-word splits 0 · scrollW 390 ≤ 390 · errors 0
+PASS · L6b 390 light: "Show all" → 12 rows (the oldest 2027), the button reads "Show fewer" · a row recorded before the playoff games were stored reads "Silver reached the Super Bowl · 3 playoff wins · Feb 2028"
+PASS · L6 390 dark: the career list shows 10 of 12 seasons, the newest first (2038 Philadelphia Eagles 13-4 · Silver won a playoff game · playoffs 2-1 · Feb 2038) · button "Show all 12 seasons" · mid-word splits 0 · scrollW 390 ≤ 390 · errors 0
+PASS · L6b 390 dark: "Show all" → 12 rows (the oldest 2027), the button reads "Show fewer" · a row recorded before the playoff games were stored reads "Silver reached the Super Bowl · 3 playoff wins · Feb 2028"
+PASS · L6 1280 light: the career list shows 10 of 12 seasons, the newest first (2038 Philadelphia Eagles 13-4 · Silver won a playoff game · playoffs 2-1 · Feb 2038) · button "Show all 12 seasons" · mid-word splits 0 · scrollW 1280 ≤ 1280 · errors 0
+PASS · L6b 1280 light: "Show all" → 12 rows (the oldest 2027), the button reads "Show fewer" · a row recorded before the playoff games were stored reads "Silver reached the Super Bowl · 3 playoff wins · Feb 2028"
+PASS · L5 the LEGENDS dock pill → /#/legends · current pill "LEGENDS"
+== LEGENDS PROBE · 15 pass · 0 fail ==

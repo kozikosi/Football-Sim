@@ -1,0 +1,8 @@
+# probe-two-tabs.mjs — 2026-12-31T17:01:46.645Z
+PASS · T1 the gap, measured: tab A wrote "tab-a", stale tab B then wrote "tab-b" → storage now holds "tab-b" (A's copy was replaced — the revision check is page-local; the fix is the Architect's saver)
+PASS · T2 the other tab shows the notice: "This save just changed in another tab of this game. Reload to pick up th…"
+PASS · T2b "Keep playing here" dismisses the notice (count 0)
+PASS · T2c Reload picks up the latest copy and the notice is gone (count 0)
+PASS · T3 sync-record and dataset writes do NOT raise the notice (count 0)
+PASS · T4 zero page errors across both tabs (0)
+== TWO-TABS PROBE · 6 pass · 0 fail ==

@@ -1,0 +1,6263 @@
+{
+  "generatedAt": "2026-12-31T17:01:41.187Z",
+  "thresholds": {
+    "text": 4.5,
+    "large": 3,
+    "nontext": 3
+  },
+  "pairs": 616,
+  "holes": 0,
+  "teamPairs": 64,
+  "results": [
+    {
+      "group": "tokens",
+      "name": "light --gold-ink on --bg",
+      "fg": "#8a5f18",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.15,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --gold-ink on --panel",
+      "fg": "#8a5f18",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.63,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --gold-ink on --panel2",
+      "fg": "#8a5f18",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.81,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --gold-ink on --glass over --bg",
+      "fg": "#8a5f18",
+      "bg": "#fefafb",
+      "threshold": 4.5,
+      "ratio": 5.44,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --text on --bg",
+      "fg": "#8e5566",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.27,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --text on --panel",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --text on --panel2",
+      "fg": "#8e5566",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.93,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --sub on --bg",
+      "fg": "#885261",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.61,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --sub on --panel",
+      "fg": "#885261",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 6.13,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --zcream on --bg",
+      "fg": "#53382b",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 9.76,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --zcream on --panel",
+      "fg": "#53382b",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 10.67,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --on-gold on --goldm (the active pill / hero ramp's darkest stop)",
+      "fg": "#241708",
+      "bg": "#ad7f2e",
+      "threshold": 4.5,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --on-gold on --gold2",
+      "fg": "#241708",
+      "bg": "#e6c67d",
+      "threshold": 4.5,
+      "ratio": 10.61,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --on-gold on the HOUSE metal --house-goldm (the elite OVR bubble, never remapped)",
+      "fg": "#241708",
+      "bg": "#ad7f2e",
+      "threshold": 4.5,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light focus outline --gold-ink on --panel (non-text)",
+      "fg": "#8a5f18",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 5.63,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light megame border --gold-ink on --panel (non-text)",
+      "fg": "#8a5f18",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 5.63,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --good #2c6e45 as text on --panel",
+      "fg": "#2c6e45",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 6.13,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --good as text on --bg",
+      "fg": "#2c6e45",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.61,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --bad #a8443a as text on --panel",
+      "fg": "#a8443a",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.91,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "light --bad as text on --bg",
+      "fg": "#a8443a",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.41,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --gold-ink on --bg",
+      "fg": "#e8c87e",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 11.3,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --gold-ink on --panel",
+      "fg": "#e8c87e",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 10.25,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --gold-ink on --panel2",
+      "fg": "#e8c87e",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 9.31,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --gold-ink on --glass over --bg",
+      "fg": "#e8c87e",
+      "bg": "#24161f",
+      "threshold": 4.5,
+      "ratio": 10.74,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --text on --bg",
+      "fg": "#d4a8b8",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 8.78,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --text on --panel",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --text on --panel2",
+      "fg": "#d4a8b8",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 7.23,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --sub on --bg",
+      "fg": "#c99cae",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 7.7,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --sub on --panel",
+      "fg": "#c99cae",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 6.98,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --zcream on --bg",
+      "fg": "#f2e7d5",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 14.94,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --zcream on --panel",
+      "fg": "#f2e7d5",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 13.54,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --on-gold on --goldm (the active pill / hero ramp's darkest stop)",
+      "fg": "#1a0f04",
+      "bg": "#c39a4a",
+      "threshold": 4.5,
+      "ratio": 7.22,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --on-gold on --gold2",
+      "fg": "#1a0f04",
+      "bg": "#e8c87e",
+      "threshold": 4.5,
+      "ratio": 11.66,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --on-gold on the HOUSE metal --house-goldm (the elite OVR bubble, never remapped)",
+      "fg": "#1a0f04",
+      "bg": "#c39a4a",
+      "threshold": 4.5,
+      "ratio": 7.22,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark focus outline --gold-ink on --panel (non-text)",
+      "fg": "#e8c87e",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 10.25,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark megame border --gold-ink on --panel (non-text)",
+      "fg": "#e8c87e",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 10.25,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --good #6cc08a as text on --panel",
+      "fg": "#6cc08a",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.53,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --good as text on --bg",
+      "fg": "#6cc08a",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 8.3,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --bad #f58a7c as text on --panel",
+      "fg": "#f58a7c",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 6.95,
+      "pass": true
+    },
+    {
+      "group": "tokens",
+      "name": "dark --bad as text on --bg",
+      "fg": "#f58a7c",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 7.66,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Arizona Cardinals: --text on the team-washed bg (#f8e8ed)",
+      "fg": "#8e5566",
+      "bg": "#f8e8ed",
+      "threshold": 4.5,
+      "ratio": 4.88,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Arizona Cardinals: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f8e8ed",
+      "threshold": 4.5,
+      "ratio": 5.18,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Arizona Cardinals: --gold-ink (t1) on the team-washed bg",
+      "fg": "#97233f",
+      "bg": "#f8e8ed",
+      "threshold": 4.5,
+      "ratio": 6.76,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Arizona Cardinals: accent t1 as text on --bg",
+      "fg": "#97233f",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 7.31,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Arizona Cardinals: accent t1 as text on --panel",
+      "fg": "#97233f",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 7.99,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Arizona Cardinals: accent t1 as text on --panel2",
+      "fg": "#97233f",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 6.83,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Arizona Cardinals: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Arizona Cardinals: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#50202c",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 13.26,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Arizona Cardinals: team ink pale on --panel",
+      "fg": "#000000",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Arizona Cardinals: --text on the team-washed bg (#28161f)",
+      "fg": "#d4a8b8",
+      "bg": "#28161f",
+      "threshold": 4.5,
+      "ratio": 8.24,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Arizona Cardinals: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#28161f",
+      "threshold": 4.5,
+      "ratio": 7.23,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Arizona Cardinals: --gold-ink (t1) on the team-washed bg",
+      "fg": "#dd6e89",
+      "bg": "#28161f",
+      "threshold": 4.5,
+      "ratio": 5.44,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Arizona Cardinals: accent t1 as text on --bg",
+      "fg": "#dd6e89",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.8,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Arizona Cardinals: accent t1 as text on --panel",
+      "fg": "#dd6e89",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.26,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Arizona Cardinals: accent t1 as text on --panel2",
+      "fg": "#dd6e89",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.78,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Arizona Cardinals: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Arizona Cardinals: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#c57285",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.83,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Arizona Cardinals: team ink pale on --panel",
+      "fg": "#FFB612",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 9.43,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Atlanta Falcons: --text on the team-washed bg (#f9e7ec)",
+      "fg": "#8e5566",
+      "bg": "#f9e7ec",
+      "threshold": 4.5,
+      "ratio": 4.85,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Atlanta Falcons: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f9e7ec",
+      "threshold": 4.5,
+      "ratio": 5.16,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Atlanta Falcons: --gold-ink (t1) on the team-washed bg",
+      "fg": "#a71930",
+      "bg": "#f9e7ec",
+      "threshold": 4.5,
+      "ratio": 6.26,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Atlanta Falcons: accent t1 as text on --bg",
+      "fg": "#a71930",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 6.8,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Atlanta Falcons: accent t1 as text on --panel",
+      "fg": "#a71930",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 7.43,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Atlanta Falcons: accent t1 as text on --panel2",
+      "fg": "#a71930",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 6.35,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Atlanta Falcons: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Atlanta Falcons: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#502028",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 13.31,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Atlanta Falcons: team ink pale on --panel",
+      "fg": "#000000",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Atlanta Falcons: --text on the team-washed bg (#28151e)",
+      "fg": "#d4a8b8",
+      "bg": "#28151e",
+      "threshold": 4.5,
+      "ratio": 8.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Atlanta Falcons: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#28151e",
+      "threshold": 4.5,
+      "ratio": 7.28,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Atlanta Falcons: --gold-ink (t1) on the team-washed bg",
+      "fg": "#e86278",
+      "bg": "#28151e",
+      "threshold": 4.5,
+      "ratio": 5.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Atlanta Falcons: accent t1 as text on --bg",
+      "fg": "#e86278",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.61,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Atlanta Falcons: accent t1 as text on --panel",
+      "fg": "#e86278",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.09,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Atlanta Falcons: accent t1 as text on --panel2",
+      "fg": "#e86278",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.62,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Atlanta Falcons: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Atlanta Falcons: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#c5727f",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.8,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Atlanta Falcons: team ink pale on --panel",
+      "fg": "#A5ACAF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.2,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Baltimore Ravens: --text on the team-washed bg (#f2e7ef)",
+      "fg": "#8e5566",
+      "bg": "#f2e7ef",
+      "threshold": 4.5,
+      "ratio": 4.79,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Baltimore Ravens: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f2e7ef",
+      "threshold": 4.5,
+      "ratio": 5.09,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Baltimore Ravens: --gold-ink (t1) on the team-washed bg",
+      "fg": "#241773",
+      "bg": "#f2e7ef",
+      "threshold": 4.5,
+      "ratio": 12.08,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Baltimore Ravens: accent t1 as text on --bg",
+      "fg": "#241773",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 13.29,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Baltimore Ravens: accent t1 as text on --panel",
+      "fg": "#241773",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 14.53,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Baltimore Ravens: accent t1 as text on --panel2",
+      "fg": "#241773",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 12.42,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Baltimore Ravens: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Baltimore Ravens: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#272050",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 14.91,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Baltimore Ravens: team ink pale on --panel",
+      "fg": "#000000",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Baltimore Ravens: --text on the team-washed bg (#241723)",
+      "fg": "#d4a8b8",
+      "bg": "#241723",
+      "threshold": 4.5,
+      "ratio": 8.26,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Baltimore Ravens: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#241723",
+      "threshold": 4.5,
+      "ratio": 7.24,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Baltimore Ravens: --gold-ink (t1) on the team-washed bg",
+      "fg": "#9082e6",
+      "bg": "#241723",
+      "threshold": 4.5,
+      "ratio": 5.34,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Baltimore Ravens: accent t1 as text on --bg",
+      "fg": "#9082e6",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.67,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Baltimore Ravens: accent t1 as text on --panel",
+      "fg": "#9082e6",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.15,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Baltimore Ravens: accent t1 as text on --panel2",
+      "fg": "#9082e6",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.67,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Baltimore Ravens: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Baltimore Ravens: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#8c82cc",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.88,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Baltimore Ravens: team ink pale on --panel",
+      "fg": "#a68720",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 4.82,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Buffalo Bills: --text on the team-washed bg (#f1eaf5)",
+      "fg": "#8e5566",
+      "bg": "#f1eaf5",
+      "threshold": 4.5,
+      "ratio": 4.9,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Buffalo Bills: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f1eaf5",
+      "threshold": 4.5,
+      "ratio": 5.2,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Buffalo Bills: --gold-ink (t1) on the team-washed bg",
+      "fg": "#0759e9",
+      "bg": "#f1eaf5",
+      "threshold": 4.5,
+      "ratio": 4.93,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Buffalo Bills: accent t1 as text on --bg",
+      "fg": "#0759e9",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.31,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Buffalo Bills: accent t1 as text on --panel",
+      "fg": "#0759e9",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.81,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Buffalo Bills: accent t1 as text on --panel2",
+      "fg": "#0759e9",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Buffalo Bills: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Buffalo Bills: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#003799",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 10.47,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Buffalo Bills: team ink pale on --panel",
+      "fg": "#00338D",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 11.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Buffalo Bills: --text on the team-washed bg (#211724)",
+      "fg": "#d4a8b8",
+      "bg": "#211724",
+      "threshold": 4.5,
+      "ratio": 8.32,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Buffalo Bills: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#211724",
+      "threshold": 4.5,
+      "ratio": 7.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Buffalo Bills: --gold-ink (t1) on the team-washed bg",
+      "fg": "#528ffa",
+      "bg": "#211724",
+      "threshold": 4.5,
+      "ratio": 5.5,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Buffalo Bills: accent t1 as text on --bg",
+      "fg": "#528ffa",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.8,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Buffalo Bills: accent t1 as text on --panel",
+      "fg": "#528ffa",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.26,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Buffalo Bills: accent t1 as text on --panel2",
+      "fg": "#528ffa",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.78,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Buffalo Bills: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Buffalo Bills: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#4286ff",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.8,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Buffalo Bills: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Carolina Panthers: --text on the team-washed bg (#f0ebf2)",
+      "fg": "#8e5566",
+      "bg": "#f0ebf2",
+      "threshold": 4.5,
+      "ratio": 4.91,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Carolina Panthers: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f0ebf2",
+      "threshold": 4.5,
+      "ratio": 5.22,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Carolina Panthers: --gold-ink (t1) on the team-washed bg",
+      "fg": "#006ca4",
+      "bg": "#f0ebf2",
+      "threshold": 4.5,
+      "ratio": 4.85,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Carolina Panthers: accent t1 as text on --bg",
+      "fg": "#006ca4",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.22,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Carolina Panthers: accent t1 as text on --panel",
+      "fg": "#006ca4",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.7,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Carolina Panthers: accent t1 as text on --panel2",
+      "fg": "#006ca4",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Carolina Panthers: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Carolina Panthers: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#203f50",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 11.12,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Carolina Panthers: team ink pale on --panel",
+      "fg": "#101820",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 17.89,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Carolina Panthers: --text on the team-washed bg (#1d1823)",
+      "fg": "#d4a8b8",
+      "bg": "#1d1823",
+      "threshold": 4.5,
+      "ratio": 8.36,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Carolina Panthers: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#1d1823",
+      "threshold": 4.5,
+      "ratio": 7.33,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Carolina Panthers: --gold-ink (t1) on the team-washed bg",
+      "fg": "#0099e9",
+      "bg": "#1d1823",
+      "threshold": 4.5,
+      "ratio": 5.58,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Carolina Panthers: accent t1 as text on --bg",
+      "fg": "#0099e9",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.86,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Carolina Panthers: accent t1 as text on --panel",
+      "fg": "#0099e9",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.31,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Carolina Panthers: accent t1 as text on --panel2",
+      "fg": "#0099e9",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.82,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Carolina Panthers: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Carolina Panthers: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#4c91b6",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.76,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Carolina Panthers: team ink pale on --panel",
+      "fg": "#BFC0BF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 9.08,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Chicago Bears: --text on the team-washed bg (#f4ebf2)",
+      "fg": "#8e5566",
+      "bg": "#f4ebf2",
+      "threshold": 4.5,
+      "ratio": 4.95,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Chicago Bears: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f4ebf2",
+      "threshold": 4.5,
+      "ratio": 5.26,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Chicago Bears: --gold-ink (t1) on the team-washed bg",
+      "fg": "#4467a8",
+      "bg": "#f4ebf2",
+      "threshold": 4.5,
+      "ratio": 4.8,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Chicago Bears: accent t1 as text on --bg",
+      "fg": "#4467a8",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.12,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Chicago Bears: accent t1 as text on --panel",
+      "fg": "#4467a8",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.6,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Chicago Bears: accent t1 as text on --panel2",
+      "fg": "#4467a8",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.78,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Chicago Bears: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Chicago Bears: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#203150",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 12.99,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Chicago Bears: team ink pale on --panel",
+      "fg": "#000000",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Chicago Bears: --text on the team-washed bg (#221722)",
+      "fg": "#d4a8b8",
+      "bg": "#221722",
+      "threshold": 4.5,
+      "ratio": 8.32,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Chicago Bears: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#221722",
+      "threshold": 4.5,
+      "ratio": 7.29,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Chicago Bears: --gold-ink (t1) on the team-washed bg",
+      "fg": "#7390c6",
+      "bg": "#221722",
+      "threshold": 4.5,
+      "ratio": 5.38,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Chicago Bears: accent t1 as text on --bg",
+      "fg": "#7390c6",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.68,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Chicago Bears: accent t1 as text on --panel",
+      "fg": "#7390c6",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.15,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Chicago Bears: accent t1 as text on --panel2",
+      "fg": "#7390c6",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.68,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Chicago Bears: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Chicago Bears: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#6c8bc3",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.83,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Chicago Bears: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cincinnati Bengals: --text on the team-washed bg (#fae8ea)",
+      "fg": "#8e5566",
+      "bg": "#fae8ea",
+      "threshold": 4.5,
+      "ratio": 4.89,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cincinnati Bengals: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#fae8ea",
+      "threshold": 4.5,
+      "ratio": 5.19,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cincinnati Bengals: --gold-ink (t1) on the team-washed bg",
+      "fg": "#bf3303",
+      "bg": "#fae8ea",
+      "threshold": 4.5,
+      "ratio": 4.82,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cincinnati Bengals: accent t1 as text on --bg",
+      "fg": "#bf3303",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cincinnati Bengals: accent t1 as text on --panel",
+      "fg": "#bf3303",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.69,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cincinnati Bengals: accent t1 as text on --panel2",
+      "fg": "#bf3303",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.86,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cincinnati Bengals: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cincinnati Bengals: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#502d20",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 12.09,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cincinnati Bengals: team ink pale on --panel",
+      "fg": "#000000",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cincinnati Bengals: --text on the team-washed bg (#29151a)",
+      "fg": "#d4a8b8",
+      "bg": "#29151a",
+      "threshold": 4.5,
+      "ratio": 8.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cincinnati Bengals: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#29151a",
+      "threshold": 4.5,
+      "ratio": 7.28,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cincinnati Bengals: --gold-ink (t1) on the team-washed bg",
+      "fg": "#fb5a23",
+      "bg": "#29151a",
+      "threshold": 4.5,
+      "ratio": 5.42,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cincinnati Bengals: accent t1 as text on --bg",
+      "fg": "#fb5a23",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.73,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cincinnati Bengals: accent t1 as text on --panel",
+      "fg": "#fb5a23",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.2,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cincinnati Bengals: accent t1 as text on --panel2",
+      "fg": "#fb5a23",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.72,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cincinnati Bengals: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cincinnati Bengals: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#bf7a61",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cincinnati Bengals: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cleveland Browns: --text on the team-washed bg (#f7ebec)",
+      "fg": "#8e5566",
+      "bg": "#f7ebec",
+      "threshold": 4.5,
+      "ratio": 4.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cleveland Browns: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f7ebec",
+      "threshold": 4.5,
+      "ratio": 5.27,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cleveland Browns: --gold-ink (t1) on the team-washed bg",
+      "fg": "#806134",
+      "bg": "#f7ebec",
+      "threshold": 4.5,
+      "ratio": 4.91,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cleveland Browns: accent t1 as text on --bg",
+      "fg": "#806134",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.22,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cleveland Browns: accent t1 as text on --panel",
+      "fg": "#806134",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.71,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cleveland Browns: accent t1 as text on --panel2",
+      "fg": "#806134",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.88,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cleveland Browns: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cleveland Browns: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#503b20",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 10.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Cleveland Browns: team ink pale on --panel",
+      "fg": "#311D00",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 16.08,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cleveland Browns: --text on the team-washed bg (#26171c)",
+      "fg": "#d4a8b8",
+      "bg": "#26171c",
+      "threshold": 4.5,
+      "ratio": 8.26,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cleveland Browns: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#26171c",
+      "threshold": 4.5,
+      "ratio": 7.24,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cleveland Browns: --gold-ink (t1) on the team-washed bg",
+      "fg": "#b68a4b",
+      "bg": "#26171c",
+      "threshold": 4.5,
+      "ratio": 5.51,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cleveland Browns: accent t1 as text on --bg",
+      "fg": "#b68a4b",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.85,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cleveland Browns: accent t1 as text on --panel",
+      "fg": "#b68a4b",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.31,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cleveland Browns: accent t1 as text on --panel2",
+      "fg": "#b68a4b",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.82,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cleveland Browns: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cleveland Browns: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#ac8046",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.68,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Cleveland Browns: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Dallas Cowboys: --text on the team-washed bg (#f0e9f1)",
+      "fg": "#8e5566",
+      "bg": "#f0e9f1",
+      "threshold": 4.5,
+      "ratio": 4.84,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Dallas Cowboys: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f0e9f1",
+      "threshold": 4.5,
+      "ratio": 5.15,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Dallas Cowboys: --gold-ink (t1) on the team-washed bg",
+      "fg": "#003594",
+      "bg": "#f0e9f1",
+      "threshold": 4.5,
+      "ratio": 9.1,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Dallas Cowboys: accent t1 as text on --bg",
+      "fg": "#003594",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 9.92,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Dallas Cowboys: accent t1 as text on --panel",
+      "fg": "#003594",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 10.84,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Dallas Cowboys: accent t1 as text on --panel2",
+      "fg": "#003594",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 9.26,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Dallas Cowboys: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Dallas Cowboys: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#486daf",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 5.14,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Dallas Cowboys: team ink pale on --panel",
+      "fg": "#003594",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 10.84,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Dallas Cowboys: --text on the team-washed bg (#201725)",
+      "fg": "#d4a8b8",
+      "bg": "#201725",
+      "threshold": 4.5,
+      "ratio": 8.34,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Dallas Cowboys: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#201725",
+      "threshold": 4.5,
+      "ratio": 7.31,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Dallas Cowboys: --gold-ink (t1) on the team-washed bg",
+      "fg": "#4d8cff",
+      "bg": "#201725",
+      "threshold": 4.5,
+      "ratio": 5.38,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Dallas Cowboys: accent t1 as text on --bg",
+      "fg": "#4d8cff",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.66,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Dallas Cowboys: accent t1 as text on --panel",
+      "fg": "#4d8cff",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.14,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Dallas Cowboys: accent t1 as text on --panel2",
+      "fg": "#4d8cff",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.66,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Dallas Cowboys: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Dallas Cowboys: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#6a8ac2",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.76,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Dallas Cowboys: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Denver Broncos: --text on the team-washed bg (#fae8ea)",
+      "fg": "#8e5566",
+      "bg": "#fae8ea",
+      "threshold": 4.5,
+      "ratio": 4.89,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Denver Broncos: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#fae8ea",
+      "threshold": 4.5,
+      "ratio": 5.19,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Denver Broncos: --gold-ink (t1) on the team-washed bg",
+      "fg": "#bf3303",
+      "bg": "#fae8ea",
+      "threshold": 4.5,
+      "ratio": 4.82,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Denver Broncos: accent t1 as text on --bg",
+      "fg": "#bf3303",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Denver Broncos: accent t1 as text on --panel",
+      "fg": "#bf3303",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.69,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Denver Broncos: accent t1 as text on --panel2",
+      "fg": "#bf3303",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.86,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Denver Broncos: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Denver Broncos: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#502d20",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 12.09,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Denver Broncos: team ink pale on --panel",
+      "fg": "#002244",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 16,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Denver Broncos: --text on the team-washed bg (#29151a)",
+      "fg": "#d4a8b8",
+      "bg": "#29151a",
+      "threshold": 4.5,
+      "ratio": 8.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Denver Broncos: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#29151a",
+      "threshold": 4.5,
+      "ratio": 7.28,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Denver Broncos: --gold-ink (t1) on the team-washed bg",
+      "fg": "#fb5a23",
+      "bg": "#29151a",
+      "threshold": 4.5,
+      "ratio": 5.42,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Denver Broncos: accent t1 as text on --bg",
+      "fg": "#fb5a23",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.73,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Denver Broncos: accent t1 as text on --panel",
+      "fg": "#fb5a23",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.2,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Denver Broncos: accent t1 as text on --panel2",
+      "fg": "#fb5a23",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.72,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Denver Broncos: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Denver Broncos: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#bf7a61",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Denver Broncos: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Detroit Lions: --text on the team-washed bg (#f0ebf2)",
+      "fg": "#8e5566",
+      "bg": "#f0ebf2",
+      "threshold": 4.5,
+      "ratio": 4.91,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Detroit Lions: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f0ebf2",
+      "threshold": 4.5,
+      "ratio": 5.22,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Detroit Lions: --gold-ink (t1) on the team-washed bg",
+      "fg": "#006ca7",
+      "bg": "#f0ebf2",
+      "threshold": 4.5,
+      "ratio": 4.83,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Detroit Lions: accent t1 as text on --bg",
+      "fg": "#006ca7",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.19,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Detroit Lions: accent t1 as text on --panel",
+      "fg": "#006ca7",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.67,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Detroit Lions: accent t1 as text on --panel2",
+      "fg": "#006ca7",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.85,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Detroit Lions: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Detroit Lions: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#3d7696",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 4.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Detroit Lions: team ink pale on --panel",
+      "fg": "#000000",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Detroit Lions: --text on the team-washed bg (#1d1824)",
+      "fg": "#d4a8b8",
+      "bg": "#1d1824",
+      "threshold": 4.5,
+      "ratio": 8.35,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Detroit Lions: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#1d1824",
+      "threshold": 4.5,
+      "ratio": 7.32,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Detroit Lions: --gold-ink (t1) on the team-washed bg",
+      "fg": "#0099ec",
+      "bg": "#1d1824",
+      "threshold": 4.5,
+      "ratio": 5.6,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Detroit Lions: accent t1 as text on --bg",
+      "fg": "#0099ec",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.89,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Detroit Lions: accent t1 as text on --panel",
+      "fg": "#0099ec",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.34,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Detroit Lions: accent t1 as text on --panel2",
+      "fg": "#0099ec",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.85,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Detroit Lions: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Detroit Lions: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#97bfd5",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 8.46,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Detroit Lions: team ink pale on --panel",
+      "fg": "#B0B7BC",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 8.16,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Green Bay Packers: --text on the team-washed bg (#f3ecef)",
+      "fg": "#8e5566",
+      "bg": "#f3ecef",
+      "threshold": 4.5,
+      "ratio": 4.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Green Bay Packers: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f3ecef",
+      "threshold": 4.5,
+      "ratio": 5.27,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Green Bay Packers: --gold-ink (t1) on the team-washed bg",
+      "fg": "#2f7363",
+      "bg": "#f3ecef",
+      "threshold": 4.5,
+      "ratio": 4.81,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Green Bay Packers: accent t1 as text on --bg",
+      "fg": "#2f7363",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.12,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Green Bay Packers: accent t1 as text on --panel",
+      "fg": "#2f7363",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.6,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Green Bay Packers: accent t1 as text on --panel2",
+      "fg": "#2f7363",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.78,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Green Bay Packers: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Green Bay Packers: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#205045",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 9.15,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Green Bay Packers: team ink pale on --panel",
+      "fg": "#203731",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 12.71,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Green Bay Packers: --text on the team-washed bg (#211a20)",
+      "fg": "#d4a8b8",
+      "bg": "#211a20",
+      "threshold": 4.5,
+      "ratio": 8.18,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Green Bay Packers: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#211a20",
+      "threshold": 4.5,
+      "ratio": 7.18,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Green Bay Packers: --gold-ink (t1) on the team-washed bg",
+      "fg": "#5abba5",
+      "bg": "#211a20",
+      "threshold": 4.5,
+      "ratio": 7.37,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Green Bay Packers: accent t1 as text on --bg",
+      "fg": "#5abba5",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 7.91,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Green Bay Packers: accent t1 as text on --panel",
+      "fg": "#5abba5",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.17,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Green Bay Packers: accent t1 as text on --panel2",
+      "fg": "#5abba5",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 6.51,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Green Bay Packers: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Green Bay Packers: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#3d9683",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.65,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Green Bay Packers: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Houston Texans: --text on the team-washed bg (#f3ebf1)",
+      "fg": "#8e5566",
+      "bg": "#f3ebf1",
+      "threshold": 4.5,
+      "ratio": 4.93,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Houston Texans: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f3ebf1",
+      "threshold": 4.5,
+      "ratio": 5.24,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Houston Texans: --gold-ink (t1) on the team-washed bg",
+      "fg": "#396d8b",
+      "bg": "#f3ebf1",
+      "threshold": 4.5,
+      "ratio": 4.81,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Houston Texans: accent t1 as text on --bg",
+      "fg": "#396d8b",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.14,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Houston Texans: accent t1 as text on --panel",
+      "fg": "#396d8b",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.62,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Houston Texans: accent t1 as text on --panel2",
+      "fg": "#396d8b",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.8,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Houston Texans: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Houston Texans: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#203f50",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 11.12,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Houston Texans: team ink pale on --panel",
+      "fg": "#03202F",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 16.78,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Houston Texans: --text on the team-washed bg (#211821)",
+      "fg": "#d4a8b8",
+      "bg": "#211821",
+      "threshold": 4.5,
+      "ratio": 8.29,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Houston Texans: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#211821",
+      "threshold": 4.5,
+      "ratio": 7.27,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Houston Texans: --gold-ink (t1) on the team-washed bg",
+      "fg": "#5696ba",
+      "bg": "#211821",
+      "threshold": 4.5,
+      "ratio": 5.31,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Houston Texans: accent t1 as text on --bg",
+      "fg": "#5696ba",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.63,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Houston Texans: accent t1 as text on --panel",
+      "fg": "#5696ba",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.1,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Houston Texans: accent t1 as text on --panel2",
+      "fg": "#5696ba",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.63,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Houston Texans: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Houston Texans: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#4c90b6",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.71,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Houston Texans: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Indianapolis Colts: --text on the team-washed bg (#f3ebf1)",
+      "fg": "#8e5566",
+      "bg": "#f3ebf1",
+      "threshold": 4.5,
+      "ratio": 4.93,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Indianapolis Colts: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f3ebf1",
+      "threshold": 4.5,
+      "ratio": 5.24,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Indianapolis Colts: --gold-ink (t1) on the team-washed bg",
+      "fg": "#3b6590",
+      "bg": "#f3ebf1",
+      "threshold": 4.5,
+      "ratio": 5.21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Indianapolis Colts: accent t1 as text on --bg",
+      "fg": "#3b6590",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Indianapolis Colts: accent t1 as text on --panel",
+      "fg": "#3b6590",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 6.09,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Indianapolis Colts: accent t1 as text on --panel2",
+      "fg": "#3b6590",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 5.2,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Indianapolis Colts: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Indianapolis Colts: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#004799",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 8.89,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Indianapolis Colts: team ink pale on --panel",
+      "fg": "#002C5F",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 13.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Indianapolis Colts: --text on the team-washed bg (#221821)",
+      "fg": "#d4a8b8",
+      "bg": "#221821",
+      "threshold": 4.5,
+      "ratio": 8.27,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Indianapolis Colts: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#221821",
+      "threshold": 4.5,
+      "ratio": 7.25,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Indianapolis Colts: --gold-ink (t1) on the team-washed bg",
+      "fg": "#6693c1",
+      "bg": "#221821",
+      "threshold": 4.5,
+      "ratio": 5.33,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Indianapolis Colts: accent t1 as text on --bg",
+      "fg": "#6693c1",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.66,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Indianapolis Colts: accent t1 as text on --panel",
+      "fg": "#6693c1",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.13,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Indianapolis Colts: accent t1 as text on --panel2",
+      "fg": "#6693c1",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.66,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Indianapolis Colts: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Indianapolis Colts: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#2489ff",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.81,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Indianapolis Colts: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Jacksonville Jaguars: --text on the team-washed bg (#f1e7eb)",
+      "fg": "#8e5566",
+      "bg": "#f1e7eb",
+      "threshold": 4.5,
+      "ratio": 4.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Jacksonville Jaguars: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f1e7eb",
+      "threshold": 4.5,
+      "ratio": 5.07,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Jacksonville Jaguars: --gold-ink (t1) on the team-washed bg",
+      "fg": "#0e1822",
+      "bg": "#f1e7eb",
+      "threshold": 4.5,
+      "ratio": 14.82,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Jacksonville Jaguars: accent t1 as text on --bg",
+      "fg": "#0e1822",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 16.38,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Jacksonville Jaguars: accent t1 as text on --panel",
+      "fg": "#0e1822",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 17.91,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Jacksonville Jaguars: accent t1 as text on --panel2",
+      "fg": "#0e1822",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 15.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Jacksonville Jaguars: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Jacksonville Jaguars: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#00768a",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 5.31,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Jacksonville Jaguars: team ink pale on --panel",
+      "fg": "#101820",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 17.89,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Jacksonville Jaguars: --text on the team-washed bg (#221721)",
+      "fg": "#d4a8b8",
+      "bg": "#221721",
+      "threshold": 4.5,
+      "ratio": 8.32,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Jacksonville Jaguars: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#221721",
+      "threshold": 4.5,
+      "ratio": 7.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Jacksonville Jaguars: --gold-ink (t1) on the team-washed bg",
+      "fg": "#6592c0",
+      "bg": "#221721",
+      "threshold": 4.5,
+      "ratio": 5.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Jacksonville Jaguars: accent t1 as text on --bg",
+      "fg": "#6592c0",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.59,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Jacksonville Jaguars: accent t1 as text on --panel",
+      "fg": "#6592c0",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.07,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Jacksonville Jaguars: accent t1 as text on --panel2",
+      "fg": "#6592c0",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.6,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Jacksonville Jaguars: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Jacksonville Jaguars: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#0097b0",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.78,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Jacksonville Jaguars: team ink pale on --panel",
+      "fg": "#D7A22A",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.17,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Kansas City Chiefs: --text on the team-washed bg (#fbe7ec)",
+      "fg": "#8e5566",
+      "bg": "#fbe7ec",
+      "threshold": 4.5,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Kansas City Chiefs: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#fbe7ec",
+      "threshold": 4.5,
+      "ratio": 5.18,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Kansas City Chiefs: --gold-ink (t1) on the team-washed bg",
+      "fg": "#ce1632",
+      "bg": "#fbe7ec",
+      "threshold": 4.5,
+      "ratio": 4.69,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Kansas City Chiefs: accent t1 as text on --bg",
+      "fg": "#ce1632",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.07,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Kansas City Chiefs: accent t1 as text on --panel",
+      "fg": "#ce1632",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.55,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Kansas City Chiefs: accent t1 as text on --panel2",
+      "fg": "#ce1632",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.74,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Kansas City Chiefs: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Kansas City Chiefs: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#8e660f",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 5.18,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Kansas City Chiefs: team ink pale on --panel",
+      "fg": "#E31837",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 4.72,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Kansas City Chiefs: --text on the team-washed bg (#28151e)",
+      "fg": "#d4a8b8",
+      "bg": "#28151e",
+      "threshold": 4.5,
+      "ratio": 8.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Kansas City Chiefs: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#28151e",
+      "threshold": 4.5,
+      "ratio": 7.28,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Kansas City Chiefs: --gold-ink (t1) on the team-washed bg",
+      "fg": "#ee6176",
+      "bg": "#28151e",
+      "threshold": 4.5,
+      "ratio": 5.43,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Kansas City Chiefs: accent t1 as text on --bg",
+      "fg": "#ee6176",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.75,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Kansas City Chiefs: accent t1 as text on --panel",
+      "fg": "#ee6176",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Kansas City Chiefs: accent t1 as text on --panel2",
+      "fg": "#ee6176",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.73,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Kansas City Chiefs: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Kansas City Chiefs: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#e7a922",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 7.97,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Kansas City Chiefs: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Las Vegas Raiders: --text on the team-washed bg (#f7ebec)",
+      "fg": "#8e5566",
+      "bg": "#f7ebec",
+      "threshold": 4.5,
+      "ratio": 4.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Las Vegas Raiders: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f7ebec",
+      "threshold": 4.5,
+      "ratio": 5.27,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Las Vegas Raiders: --gold-ink (t1) on the team-washed bg",
+      "fg": "#7b6832",
+      "bg": "#f7ebec",
+      "threshold": 4.5,
+      "ratio": 4.67,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Las Vegas Raiders: accent t1 as text on --bg",
+      "fg": "#7b6832",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 4.97,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Las Vegas Raiders: accent t1 as text on --panel",
+      "fg": "#7b6832",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.43,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Las Vegas Raiders: accent t1 as text on --panel2",
+      "fg": "#7b6832",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.64,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Las Vegas Raiders: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Las Vegas Raiders: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#504420",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 9.59,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Las Vegas Raiders: team ink pale on --panel",
+      "fg": "#000000",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Las Vegas Raiders: --text on the team-washed bg (#26191d)",
+      "fg": "#d4a8b8",
+      "bg": "#26191d",
+      "threshold": 4.5,
+      "ratio": 8.14,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Las Vegas Raiders: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#26191d",
+      "threshold": 4.5,
+      "ratio": 7.14,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Las Vegas Raiders: --gold-ink (t1) on the team-washed bg",
+      "fg": "#c5b072",
+      "bg": "#26191d",
+      "threshold": 4.5,
+      "ratio": 7.93,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Las Vegas Raiders: accent t1 as text on --bg",
+      "fg": "#c5b072",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 8.55,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Las Vegas Raiders: accent t1 as text on --panel",
+      "fg": "#c5b072",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.75,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Las Vegas Raiders: accent t1 as text on --panel2",
+      "fg": "#c5b072",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 7.04,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Las Vegas Raiders: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Las Vegas Raiders: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#a18942",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Las Vegas Raiders: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Chargers: --text on the team-washed bg (#f0ebf2)",
+      "fg": "#8e5566",
+      "bg": "#f0ebf2",
+      "threshold": 4.5,
+      "ratio": 4.91,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Chargers: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f0ebf2",
+      "threshold": 4.5,
+      "ratio": 5.22,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Chargers: --gold-ink (t1) on the team-washed bg",
+      "fg": "#006ca7",
+      "bg": "#f0ebf2",
+      "threshold": 4.5,
+      "ratio": 4.83,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Chargers: accent t1 as text on --bg",
+      "fg": "#006ca7",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.19,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Chargers: accent t1 as text on --panel",
+      "fg": "#006ca7",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.67,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Chargers: accent t1 as text on --panel2",
+      "fg": "#006ca7",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.85,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Chargers: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Chargers: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#88660f",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 5.31,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Chargers: team ink pale on --panel",
+      "fg": "#047cbe",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 4.53,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Chargers: --text on the team-washed bg (#1d1824)",
+      "fg": "#d4a8b8",
+      "bg": "#1d1824",
+      "threshold": 4.5,
+      "ratio": 8.35,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Chargers: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#1d1824",
+      "threshold": 4.5,
+      "ratio": 7.32,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Chargers: --gold-ink (t1) on the team-washed bg",
+      "fg": "#0099ec",
+      "bg": "#1d1824",
+      "threshold": 4.5,
+      "ratio": 5.6,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Chargers: accent t1 as text on --bg",
+      "fg": "#0099ec",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.89,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Chargers: accent t1 as text on --panel",
+      "fg": "#0099ec",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.34,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Chargers: accent t1 as text on --panel2",
+      "fg": "#0099ec",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.85,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Chargers: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Chargers: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#e7b122",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 8.45,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Chargers: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Rams: --text on the team-washed bg (#f1eaf5)",
+      "fg": "#8e5566",
+      "bg": "#f1eaf5",
+      "threshold": 4.5,
+      "ratio": 4.9,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Rams: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f1eaf5",
+      "threshold": 4.5,
+      "ratio": 5.2,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Rams: --gold-ink (t1) on the team-washed bg",
+      "fg": "#0758e9",
+      "bg": "#f1eaf5",
+      "threshold": 4.5,
+      "ratio": 4.98,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Rams: accent t1 as text on --bg",
+      "fg": "#0758e9",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.36,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Rams: accent t1 as text on --panel",
+      "fg": "#0758e9",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.86,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Rams: accent t1 as text on --panel2",
+      "fg": "#0758e9",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 5.01,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Rams: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Rams: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#003799",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 10.47,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Los Angeles Rams: team ink pale on --panel",
+      "fg": "#003594",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 10.84,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Rams: --text on the team-washed bg (#211724)",
+      "fg": "#d4a8b8",
+      "bg": "#211724",
+      "threshold": 4.5,
+      "ratio": 8.32,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Rams: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#211724",
+      "threshold": 4.5,
+      "ratio": 7.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Rams: --gold-ink (t1) on the team-washed bg",
+      "fg": "#528efa",
+      "bg": "#211724",
+      "threshold": 4.5,
+      "ratio": 5.45,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Rams: accent t1 as text on --bg",
+      "fg": "#528efa",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.75,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Rams: accent t1 as text on --panel",
+      "fg": "#528efa",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Rams: accent t1 as text on --panel2",
+      "fg": "#528efa",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.73,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Rams: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Rams: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#4286ff",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.8,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Los Angeles Rams: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Miami Dolphins: --text on the team-washed bg (#f0ecf0)",
+      "fg": "#8e5566",
+      "bg": "#f0ecf0",
+      "threshold": 4.5,
+      "ratio": 4.93,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Miami Dolphins: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f0ecf0",
+      "threshold": 4.5,
+      "ratio": 5.24,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Miami Dolphins: --gold-ink (t1) on the team-washed bg",
+      "fg": "#007178",
+      "bg": "#f0ecf0",
+      "threshold": 4.5,
+      "ratio": 4.94,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Miami Dolphins: accent t1 as text on --bg",
+      "fg": "#007178",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.29,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Miami Dolphins: accent t1 as text on --panel",
+      "fg": "#007178",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.78,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Miami Dolphins: accent t1 as text on --panel2",
+      "fg": "#007178",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.94,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Miami Dolphins: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Miami Dolphins: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#c73c02",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 5.15,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Miami Dolphins: team ink pale on --panel",
+      "fg": "#0c8187",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 4.66,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Miami Dolphins: --text on the team-washed bg (#1d1820)",
+      "fg": "#d4a8b8",
+      "bg": "#1d1820",
+      "threshold": 4.5,
+      "ratio": 8.38,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Miami Dolphins: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#1d1820",
+      "threshold": 4.5,
+      "ratio": 7.35,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Miami Dolphins: --gold-ink (t1) on the team-washed bg",
+      "fg": "#00a4ae",
+      "bg": "#1d1820",
+      "threshold": 4.5,
+      "ratio": 5.75,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Miami Dolphins: accent t1 as text on --bg",
+      "fg": "#00a4ae",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 6.02,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Miami Dolphins: accent t1 as text on --panel",
+      "fg": "#00a4ae",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.46,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Miami Dolphins: accent t1 as text on --panel2",
+      "fg": "#00a4ae",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Miami Dolphins: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Miami Dolphins: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#fc4c02",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Miami Dolphins: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Minnesota Vikings: --text on the team-washed bg (#f4e8f0)",
+      "fg": "#8e5566",
+      "bg": "#f4e8f0",
+      "threshold": 4.5,
+      "ratio": 4.85,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Minnesota Vikings: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f4e8f0",
+      "threshold": 4.5,
+      "ratio": 5.15,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Minnesota Vikings: --gold-ink (t1) on the team-washed bg",
+      "fg": "#4f2683",
+      "bg": "#f4e8f0",
+      "threshold": 4.5,
+      "ratio": 9.11,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Minnesota Vikings: accent t1 as text on --bg",
+      "fg": "#4f2683",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 9.91,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Minnesota Vikings: accent t1 as text on --panel",
+      "fg": "#4f2683",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 10.84,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Minnesota Vikings: accent t1 as text on --panel2",
+      "fg": "#4f2683",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 9.26,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Minnesota Vikings: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Minnesota Vikings: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#8e6a0f",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 4.98,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Minnesota Vikings: team ink pale on --panel",
+      "fg": "#4F2683",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 10.84,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Minnesota Vikings: --text on the team-washed bg (#251723)",
+      "fg": "#d4a8b8",
+      "bg": "#251723",
+      "threshold": 4.5,
+      "ratio": 8.24,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Minnesota Vikings: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#251723",
+      "threshold": 4.5,
+      "ratio": 7.22,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Minnesota Vikings: --gold-ink (t1) on the team-washed bg",
+      "fg": "#a77fda",
+      "bg": "#251723",
+      "threshold": 4.5,
+      "ratio": 5.46,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Minnesota Vikings: accent t1 as text on --bg",
+      "fg": "#a77fda",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.82,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Minnesota Vikings: accent t1 as text on --panel",
+      "fg": "#a77fda",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.28,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Minnesota Vikings: accent t1 as text on --panel2",
+      "fg": "#a77fda",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.79,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Minnesota Vikings: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Minnesota Vikings: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#e7af22",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 8.33,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Minnesota Vikings: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New England Patriots: --text on the team-washed bg (#f3ebf1)",
+      "fg": "#8e5566",
+      "bg": "#f3ebf1",
+      "threshold": 4.5,
+      "ratio": 4.93,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New England Patriots: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f3ebf1",
+      "threshold": 4.5,
+      "ratio": 5.24,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New England Patriots: --gold-ink (t1) on the team-washed bg",
+      "fg": "#3d6a94",
+      "bg": "#f3ebf1",
+      "threshold": 4.5,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New England Patriots: accent t1 as text on --bg",
+      "fg": "#3d6a94",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New England Patriots: accent t1 as text on --panel",
+      "fg": "#3d6a94",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.69,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New England Patriots: accent t1 as text on --panel2",
+      "fg": "#3d6a94",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New England Patriots: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New England Patriots: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#203850",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 12.05,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New England Patriots: team ink pale on --panel",
+      "fg": "#002244",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 16,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New England Patriots: --text on the team-washed bg (#221821)",
+      "fg": "#d4a8b8",
+      "bg": "#221821",
+      "threshold": 4.5,
+      "ratio": 8.27,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New England Patriots: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#221821",
+      "threshold": 4.5,
+      "ratio": 7.25,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New England Patriots: --gold-ink (t1) on the team-washed bg",
+      "fg": "#6594c0",
+      "bg": "#221821",
+      "threshold": 4.5,
+      "ratio": 5.37,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New England Patriots: accent t1 as text on --bg",
+      "fg": "#6594c0",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.7,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New England Patriots: accent t1 as text on --panel",
+      "fg": "#6594c0",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.17,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New England Patriots: accent t1 as text on --panel2",
+      "fg": "#6594c0",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.69,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New England Patriots: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New England Patriots: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#5c8cbc",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.68,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New England Patriots: team ink pale on --panel",
+      "fg": "#BFC0BF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 9.08,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New Orleans Saints: --text on the team-washed bg (#f7ebec)",
+      "fg": "#8e5566",
+      "bg": "#f7ebec",
+      "threshold": 4.5,
+      "ratio": 4.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New Orleans Saints: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f7ebec",
+      "threshold": 4.5,
+      "ratio": 5.27,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New Orleans Saints: --gold-ink (t1) on the team-washed bg",
+      "fg": "#7f6531",
+      "bg": "#f7ebec",
+      "threshold": 4.5,
+      "ratio": 4.74,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New Orleans Saints: accent t1 as text on --bg",
+      "fg": "#7f6531",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.04,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New Orleans Saints: accent t1 as text on --panel",
+      "fg": "#7f6531",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.51,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New Orleans Saints: accent t1 as text on --panel2",
+      "fg": "#7f6531",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.71,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New Orleans Saints: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New Orleans Saints: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#504120",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 9.91,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light New Orleans Saints: team ink pale on --panel",
+      "fg": "#101820",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 17.89,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New Orleans Saints: --text on the team-washed bg (#271a1f)",
+      "fg": "#d4a8b8",
+      "bg": "#271a1f",
+      "threshold": 4.5,
+      "ratio": 8.05,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New Orleans Saints: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#271a1f",
+      "threshold": 4.5,
+      "ratio": 7.06,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New Orleans Saints: --gold-ink (t1) on the team-washed bg",
+      "fg": "#d3bc8d",
+      "bg": "#271a1f",
+      "threshold": 4.5,
+      "ratio": 9.05,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New Orleans Saints: accent t1 as text on --bg",
+      "fg": "#d3bc8d",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 9.87,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New Orleans Saints: accent t1 as text on --panel",
+      "fg": "#d3bc8d",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 8.95,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New Orleans Saints: accent t1 as text on --panel2",
+      "fg": "#d3bc8d",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 8.13,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New Orleans Saints: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New Orleans Saints: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#a68744",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark New Orleans Saints: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Giants: --text on the team-washed bg (#f3eaf1)",
+      "fg": "#8e5566",
+      "bg": "#f3eaf1",
+      "threshold": 4.5,
+      "ratio": 4.9,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Giants: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f3eaf1",
+      "threshold": 4.5,
+      "ratio": 5.21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Giants: --gold-ink (t1) on the team-washed bg",
+      "fg": "#3e5998",
+      "bg": "#f3eaf1",
+      "threshold": 4.5,
+      "ratio": 5.78,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Giants: accent t1 as text on --bg",
+      "fg": "#3e5998",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 6.22,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Giants: accent t1 as text on --panel",
+      "fg": "#3e5998",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 6.8,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Giants: accent t1 as text on --panel2",
+      "fg": "#3e5998",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 5.81,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Giants: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Giants: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#0f2e8a",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 11.81,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Giants: team ink pale on --panel",
+      "fg": "#0B2265",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 14.68,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Giants: --text on the team-washed bg (#231722)",
+      "fg": "#d4a8b8",
+      "bg": "#231722",
+      "threshold": 4.5,
+      "ratio": 8.29,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Giants: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#231722",
+      "threshold": 4.5,
+      "ratio": 7.27,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Giants: --gold-ink (t1) on the team-washed bg",
+      "fg": "#7990c8",
+      "bg": "#231722",
+      "threshold": 4.5,
+      "ratio": 5.45,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Giants: accent t1 as text on --bg",
+      "fg": "#7990c8",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Giants: accent t1 as text on --panel",
+      "fg": "#7990c8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.24,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Giants: accent t1 as text on --panel2",
+      "fg": "#7990c8",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.75,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Giants: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Giants: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#6386ee",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Giants: team ink pale on --panel",
+      "fg": "#A5ACAF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.2,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Jets: --text on the team-washed bg (#f3ecee)",
+      "fg": "#8e5566",
+      "bg": "#f3ecee",
+      "threshold": 4.5,
+      "ratio": 4.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Jets: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f3ecee",
+      "threshold": 4.5,
+      "ratio": 5.27,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Jets: --gold-ink (t1) on the team-washed bg",
+      "fg": "#30765e",
+      "bg": "#f3ecee",
+      "threshold": 4.5,
+      "ratio": 4.65,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Jets: accent t1 as text on --bg",
+      "fg": "#30765e",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 4.95,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Jets: accent t1 as text on --panel",
+      "fg": "#30765e",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.41,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Jets: accent t1 as text on --panel2",
+      "fg": "#30765e",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.63,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Jets: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Jets: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#1a7f5d",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 4.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light NY Jets: team ink pale on --panel",
+      "fg": "#000000",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Jets: --text on the team-washed bg (#211a20)",
+      "fg": "#d4a8b8",
+      "bg": "#211a20",
+      "threshold": 4.5,
+      "ratio": 8.18,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Jets: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#211a20",
+      "threshold": 4.5,
+      "ratio": 7.18,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Jets: --gold-ink (t1) on the team-washed bg",
+      "fg": "#61bf9f",
+      "bg": "#211a20",
+      "threshold": 4.5,
+      "ratio": 7.67,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Jets: accent t1 as text on --bg",
+      "fg": "#61bf9f",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 8.23,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Jets: accent t1 as text on --panel",
+      "fg": "#61bf9f",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.46,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Jets: accent t1 as text on --panel2",
+      "fg": "#61bf9f",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 6.78,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Jets: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Jets: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#219f74",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.95,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark NY Jets: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Philadelphia Eagles: --text on the team-washed bg (#f3ebf0)",
+      "fg": "#8e5566",
+      "bg": "#f3ebf0",
+      "threshold": 4.5,
+      "ratio": 4.93,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Philadelphia Eagles: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f3ebf0",
+      "threshold": 4.5,
+      "ratio": 5.24,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Philadelphia Eagles: --gold-ink (t1) on the team-washed bg",
+      "fg": "#316f78",
+      "bg": "#f3ebf0",
+      "threshold": 4.5,
+      "ratio": 4.88,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Philadelphia Eagles: accent t1 as text on --bg",
+      "fg": "#316f78",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.23,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Philadelphia Eagles: accent t1 as text on --panel",
+      "fg": "#316f78",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.71,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Philadelphia Eagles: accent t1 as text on --panel2",
+      "fg": "#316f78",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.88,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Philadelphia Eagles: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Philadelphia Eagles: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#204a50",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 9.74,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Philadelphia Eagles: team ink pale on --panel",
+      "fg": "#000000",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 21,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Philadelphia Eagles: --text on the team-washed bg (#201820)",
+      "fg": "#d4a8b8",
+      "bg": "#201820",
+      "threshold": 4.5,
+      "ratio": 8.32,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Philadelphia Eagles: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#201820",
+      "threshold": 4.5,
+      "ratio": 7.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Philadelphia Eagles: --gold-ink (t1) on the team-washed bg",
+      "fg": "#459da8",
+      "bg": "#201820",
+      "threshold": 4.5,
+      "ratio": 5.48,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Philadelphia Eagles: accent t1 as text on --bg",
+      "fg": "#459da8",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.78,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Philadelphia Eagles: accent t1 as text on --panel",
+      "fg": "#459da8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.24,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Philadelphia Eagles: accent t1 as text on --panel2",
+      "fg": "#459da8",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.76,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Philadelphia Eagles: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Philadelphia Eagles: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#4297a1",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Philadelphia Eagles: team ink pale on --panel",
+      "fg": "#A5ACAF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.2,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Pittsburgh Steelers: --text on the team-washed bg (#f7ebea)",
+      "fg": "#8e5566",
+      "bg": "#f7ebea",
+      "threshold": 4.5,
+      "ratio": 4.95,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Pittsburgh Steelers: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f7ebea",
+      "threshold": 4.5,
+      "ratio": 5.26,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Pittsburgh Steelers: --gold-ink (t1) on the team-washed bg",
+      "fg": "#875e00",
+      "bg": "#f7ebea",
+      "threshold": 4.5,
+      "ratio": 4.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Pittsburgh Steelers: accent t1 as text on --bg",
+      "fg": "#875e00",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.29,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Pittsburgh Steelers: accent t1 as text on --panel",
+      "fg": "#875e00",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.78,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Pittsburgh Steelers: accent t1 as text on --panel2",
+      "fg": "#875e00",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.94,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Pittsburgh Steelers: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Pittsburgh Steelers: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#504120",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 9.91,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Pittsburgh Steelers: team ink pale on --panel",
+      "fg": "#101820",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 17.89,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Pittsburgh Steelers: --text on the team-washed bg (#291919)",
+      "fg": "#d4a8b8",
+      "bg": "#291919",
+      "threshold": 4.5,
+      "ratio": 8.09,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Pittsburgh Steelers: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#291919",
+      "threshold": 4.5,
+      "ratio": 7.09,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Pittsburgh Steelers: --gold-ink (t1) on the team-washed bg",
+      "fg": "#ffb612",
+      "bg": "#291919",
+      "threshold": 4.5,
+      "ratio": 9.58,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Pittsburgh Steelers: accent t1 as text on --bg",
+      "fg": "#ffb612",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 10.4,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Pittsburgh Steelers: accent t1 as text on --panel",
+      "fg": "#ffb612",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 9.43,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Pittsburgh Steelers: accent t1 as text on --panel2",
+      "fg": "#ffb612",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 8.56,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Pittsburgh Steelers: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Pittsburgh Steelers: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#a68744",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.87,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Pittsburgh Steelers: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light San Francisco 49ers: --text on the team-washed bg (#f9e6ea)",
+      "fg": "#8e5566",
+      "bg": "#f9e6ea",
+      "threshold": 4.5,
+      "ratio": 4.82,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light San Francisco 49ers: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f9e6ea",
+      "threshold": 4.5,
+      "ratio": 5.12,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light San Francisco 49ers: --gold-ink (t1) on the team-washed bg",
+      "fg": "#aa0000",
+      "bg": "#f9e6ea",
+      "threshold": 4.5,
+      "ratio": 6.47,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light San Francisco 49ers: accent t1 as text on --bg",
+      "fg": "#aa0000",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 7.09,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light San Francisco 49ers: accent t1 as text on --panel",
+      "fg": "#aa0000",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 7.75,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light San Francisco 49ers: accent t1 as text on --panel2",
+      "fg": "#aa0000",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 6.62,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light San Francisco 49ers: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light San Francisco 49ers: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#856927",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 5.19,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light San Francisco 49ers: team ink pale on --panel",
+      "fg": "#AA0000",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 7.75,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark San Francisco 49ers: --text on the team-washed bg (#29141c)",
+      "fg": "#d4a8b8",
+      "bg": "#29141c",
+      "threshold": 4.5,
+      "ratio": 8.33,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark San Francisco 49ers: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#29141c",
+      "threshold": 4.5,
+      "ratio": 7.31,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark San Francisco 49ers: --gold-ink (t1) on the team-washed bg",
+      "fg": "#ff5353",
+      "bg": "#29141c",
+      "threshold": 4.5,
+      "ratio": 5.46,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark San Francisco 49ers: accent t1 as text on --bg",
+      "fg": "#ff5353",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.75,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark San Francisco 49ers: accent t1 as text on --panel",
+      "fg": "#ff5353",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.22,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark San Francisco 49ers: accent t1 as text on --panel2",
+      "fg": "#ff5353",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.74,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark San Francisco 49ers: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark San Francisco 49ers: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#c79f41",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 6.68,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark San Francisco 49ers: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Seattle Seahawks: --text on the team-washed bg (#f3ebf0)",
+      "fg": "#8e5566",
+      "bg": "#f3ebf0",
+      "threshold": 4.5,
+      "ratio": 4.93,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Seattle Seahawks: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f3ebf0",
+      "threshold": 4.5,
+      "ratio": 5.24,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Seattle Seahawks: --gold-ink (t1) on the team-washed bg",
+      "fg": "#376187",
+      "bg": "#f3ebf0",
+      "threshold": 4.5,
+      "ratio": 5.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Seattle Seahawks: accent t1 as text on --bg",
+      "fg": "#376187",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Seattle Seahawks: accent t1 as text on --panel",
+      "fg": "#376187",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 6.52,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Seattle Seahawks: accent t1 as text on --panel2",
+      "fg": "#376187",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 5.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Seattle Seahawks: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Seattle Seahawks: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#213950",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 11.89,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Seattle Seahawks: team ink pale on --panel",
+      "fg": "#002244",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 16,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Seattle Seahawks: --text on the team-washed bg (#211821)",
+      "fg": "#d4a8b8",
+      "bg": "#211821",
+      "threshold": 4.5,
+      "ratio": 8.29,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Seattle Seahawks: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#211821",
+      "threshold": 4.5,
+      "ratio": 7.27,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Seattle Seahawks: --gold-ink (t1) on the team-washed bg",
+      "fg": "#6293bf",
+      "bg": "#211821",
+      "threshold": 4.5,
+      "ratio": 5.29,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Seattle Seahawks: accent t1 as text on --bg",
+      "fg": "#6293bf",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.61,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Seattle Seahawks: accent t1 as text on --panel",
+      "fg": "#6293bf",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.08,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Seattle Seahawks: accent t1 as text on --panel2",
+      "fg": "#6293bf",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.62,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Seattle Seahawks: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Seattle Seahawks: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#5d8fbd",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.84,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Seattle Seahawks: team ink pale on --panel",
+      "fg": "#A5ACAF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.2,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tampa Bay Buccaneers: --text on the team-washed bg (#fbe6ea)",
+      "fg": "#8e5566",
+      "bg": "#fbe6ea",
+      "threshold": 4.5,
+      "ratio": 4.84,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tampa Bay Buccaneers: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#fbe6ea",
+      "threshold": 4.5,
+      "ratio": 5.14,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tampa Bay Buccaneers: --gold-ink (t1) on the team-washed bg",
+      "fg": "#d50a0a",
+      "bg": "#fbe6ea",
+      "threshold": 4.5,
+      "ratio": 4.54,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tampa Bay Buccaneers: accent t1 as text on --bg",
+      "fg": "#d50a0a",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 4.95,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tampa Bay Buccaneers: accent t1 as text on --panel",
+      "fg": "#d50a0a",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.42,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tampa Bay Buccaneers: accent t1 as text on --panel2",
+      "fg": "#d50a0a",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.63,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tampa Bay Buccaneers: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tampa Bay Buccaneers: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#6d2c2c",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 10.26,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tampa Bay Buccaneers: team ink pale on --panel",
+      "fg": "#34302B",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 13.09,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tampa Bay Buccaneers: --text on the team-washed bg (#29151c)",
+      "fg": "#d4a8b8",
+      "bg": "#29151c",
+      "threshold": 4.5,
+      "ratio": 8.28,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tampa Bay Buccaneers: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#29151c",
+      "threshold": 4.5,
+      "ratio": 7.26,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tampa Bay Buccaneers: --gold-ink (t1) on the team-washed bg",
+      "fg": "#f75a5a",
+      "bg": "#29151c",
+      "threshold": 4.5,
+      "ratio": 5.39,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tampa Bay Buccaneers: accent t1 as text on --bg",
+      "fg": "#f75a5a",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.71,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tampa Bay Buccaneers: accent t1 as text on --panel",
+      "fg": "#f75a5a",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.18,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tampa Bay Buccaneers: accent t1 as text on --panel2",
+      "fg": "#f75a5a",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.7,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tampa Bay Buccaneers: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tampa Bay Buccaneers: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#c67474",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.85,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tampa Bay Buccaneers: team ink pale on --panel",
+      "fg": "#FF7900",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 6.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tennessee Titans: --text on the team-washed bg (#f2ebf3)",
+      "fg": "#8e5566",
+      "bg": "#f2ebf3",
+      "threshold": 4.5,
+      "ratio": 4.93,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tennessee Titans: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f2ebf3",
+      "threshold": 4.5,
+      "ratio": 5.24,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tennessee Titans: --gold-ink (t1) on the team-washed bg",
+      "fg": "#246cb5",
+      "bg": "#f2ebf3",
+      "threshold": 4.5,
+      "ratio": 4.62,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tennessee Titans: accent t1 as text on --bg",
+      "fg": "#246cb5",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 4.94,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tennessee Titans: accent t1 as text on --panel",
+      "fg": "#246cb5",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.4,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tennessee Titans: accent t1 as text on --panel2",
+      "fg": "#246cb5",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.62,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tennessee Titans: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tennessee Titans: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#203850",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 12.05,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Tennessee Titans: team ink pale on --panel",
+      "fg": "#0C2340",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 15.79,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tennessee Titans: --text on the team-washed bg (#201723)",
+      "fg": "#d4a8b8",
+      "bg": "#201723",
+      "threshold": 4.5,
+      "ratio": 8.35,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tennessee Titans: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#201723",
+      "threshold": 4.5,
+      "ratio": 7.32,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tennessee Titans: --gold-ink (t1) on the team-washed bg",
+      "fg": "#4b92db",
+      "bg": "#201723",
+      "threshold": 4.5,
+      "ratio": 5.32,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tennessee Titans: accent t1 as text on --bg",
+      "fg": "#4b92db",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.6,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tennessee Titans: accent t1 as text on --panel",
+      "fg": "#4b92db",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.08,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tennessee Titans: accent t1 as text on --panel2",
+      "fg": "#4b92db",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.61,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tennessee Titans: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tennessee Titans: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#5c8cbc",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.68,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Tennessee Titans: team ink pale on --panel",
+      "fg": "#4B92DB",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.08,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Washington Commanders: --text on the team-washed bg (#f9e9ed)",
+      "fg": "#8e5566",
+      "bg": "#f9e9ed",
+      "threshold": 4.5,
+      "ratio": 4.92,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Washington Commanders: --sub on the team-washed bg",
+      "fg": "#885261",
+      "bg": "#f9e9ed",
+      "threshold": 4.5,
+      "ratio": 5.23,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Washington Commanders: --gold-ink (t1) on the team-washed bg",
+      "fg": "#ad4747",
+      "bg": "#f9e9ed",
+      "threshold": 4.5,
+      "ratio": 4.75,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Washington Commanders: accent t1 as text on --bg",
+      "fg": "#ad4747",
+      "bg": "#fdf2f6",
+      "threshold": 4.5,
+      "ratio": 5.1,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Washington Commanders: accent t1 as text on --panel",
+      "fg": "#ad4747",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.57,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Washington Commanders: accent t1 as text on --panel2",
+      "fg": "#ad4747",
+      "bg": "#f9e9f0",
+      "threshold": 4.5,
+      "ratio": 4.76,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Washington Commanders: active pill label (--text on the panel chip)",
+      "fg": "#8e5566",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 5.77,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Washington Commanders: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#7d1c1c",
+      "bg": "#ffffff",
+      "threshold": 3,
+      "ratio": 10.22,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "light Washington Commanders: team ink pale on --panel",
+      "fg": "#5A1414",
+      "bg": "#ffffff",
+      "threshold": 4.5,
+      "ratio": 13.59,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Washington Commanders: --text on the team-washed bg (#27161e)",
+      "fg": "#d4a8b8",
+      "bg": "#27161e",
+      "threshold": 4.5,
+      "ratio": 8.27,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Washington Commanders: --sub on the team-washed bg",
+      "fg": "#c99cae",
+      "bg": "#27161e",
+      "threshold": 4.5,
+      "ratio": 7.26,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Washington Commanders: --gold-ink (t1) on the team-washed bg",
+      "fg": "#c87979",
+      "bg": "#27161e",
+      "threshold": 4.5,
+      "ratio": 5.3,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Washington Commanders: accent t1 as text on --bg",
+      "fg": "#c87979",
+      "bg": "#1e1119",
+      "threshold": 4.5,
+      "ratio": 5.63,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Washington Commanders: accent t1 as text on --panel",
+      "fg": "#c87979",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 5.1,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Washington Commanders: accent t1 as text on --panel2",
+      "fg": "#c87979",
+      "bg": "#35202d",
+      "threshold": 4.5,
+      "ratio": 4.63,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Washington Commanders: active pill label (--text on the panel chip)",
+      "fg": "#d4a8b8",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 7.96,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Washington Commanders: active pill border (t2 on the panel chip, non-text)",
+      "fg": "#dc6565",
+      "bg": "#291a24",
+      "threshold": 3,
+      "ratio": 4.81,
+      "pass": true
+    },
+    {
+      "group": "takeover",
+      "name": "dark Washington Commanders: team ink pale on --panel",
+      "fg": "#FFFFFF",
+      "bg": "#291a24",
+      "threshold": 4.5,
+      "ratio": 16.57,
+      "pass": true
+    }
+  ],
+  "teams": [
+    {
+      "team": "Arizona Cardinals",
+      "mode": "light",
+      "t1": "#97233f",
+      "t2": "#50202c",
+      "chip": "#ffffff",
+      "r_bg": 7.31,
+      "r_panel": 7.99,
+      "r_pill": 5.77,
+      "r_ink": 21
+    },
+    {
+      "team": "Arizona Cardinals",
+      "mode": "dark",
+      "t1": "#dd6e89",
+      "t2": "#c57285",
+      "chip": "#291a24",
+      "r_bg": 5.8,
+      "r_panel": 5.26,
+      "r_pill": 4.83,
+      "r_ink": 9.43
+    },
+    {
+      "team": "Atlanta Falcons",
+      "mode": "light",
+      "t1": "#a71930",
+      "t2": "#502028",
+      "chip": "#ffffff",
+      "r_bg": 6.8,
+      "r_panel": 7.43,
+      "r_pill": 5.77,
+      "r_ink": 21
+    },
+    {
+      "team": "Atlanta Falcons",
+      "mode": "dark",
+      "t1": "#e86278",
+      "t2": "#c5727f",
+      "chip": "#291a24",
+      "r_bg": 5.61,
+      "r_panel": 5.09,
+      "r_pill": 4.8,
+      "r_ink": 7.2
+    },
+    {
+      "team": "Baltimore Ravens",
+      "mode": "light",
+      "t1": "#241773",
+      "t2": "#272050",
+      "chip": "#ffffff",
+      "r_bg": 13.29,
+      "r_panel": 14.53,
+      "r_pill": 5.77,
+      "r_ink": 21
+    },
+    {
+      "team": "Baltimore Ravens",
+      "mode": "dark",
+      "t1": "#9082e6",
+      "t2": "#8c82cc",
+      "chip": "#291a24",
+      "r_bg": 5.67,
+      "r_panel": 5.15,
+      "r_pill": 4.88,
+      "r_ink": 4.82
+    },
+    {
+      "team": "Buffalo Bills",
+      "mode": "light",
+      "t1": "#0759e9",
+      "t2": "#003799",
+      "chip": "#ffffff",
+      "r_bg": 5.31,
+      "r_panel": 5.81,
+      "r_pill": 5.77,
+      "r_ink": 11.3
+    },
+    {
+      "team": "Buffalo Bills",
+      "mode": "dark",
+      "t1": "#528ffa",
+      "t2": "#4286ff",
+      "chip": "#291a24",
+      "r_bg": 5.8,
+      "r_panel": 5.26,
+      "r_pill": 4.8,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Carolina Panthers",
+      "mode": "light",
+      "t1": "#006ca4",
+      "t2": "#203f50",
+      "chip": "#ffffff",
+      "r_bg": 5.22,
+      "r_panel": 5.7,
+      "r_pill": 5.77,
+      "r_ink": 17.89
+    },
+    {
+      "team": "Carolina Panthers",
+      "mode": "dark",
+      "t1": "#0099e9",
+      "t2": "#4c91b6",
+      "chip": "#291a24",
+      "r_bg": 5.86,
+      "r_panel": 5.31,
+      "r_pill": 4.76,
+      "r_ink": 9.08
+    },
+    {
+      "team": "Chicago Bears",
+      "mode": "light",
+      "t1": "#4467a8",
+      "t2": "#203150",
+      "chip": "#ffffff",
+      "r_bg": 5.12,
+      "r_panel": 5.6,
+      "r_pill": 5.77,
+      "r_ink": 21
+    },
+    {
+      "team": "Chicago Bears",
+      "mode": "dark",
+      "t1": "#7390c6",
+      "t2": "#6c8bc3",
+      "chip": "#291a24",
+      "r_bg": 5.68,
+      "r_panel": 5.15,
+      "r_pill": 4.83,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Cincinnati Bengals",
+      "mode": "light",
+      "t1": "#bf3303",
+      "t2": "#502d20",
+      "chip": "#ffffff",
+      "r_bg": 5.21,
+      "r_panel": 5.69,
+      "r_pill": 5.77,
+      "r_ink": 21
+    },
+    {
+      "team": "Cincinnati Bengals",
+      "mode": "dark",
+      "t1": "#fb5a23",
+      "t2": "#bf7a61",
+      "chip": "#291a24",
+      "r_bg": 5.73,
+      "r_panel": 5.2,
+      "r_pill": 4.87,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Cleveland Browns",
+      "mode": "light",
+      "t1": "#806134",
+      "t2": "#503b20",
+      "chip": "#ffffff",
+      "r_bg": 5.22,
+      "r_panel": 5.71,
+      "r_pill": 5.77,
+      "r_ink": 16.08
+    },
+    {
+      "team": "Cleveland Browns",
+      "mode": "dark",
+      "t1": "#b68a4b",
+      "t2": "#ac8046",
+      "chip": "#291a24",
+      "r_bg": 5.85,
+      "r_panel": 5.31,
+      "r_pill": 4.68,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Dallas Cowboys",
+      "mode": "light",
+      "t1": "#003594",
+      "t2": "#486daf",
+      "chip": "#ffffff",
+      "r_bg": 9.92,
+      "r_panel": 10.84,
+      "r_pill": 5.14,
+      "r_ink": 10.84
+    },
+    {
+      "team": "Dallas Cowboys",
+      "mode": "dark",
+      "t1": "#4d8cff",
+      "t2": "#6a8ac2",
+      "chip": "#291a24",
+      "r_bg": 5.66,
+      "r_panel": 5.14,
+      "r_pill": 4.76,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Denver Broncos",
+      "mode": "light",
+      "t1": "#bf3303",
+      "t2": "#502d20",
+      "chip": "#ffffff",
+      "r_bg": 5.21,
+      "r_panel": 5.69,
+      "r_pill": 5.77,
+      "r_ink": 16
+    },
+    {
+      "team": "Denver Broncos",
+      "mode": "dark",
+      "t1": "#fb5a23",
+      "t2": "#bf7a61",
+      "chip": "#291a24",
+      "r_bg": 5.73,
+      "r_panel": 5.2,
+      "r_pill": 4.87,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Detroit Lions",
+      "mode": "light",
+      "t1": "#006ca7",
+      "t2": "#3d7696",
+      "chip": "#ffffff",
+      "r_bg": 5.19,
+      "r_panel": 5.67,
+      "r_pill": 4.96,
+      "r_ink": 21
+    },
+    {
+      "team": "Detroit Lions",
+      "mode": "dark",
+      "t1": "#0099ec",
+      "t2": "#97bfd5",
+      "chip": "#291a24",
+      "r_bg": 5.89,
+      "r_panel": 5.34,
+      "r_pill": 7.96,
+      "r_ink": 8.16
+    },
+    {
+      "team": "Green Bay Packers",
+      "mode": "light",
+      "t1": "#2f7363",
+      "t2": "#205045",
+      "chip": "#ffffff",
+      "r_bg": 5.12,
+      "r_panel": 5.6,
+      "r_pill": 5.77,
+      "r_ink": 12.71
+    },
+    {
+      "team": "Green Bay Packers",
+      "mode": "dark",
+      "t1": "#5abba5",
+      "t2": "#3d9683",
+      "chip": "#291a24",
+      "r_bg": 7.91,
+      "r_panel": 7.17,
+      "r_pill": 4.65,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Houston Texans",
+      "mode": "light",
+      "t1": "#396d8b",
+      "t2": "#203f50",
+      "chip": "#ffffff",
+      "r_bg": 5.14,
+      "r_panel": 5.62,
+      "r_pill": 5.77,
+      "r_ink": 16.78
+    },
+    {
+      "team": "Houston Texans",
+      "mode": "dark",
+      "t1": "#5696ba",
+      "t2": "#4c90b6",
+      "chip": "#291a24",
+      "r_bg": 5.63,
+      "r_panel": 5.1,
+      "r_pill": 4.71,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Indianapolis Colts",
+      "mode": "light",
+      "t1": "#3b6590",
+      "t2": "#004799",
+      "chip": "#ffffff",
+      "r_bg": 5.57,
+      "r_panel": 6.09,
+      "r_pill": 5.77,
+      "r_ink": 13.77
+    },
+    {
+      "team": "Indianapolis Colts",
+      "mode": "dark",
+      "t1": "#6693c1",
+      "t2": "#2489ff",
+      "chip": "#291a24",
+      "r_bg": 5.66,
+      "r_panel": 5.13,
+      "r_pill": 4.81,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Jacksonville Jaguars",
+      "mode": "light",
+      "t1": "#0e1822",
+      "t2": "#00768a",
+      "chip": "#ffffff",
+      "r_bg": 16.38,
+      "r_panel": 17.91,
+      "r_pill": 5.31,
+      "r_ink": 17.89
+    },
+    {
+      "team": "Jacksonville Jaguars",
+      "mode": "dark",
+      "t1": "#6592c0",
+      "t2": "#0097b0",
+      "chip": "#291a24",
+      "r_bg": 5.59,
+      "r_panel": 5.07,
+      "r_pill": 4.78,
+      "r_ink": 7.17
+    },
+    {
+      "team": "Kansas City Chiefs",
+      "mode": "light",
+      "t1": "#ce1632",
+      "t2": "#8e660f",
+      "chip": "#ffffff",
+      "r_bg": 5.07,
+      "r_panel": 5.55,
+      "r_pill": 5.18,
+      "r_ink": 4.72
+    },
+    {
+      "team": "Kansas City Chiefs",
+      "mode": "dark",
+      "t1": "#ee6176",
+      "t2": "#e7a922",
+      "chip": "#291a24",
+      "r_bg": 5.75,
+      "r_panel": 5.21,
+      "r_pill": 7.96,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Las Vegas Raiders",
+      "mode": "light",
+      "t1": "#7b6832",
+      "t2": "#504420",
+      "chip": "#ffffff",
+      "r_bg": 4.97,
+      "r_panel": 5.43,
+      "r_pill": 5.77,
+      "r_ink": 21
+    },
+    {
+      "team": "Las Vegas Raiders",
+      "mode": "dark",
+      "t1": "#c5b072",
+      "t2": "#a18942",
+      "chip": "#291a24",
+      "r_bg": 8.55,
+      "r_panel": 7.75,
+      "r_pill": 4.87,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Los Angeles Chargers",
+      "mode": "light",
+      "t1": "#006ca7",
+      "t2": "#88660f",
+      "chip": "#ffffff",
+      "r_bg": 5.19,
+      "r_panel": 5.67,
+      "r_pill": 5.31,
+      "r_ink": 4.53
+    },
+    {
+      "team": "Los Angeles Chargers",
+      "mode": "dark",
+      "t1": "#0099ec",
+      "t2": "#e7b122",
+      "chip": "#291a24",
+      "r_bg": 5.89,
+      "r_panel": 5.34,
+      "r_pill": 7.96,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Los Angeles Rams",
+      "mode": "light",
+      "t1": "#0758e9",
+      "t2": "#003799",
+      "chip": "#ffffff",
+      "r_bg": 5.36,
+      "r_panel": 5.86,
+      "r_pill": 5.77,
+      "r_ink": 10.84
+    },
+    {
+      "team": "Los Angeles Rams",
+      "mode": "dark",
+      "t1": "#528efa",
+      "t2": "#4286ff",
+      "chip": "#291a24",
+      "r_bg": 5.75,
+      "r_panel": 5.21,
+      "r_pill": 4.8,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Miami Dolphins",
+      "mode": "light",
+      "t1": "#007178",
+      "t2": "#c73c02",
+      "chip": "#ffffff",
+      "r_bg": 5.29,
+      "r_panel": 5.78,
+      "r_pill": 5.15,
+      "r_ink": 4.66
+    },
+    {
+      "team": "Miami Dolphins",
+      "mode": "dark",
+      "t1": "#00a4ae",
+      "t2": "#fc4c02",
+      "chip": "#291a24",
+      "r_bg": 6.02,
+      "r_panel": 5.46,
+      "r_pill": 4.87,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Minnesota Vikings",
+      "mode": "light",
+      "t1": "#4f2683",
+      "t2": "#8e6a0f",
+      "chip": "#ffffff",
+      "r_bg": 9.91,
+      "r_panel": 10.84,
+      "r_pill": 4.98,
+      "r_ink": 10.84
+    },
+    {
+      "team": "Minnesota Vikings",
+      "mode": "dark",
+      "t1": "#a77fda",
+      "t2": "#e7af22",
+      "chip": "#291a24",
+      "r_bg": 5.82,
+      "r_panel": 5.28,
+      "r_pill": 7.96,
+      "r_ink": 16.57
+    },
+    {
+      "team": "New England Patriots",
+      "mode": "light",
+      "t1": "#3d6a94",
+      "t2": "#203850",
+      "chip": "#ffffff",
+      "r_bg": 5.21,
+      "r_panel": 5.69,
+      "r_pill": 5.77,
+      "r_ink": 16
+    },
+    {
+      "team": "New England Patriots",
+      "mode": "dark",
+      "t1": "#6594c0",
+      "t2": "#5c8cbc",
+      "chip": "#291a24",
+      "r_bg": 5.7,
+      "r_panel": 5.17,
+      "r_pill": 4.68,
+      "r_ink": 9.08
+    },
+    {
+      "team": "New Orleans Saints",
+      "mode": "light",
+      "t1": "#7f6531",
+      "t2": "#504120",
+      "chip": "#ffffff",
+      "r_bg": 5.04,
+      "r_panel": 5.51,
+      "r_pill": 5.77,
+      "r_ink": 17.89
+    },
+    {
+      "team": "New Orleans Saints",
+      "mode": "dark",
+      "t1": "#d3bc8d",
+      "t2": "#a68744",
+      "chip": "#291a24",
+      "r_bg": 9.87,
+      "r_panel": 8.95,
+      "r_pill": 4.87,
+      "r_ink": 16.57
+    },
+    {
+      "team": "NY Giants",
+      "mode": "light",
+      "t1": "#3e5998",
+      "t2": "#0f2e8a",
+      "chip": "#ffffff",
+      "r_bg": 6.22,
+      "r_panel": 6.8,
+      "r_pill": 5.77,
+      "r_ink": 14.68
+    },
+    {
+      "team": "NY Giants",
+      "mode": "dark",
+      "t1": "#7990c8",
+      "t2": "#6386ee",
+      "chip": "#291a24",
+      "r_bg": 5.77,
+      "r_panel": 5.24,
+      "r_pill": 4.87,
+      "r_ink": 7.2
+    },
+    {
+      "team": "NY Jets",
+      "mode": "light",
+      "t1": "#30765e",
+      "t2": "#1a7f5d",
+      "chip": "#ffffff",
+      "r_bg": 4.95,
+      "r_panel": 5.41,
+      "r_pill": 4.96,
+      "r_ink": 21
+    },
+    {
+      "team": "NY Jets",
+      "mode": "dark",
+      "t1": "#61bf9f",
+      "t2": "#219f74",
+      "chip": "#291a24",
+      "r_bg": 8.23,
+      "r_panel": 7.46,
+      "r_pill": 4.95,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Philadelphia Eagles",
+      "mode": "light",
+      "t1": "#316f78",
+      "t2": "#204a50",
+      "chip": "#ffffff",
+      "r_bg": 5.23,
+      "r_panel": 5.71,
+      "r_pill": 5.77,
+      "r_ink": 21
+    },
+    {
+      "team": "Philadelphia Eagles",
+      "mode": "dark",
+      "t1": "#459da8",
+      "t2": "#4297a1",
+      "chip": "#291a24",
+      "r_bg": 5.78,
+      "r_panel": 5.24,
+      "r_pill": 4.87,
+      "r_ink": 7.2
+    },
+    {
+      "team": "Pittsburgh Steelers",
+      "mode": "light",
+      "t1": "#875e00",
+      "t2": "#504120",
+      "chip": "#ffffff",
+      "r_bg": 5.29,
+      "r_panel": 5.78,
+      "r_pill": 5.77,
+      "r_ink": 17.89
+    },
+    {
+      "team": "Pittsburgh Steelers",
+      "mode": "dark",
+      "t1": "#ffb612",
+      "t2": "#a68744",
+      "chip": "#291a24",
+      "r_bg": 10.4,
+      "r_panel": 9.43,
+      "r_pill": 4.87,
+      "r_ink": 16.57
+    },
+    {
+      "team": "San Francisco 49ers",
+      "mode": "light",
+      "t1": "#aa0000",
+      "t2": "#856927",
+      "chip": "#ffffff",
+      "r_bg": 7.09,
+      "r_panel": 7.75,
+      "r_pill": 5.19,
+      "r_ink": 7.75
+    },
+    {
+      "team": "San Francisco 49ers",
+      "mode": "dark",
+      "t1": "#ff5353",
+      "t2": "#c79f41",
+      "chip": "#291a24",
+      "r_bg": 5.75,
+      "r_panel": 5.22,
+      "r_pill": 6.68,
+      "r_ink": 16.57
+    },
+    {
+      "team": "Seattle Seahawks",
+      "mode": "light",
+      "t1": "#376187",
+      "t2": "#213950",
+      "chip": "#ffffff",
+      "r_bg": 5.96,
+      "r_panel": 6.52,
+      "r_pill": 5.77,
+      "r_ink": 16
+    },
+    {
+      "team": "Seattle Seahawks",
+      "mode": "dark",
+      "t1": "#6293bf",
+      "t2": "#5d8fbd",
+      "chip": "#291a24",
+      "r_bg": 5.61,
+      "r_panel": 5.08,
+      "r_pill": 4.84,
+      "r_ink": 7.2
+    },
+    {
+      "team": "Tampa Bay Buccaneers",
+      "mode": "light",
+      "t1": "#d50a0a",
+      "t2": "#6d2c2c",
+      "chip": "#ffffff",
+      "r_bg": 4.95,
+      "r_panel": 5.42,
+      "r_pill": 5.77,
+      "r_ink": 13.09
+    },
+    {
+      "team": "Tampa Bay Buccaneers",
+      "mode": "dark",
+      "t1": "#f75a5a",
+      "t2": "#c67474",
+      "chip": "#291a24",
+      "r_bg": 5.71,
+      "r_panel": 5.18,
+      "r_pill": 4.85,
+      "r_ink": 6.3
+    },
+    {
+      "team": "Tennessee Titans",
+      "mode": "light",
+      "t1": "#246cb5",
+      "t2": "#203850",
+      "chip": "#ffffff",
+      "r_bg": 4.94,
+      "r_panel": 5.4,
+      "r_pill": 5.77,
+      "r_ink": 15.79
+    },
+    {
+      "team": "Tennessee Titans",
+      "mode": "dark",
+      "t1": "#4b92db",
+      "t2": "#5c8cbc",
+      "chip": "#291a24",
+      "r_bg": 5.6,
+      "r_panel": 5.08,
+      "r_pill": 4.68,
+      "r_ink": 5.08
+    },
+    {
+      "team": "Washington Commanders",
+      "mode": "light",
+      "t1": "#ad4747",
+      "t2": "#7d1c1c",
+      "chip": "#ffffff",
+      "r_bg": 5.1,
+      "r_panel": 5.57,
+      "r_pill": 5.77,
+      "r_ink": 13.59
+    },
+    {
+      "team": "Washington Commanders",
+      "mode": "dark",
+      "t1": "#c87979",
+      "t2": "#dc6565",
+      "chip": "#291a24",
+      "r_bg": 5.63,
+      "r_panel": 5.1,
+      "r_pill": 4.81,
+      "r_ink": 16.57
+    }
+  ]
+}
