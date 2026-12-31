@@ -1,0 +1,137 @@
+
+=================================================================
+== 1. npm ci (clean lock — no --legacy-peer-deps)
+=================================================================
+$ npm ci
+
+added 41 packages, and audited 42 packages in 1s
+
+6 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+EXIT_CODE=0
+
+=================================================================
+== 2. npm run test:engine (the pin's own suite — expect 430/430 at pin 408410477, exit 0)
+=================================================================
+$ npm run test:engine
+✔ board VM: header round follows the draft and the text has no retired words (2306.854921ms)
+✔ board VM: a natural spot is the primary spot whenever one is open (the Cooper DeJean rule); flex options follow the 2/4 rule (106.403804ms)
+✔ gone odds: a deep-board player is rarely taken, the best players often are, and probabilities are in range (1363.401005ms)
+✔ view layer purity: src/view has no DOM, storage, clock or Math.random (0.826955ms)
+✔ board VM: a tight end is listed at TE1 even though the flex spot WR1 is worth more (found by search: seed 2, first pick; seed 1 moved when the audit reordered the DB weights and a CPU took him) (186.603063ms)
+✔ board VM: a certain Gone% prints as 99%, never 100% (4.629395ms)
+✔ E3b: at every week (incl. playoffs and the finished season) RunState -> envelope text -> RunState is identical, seeding and champion included (767.126911ms)
+✔ E3b: a refresh at any preview replays the SAME game and continues to the same champion (736.776434ms)
+✔ E3b: the stored gameSeed is the user game of that week, and a tampered one is refused (3.120838ms)
+✔ E3b: refuses missing team ratings, a non-numeric rating, and a save without prevRank (4.233674ms)
+✔ E3b: run-it-back: the next run built from the saved prevRank has different opponents (354.461051ms)
+✔ the default display equals the fit table on every slot (nothing in it is a measurement) (0.234588ms)
+✔ display == fit table and the refitted engine tracks it within the Owner limit -> FITTED (a fit, not independent evidence) (0.286274ms)
+✔ the same display is never MEASURED: only a display that differs from the table and tracks the engine earns that label (0.158275ms)
+✔ a stale fit is caught: display == table but the engine no longer tracks it (legacy coefficients) -> ECHO (8.647657ms)
+✔ the Pre-Colors default tolerance (5) is too tight for a fitted engine: the verdict flips FITTED -> ECHO without the stated 50 (0.125555ms)
+✔ the default display (measuredDisplayWeights) is MEASURED: QB 1000, nearest 5, not the table, tracks the raw curve (9.621365ms)
+ℹ tests 430
+ℹ suites 0
+ℹ pass 430
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63688.514753
+EXIT_CODE=0
+
+=================================================================
+== 2b. npm run precompile (the Part-D generated copy src/engine-node — the node suites' freshness gate regenerates it too, this makes the step explicit)
+=================================================================
+$ npm run precompile
+
+> cakepanz-67@0.6.0-shell precompile
+> node scripts/precompile-engine.mjs
+
+engine-node: generated 69 files (1 transformed: platform/localstorage.ts) — snapshot untouched
+EXIT_CODE=0
+
+=================================================================
+== 3. the node battery via the Part-D register (expect 37/37: the 33 c12 laws + N34 the seam golden + N35 the b36 anchor (S13) + N36 the truthful engine stamp (S15 §4.4) + N37 the brag-share text law (S15 §4.8); runs on Node 24 AND 26) — A2: stdout tees into deliveries/receipts/node-battery.log so the FILED receipt is this live run
+=================================================================
+$ bash -c set -o pipefail; npm run battery:node 2>&1 | tee deliveries/receipts/node-battery.log
+✔ N16: port/ is framework-blind (no svelte/vue/react imports, no runes anywhere below the render layer) (1.442904ms)
+✔ N17: the w88 feed anatomy rides the shell (zrl-* classes + the me glow + reduced-motion off) (0.742395ms)
+✔ N18: the team remap is the 32-team palette (zpb json) + the .ub law lives in the shell law set (0.208061ms)
+✔ N20 (F8): the save service refuses a slot/key mismatch — the engine asserts the pair, the composition wires it (0.211543ms)
+✔ N21: the older-build note names another build on the slot card, and is silent for the running one (Part F) (0.885366ms)
+✔ N22 (the packs law): the sim boots on a non-empty pool, and the current-era pack hashes to the pin value (441.715692ms)
+✔ N23 (Part A): picking a team changes at least three accent tokens, and --zcream is unchanged (6.194674ms)
+✔ N24 (Part D): the body copy is a system sans, the slogan rides home + Guide, the 900 faces are inlined, and the label is one constant (7.176501ms)
+✔ N25 (HYDRATE, Slice 3): a refresh mid-draft lands back on the same board — the full AppState rehydrates from the saver (1905.676184ms)
+✔ N26 (Slice 3, D2/D3 re-anchor 2026-11-19 · T4 re-anchor 2026-11-20): the gone-odds tooltip surfaces the engine's own method on hover only, is aria-hidden, the method is in-flow in the row detail AND programmatically on the cell (L7b + T4) (1079.832213ms)
+✔ N27 (Slice 3): the "my needs" sticky row shows exactly the roster's empty slots, is clickable, and the count moves (52.099875ms)
+✔ N28 (RESUME, cakepanz-8 A1): a refresh with BOTH autosaves lands on the hub — the season outranks the finished draft's screen (1016.690309ms)
+✔ N29 (DONE-DRAFT, cakepanz-8 A1): a refresh with a done draft and no week lands on Complete — never a blank board (910.099253ms)
+✔ N34: the SEAM GOLDEN — boardVM/goneOdds/lineupFor at the fixed seed equal the committed VM→JSON map (a re-pin that silently changes engine output fails here, not at the Owner's first draft — the data-export law) (1420.495208ms)
+✔ N35: the b36 payload is ANCHORED — a malformed prefixed code (`b36:12abc###`, `b36:1.5`, `b36:12 34`, `b36:`) returns null and the caller falls back to the random draw; every VALID form still parses (S13, Ernie D4/Pickle minor) (1.072747ms)
+✔ N36: the envelope stamp is TRUTHFUL — App.svelte stamps the RUNNING engineVersion() (the hardcoded previous-pin literal is gone; the stale-stamp class made the saves panel flag every first save as foreign, the work order §4.4) (0.30521ms)
+✔ N37: the P-209 brag text — the season template is exact, the link rides ONLY the build-time constant (unset here → no link, no broken link shipped), the card paste strips tags and drops the seed-bearing stamp, and no download path remains in the Share screen (the work order §4.8) (1.557409ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15504.119645
+EXIT_CODE=0
+
+=================================================================
+== 3b. the contrast guardrail (T6/W5 — the 32 team inks × 2 modes + the token audit; the six KNOWN holes stay named, a NEW hole FAILS)
+=================================================================
+$ node --import ./scripts/node-port-register.mjs batteries/contrast.battery.mjs
+   KNOWN-HOLE  team ink  dark Baltimore Ravens: #9E7C0C on #291a24 = 4.21:1 · pre-existing at the c10 bytes, the Owner to fix
+   KNOWN-HOLE  team ink  light Los Angeles Chargers: #0080C6 on #ffffff = 4.28:1 · pre-existing at the c10 bytes, the Owner to fix
+   KNOWN-HOLE  team ink  light Miami Dolphins: #008E97 on #ffffff = 3.95:1 · pre-existing at the c10 bytes, the Owner to fix
+   PASS  C1 the 32 team inks × 2 modes read ≥ 4.5:1 as body text (every failing team NAMED; the three pre-existing holes stay on the record, a NEW hole FAILS) — 32 teams × 2 modes measured · 3 AA hole(s) named, 0 NEW · dark Baltimore Ravens: #9E7C0C on #291a24 = 4.21:1 | light Los Angeles Chargers: #0080C6 on #ffffff = 4.28:1 | light Miami Dolphins: #008E97 on #ffffff = 3.95:1
+   KNOWN-HOLE  1.51:1 (AA 4.5:1) — light gold2 #e6c67d on pale rose #fdf2f6 · the Owner's to fix, named on the record
+   KNOWN-HOLE  1.65:1 (AA 4.5:1) — light gold2 #e6c67d on white panel #ffffff · the Owner's to fix, named on the record
+   KNOWN-HOLE  3.17:1 (AA 4.5:1) — dark rose ink #8e5566 on plum #1e1119 · the Owner's to fix, named on the record
+   measured    5.27:1 PASS — light text #8e5566 on pale rose #fdf2f6
+   measured    14.94:1 PASS — dark zcream #f2e7d5 on plum #1e1119
+   measured    11.30:1 PASS — dark gold2 #e8c87e on plum #1e1119
+   PASS  C2 the shell token audit: every token pair measured; the two c10 holes stay NAMED; a NEW hole FAILS — 6 pairs measured · 3 KNOWN hole(s) on record (light gold2 #e6c67d on pale rose #fdf2f6 1.51:1 | light gold2 #e6c67d on white panel #ffffff 1.65:1 | dark rose ink #8e5566 on plum #1e1119 3.17:1)
+
+== CONTRAST GUARDRAIL · 2 pass · 0 fail · AA 4.5:1 · 3 team hole(s), 0 new token hole(s) ==
+EXIT_CODE=0
+
+=================================================================
+== 3c. npm run battery:waveb (the Wave B node-side laws — item 5, HY4 N5: one law per theme, the honest banner '# WAVE B · N pass · 0 fail' printed by the battery from its own outcomes; stdout tees into deliveries/receipts/waveb-battery.log so the claims banner reads the LIVE run — at the delivered bytes this battery never RAN, killed by an 'as const' SyntaxError)
+=================================================================
+$ bash -c set -o pipefail; npm run battery:waveb 2>&1 | tee deliveries/receipts/waveb-battery.log
+
+> cakepanz-67@0.6.0-shell battery:waveb
+> node --import ./scripts/node-port-register.mjs batteries/waveB.node.battery.mjs
+
+== WAVE B environment · node v24.22.3 · 12 laws ==
+   FAIL  W1a: seam-card.json exists, carries the SNAPSHOT.md pin + stamp, and the seal count equals the live CHECKSUMS.txt lines (the chip and the gate read THIS file) — the card seal count is not the live seal
+   PASS  W1b: the SeamCard chip imports seam-card.json — the SAME file the claims gate reads (one file, two consumers, zero drift) — and renders UNKNOWN, never a green default, for a missing field
+   PASS  W2a: provenanceFor covers every displayed numeric field, names the SNAPSHOT pin (never a literal), and carries the INTERIM display-rounded note for gone%
+   PASS  W2b: no shell file parses a number out of a display string (the grep is the law — planted `parseInt(el.textContent)` dies here)
+   PASS  W3: the hook registry is well-formed, the batteries import it (no inlined core selectors in the drivers), and every SCENES.board hook appears in the shell source
+   PASS  W4: zero remote references in the shipped bytes (css/index/single — the static half of the offline tent)
+   PASS  W5: the heat strip + confidence are pure functions of the VM numbers (the module exports them; no component recomputes)
+   PASS  W6: the contract golden matches the live seam shape — a renamed/removed/retyped field FAILS NAMING IT
+   PASS  W7: the cinematic pace is ONE clamped value with the three named speeds and a reduced-motion path that keeps information
+   PASS  W8: the tint derives from the engine TEAM_COLORS table (32 rows, both modes inside each) and contrast never degrades
+   PASS  W9: the coach tape module exists, is dev-gated in code, and its strings are ABSENT from the production bundle (the M1/N14 dist-grep class)
+   PASS  W10: the composed brag contains no ?seed=, no b36: code, no envelope (the hard regex law over the FULL composed text)
+
+# WAVE B · 11 pass · 1 fail
+EXIT_CODE=1
+ACCEPTANCE RUN STOPPED AT: 3c. npm run battery:waveb (the Wave B node-side laws — item 5, HY4 N5: one law per theme, the honest banner '# WAVE B · N pass · 0 fail' printed by the battery from its own outcomes; stdout tees into deliveries/receipts/waveb-battery.log so the claims banner reads the LIVE run — at the delivered bytes this battery never RAN, killed by an 'as const' SyntaxError) (exit 1)
+
+ACCEPTANCE RUN PARTIAL — stopped after step 5
