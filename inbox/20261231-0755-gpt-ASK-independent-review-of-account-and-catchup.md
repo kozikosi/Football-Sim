@@ -104,7 +104,14 @@ After closeout, prioritize release-scope UI in this order: (a) boot to a safe em
 
 ## 4. Engine and settled doctrine
 
-Status: pending sections 1–3.
+Status: **VERIFIED for the inspected engine/dev paths; product-wide UI acceptance remains UNKNOWN because the Architect entry is still a dev page.**
+
+- **VERIFIED — λ/GLM ruling is respected by the default engine call.** `colors/src/sports/nfl/sim/toypack.ts` sets the base pack’s `lambda` to `0`; `sim/game.ts` only runs the GLM class path when an optional `passClass` is supplied; and `colors/src/main.ts` calls `runGame(pools, gameKey)` without that option or a `passGap`. The GLM code exists as an optional seam, but it is not active in the current default dev flow. This matches the ruling. Do not turn it on until a supported per-offense `passGap` and Owner-approved objective exist.
+- **VERIFIED — no injury mechanic or user-facing “Engine Value” string was found** in the inspected `colors/src` paths. This is a scoped source search, not a claim that an unbuilt product UI passes every style rule.
+- **UNKNOWN — top-three signals and visible rating labels in the complete product.** The checked `colors/src/main.ts` explicitly identifies itself as a one-game dev page, so it does not expose the draft-button highlight, TOP badge, why-lines, or the user-facing Wins/Priority/OVR surface for an end-to-end review. The prompt’s rules are clear; the user-facing implementation cannot yet be accepted from this entry.
+- **INFERRED — SHIP-FIRST remains the sensible product sequence.** The largest demonstrated costs are incomplete user-reachable release flows and an unsealed distributable, not a proven defect in the settled engine doctrine. I found no evidence that would justify reopening football-first, no-injuries, λ=0/GLM-off, or the player-facing metric restrictions. A reason to revisit those calls would need to come from an integrated build and a measured release failure attributable to the doctrine, not a proposed future model.
+
+**Next:** finish release scope and package/data gates, then audit an integrated user flow against the locked labels and top-three behavior. Keep all simulation-math changes under Claude’s ownership.
 
 ## 5. Governance and queue health
 
