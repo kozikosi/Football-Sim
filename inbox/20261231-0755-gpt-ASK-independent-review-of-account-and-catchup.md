@@ -50,7 +50,25 @@ Status: **VERIFIED with release decisions still open**. Findings are against the
 
 ## 2. MUSE launch-blocking list
 
-Status: pending section 1.
+Status: **PARTIAL — the 25+7 filing is not present at the cited live MUSE tip; current rehearsal blockers independently triaged below.**
+
+- **VERIFIED — unavailable comparison input:** `git ls-tree -r --name-only 6023647dd2daf91430604c62aa515b160d1ec066` lists 1,919 tracked paths. It has no 2026-12-30 / catch-up / launch-blocker filing; searching the entire tree for “25 launch”, “launch-blocking”, and “7 post-ship” found none. The tip’s commit is the 2026-11-30 Z.ai sitting-7 close. The assertion that MUSE filed 25 launch blockers and 7 post-ship items is **REPORTED**, but I cannot classify or re-rank those 32 individual claims without the filing. The user was asked for its path/file; this section should be amended if supplied.
+
+### Independently verified rehearsal blockers (ranked)
+
+1. **VERIFIED — the current Architect Colors entry is still a dev page, not the product shell.** `colors/package.json` describes Svelte 5 as installed but unused, and `colors/src/main.ts:1-3` explicitly calls itself a one-game dev page and “not the product UI.” The run-time route/config shape exists, but the required player-facing release scope cannot be accepted from that entry.
+2. **REPORTED — core release scope is absent from the available shell.** The prompt says accounts, sync/conflict UI, career stats, migration and boot loader are missing from Z.ai sitting 7; I will verify those claims against its package in section 3. The Owner’s mandatory scope in this prompt is accounts, multi-season career stats, cross-device sync, offline conflict resolution, local-to-online migration and brag share. Backend modules and tests do not demonstrate that this scope is reachable in the product.
+3. **VERIFIED — no rehearsal environment can be treated as ready.** `server/wrangler.jsonc` still has `database_id: "REPLACE_AT_CREATE"` and documents that OAuth keys and Better Auth secret are supplied separately by the Owner. **REPORTED by the Owner/prompt:** no Cloudflare account or “go: rehearsal” exists yet. Real provider callbacks, production D1 behavior, the scheduled purge firing, and Workers CPU therefore remain unverified. No deployment should happen without the Owner’s separate “go: rehearsal.”
+4. **VERIFIED — sharing scope can expose more than the required brag card.** D2 remains as described in section 1: the API accepts full save snapshots as public shares. Run-only is the safest default for the listed release scope pending an Owner decision.
+5. **VERIFIED — D7 lacks the runs-retention regression assertion.** The purge function does not target `runs`; its test never seeds or checks one. This is a low-cost gate fix, not a demonstrated runtime data-loss defect.
+6. **INFERRED, with supporting source and prior report — same-browser local save overwrite remains a risk.** The 30 Nov tabs note says it is not a sync matter and records source reading that the saver is per page; my section 1 inspection reaches the same conclusion. Add a two-tab app-state test and a user-visible conflict path before calling local conflict resolution complete.
+
+### Stale or missing claims
+
+- **VERIFIED stale:** `claude/NOW.md` still says GitHub v1 and, in its older bullets, says account/sync UI is not built and account/auth has no independent review. Its 31 Dec account bullet correctly lists six services, passkey, username/password, no stored email, and real-provider/CPU unknowns; it also says accounts were reviewed. The contradictions mean this file cannot stand in for a 25+7 blocker ledger.
+- **VERIFIED current evidence:** the privacy note was rewritten on 31 Dec and now reflects the synthetic email, no stored provider picture/token, self-serve deletion, and the credential-loss limitation. It remains a draft, not published acceptance. The MUSE list’s purported line items remain **UNKNOWN** until the actual filing is available.
+
+**Next:** keep product completeness, real rehearsal configuration, save-share scope, and local-tab loss risk ahead of cosmetic post-ship work. Re-rank the MUSE list item by item when its source is supplied; I am not claiming its 25/7 list is false or stale, only absent from the branch I could verify.
 
 ## 3. Z.ai sitting 7 and next sequence
 
