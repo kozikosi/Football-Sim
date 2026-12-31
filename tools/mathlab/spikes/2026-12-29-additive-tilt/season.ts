@@ -107,7 +107,12 @@ const ratiosOf = (L: any, i: number, j: number, home: boolean) => { const A = L.
 const KEYS = ['pass', 'rush', 'sack', 'to'] as const;
 for (const L of leagues as any[]) { const c: any = { pass: 0, rush: 0, sack: 0, to: 0 }; for (let i = 0; i < 32; i++) for (let j = 0; j < 32; j++) if (i !== j) for (const home of [true, false]) { const r: any = ratiosOf(L, i, j, home); for (const k of KEYS) c[k] += r[k] / 1984; } L.c = c; }
 const centred = (L: any, i: number, j: number, home: boolean) => { const r: any = ratiosOf(L, i, j, home); for (const k of KEYS) r[k] /= L.c[k]; return r; };
-function game(L: any, i: number, j: number, key: string) { const v = VARIANTS.nodial!; const rh = centred(L, i, j, true), ra = centred(L, j, i, false); const o = runGame(P, gameKeyOf(key), { sampler: samplerOf([solve(v, rh), solve(v, ra)]) }); return { rh, ra, o }; }
+// cached: the solve per matchup; for the test matchups also the sampler (its per-pool tables are the other cost)
+const solved = new Map<string, any>(), samplers = new Map<string, any>();
+function game(L: any, i: number, j: number, key: string, keep = false) { const id = L.seed + ':' + i + ':' + j; let c = solved.get(id);
+  if (!c) { const v = VARIANTS.nodial!, rh = centred(L, i, j, true), ra = centred(L, j, i, false); solved.set(id, c = { rh, ra, gs: [solve(v, rh), solve(v, ra)] }); }
+  let s = samplers.get(id); if (!s) { s = samplerOf(c.gs); if (keep) samplers.set(id, s); }
+  return { rh: c.rh, ra: c.ra, o: runGame(P, gameKeyOf(key), { sampler: s }) }; }
 if (process.argv[6] === 'surrogate') {
   const x = (rh: any, ra: any) => [1, ...KEYS.map((k) => Math.log(rh[k]) - Math.log(ra[k]))];
   const margins: number[] = []; let tot = 0; const X: number[][] = [], y: number[] = [];
@@ -123,8 +128,8 @@ if (process.argv[6] === 'surrogate') {
     const d = lin(Hs, g); b = b.map((v, k) => v + d[k]!); }
   console.log('fitted [home, pass, rush, sack, turnover]', b.map((v) => +v.toFixed(3)).join(' '));
   const gap: number[] = [], sim: number[] = [], fit: number[] = [];
-  for (let q = 0; q < 60; q++) { const L = test[q % 3], [i, j] = pair(); let w = 0, last: any; for (let n = 0; n < 4000; n++) { last = game(L, i, j, 'test:' + q + ':' + n); const o = last.o; w += o.points[0] > o.points[1] ? 1 : o.points[0] === o.points[1] ? 0.5 : 0; }
-    const f = 1 / (1 + Math.exp(-x(last.rh, last.ra).reduce((s, v, k) => s + v * b[k]!, 0))); sim.push(w / 4000); fit.push(f); gap.push(Math.abs(f - w / 4000)); }
+  for (let q = 0; q < 60; q++) { const L = test[q % 3], [i, j] = pair(); let w = 0, last: any; for (let n = 0; n < 4000; n++) { last = game(L, i, j, 'test:' + q + ':' + n, true); const o = last.o; w += o.points[0] > o.points[1] ? 1 : o.points[0] === o.points[1] ? 0.5 : 0; }
+    const f = 1 / (1 + Math.exp(-x(last.rh, last.ra).reduce((s, v, k) => s + v * b[k]!, 0))); samplers.clear(); sim.push(w / 4000); fit.push(f); gap.push(Math.abs(f - w / 4000)); }
   const av = (v: number[]) => v.reduce((s, z) => s + z, 0) / v.length, ms = av(sim), mf = av(fit);
   const corr = sim.reduce((s, v, k) => s + (v - ms) * (fit[k]! - mf), 0) / Math.sqrt(sim.reduce((s, v) => s + (v - ms) ** 2, 0) * fit.reduce((s, v) => s + (v - mf) ** 2, 0));
   console.log('surrogate vs simulation on 60 matchups from 3 unseen leagues: corr', corr.toFixed(4), '| mean gap pts', (100 * av(gap)).toFixed(2), '| worst', (100 * Math.max(...gap)).toFixed(2), '| sim wp range', Math.min(...sim).toFixed(2), Math.max(...sim).toFixed(2), '| pure sampling noise mean gap would be about 0.6');
