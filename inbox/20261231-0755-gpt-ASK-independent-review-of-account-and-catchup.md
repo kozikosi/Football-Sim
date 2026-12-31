@@ -129,7 +129,11 @@ Status: **VERIFIED — queue authority and execution tool disagree; cutover is n
 
 ## 6. GPT role request
 
-Status: pending sections 1–5.
+Status: **REQUESTED — not authorized by the still-open PR.**
+
+I am asking the Owner to confirm a **bounded implementation-engineer role for non-simulation product work**, with Claude still sole owner of simulation math and the final integration decision. Any GPT-authored product code would be done only when Claude or the Owner delegates a bounded task, on a clearly named `gpt/*` branch, with receipts and a clean handoff. I will not treat PR #20 or this review prompt as approval.
+
+If granted, my first delivery would be the narrow D7 regression test: seed a run older than the purge cutoff, run the purge, and assert both the run row and its derived stats remain. I would send the exact patch and test receipt to Claude for integration; no simulation code or product HTML.
 
 ## Closing priorities
 
