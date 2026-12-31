@@ -1,0 +1,73 @@
+node-port: src/engine-node missing (never generated) — regenerating (npm run precompile does the same step explicitly)
+node-port: engine-node: generated 69 files (1 transformed: platform/localstorage.ts) — snapshot untouched
+== BOARD BATTERY environment · node v24.24.0 · hooks registry loaded (16 hooks, SCENES.board: boardRoot, boardRow, draftBtn, statusChip, heatStrip, heatCell, confidence, stateOrigin, seamChip) ==
+   PASS  L16 the top-three treatment is PRESENT (3+ rows, C'1's minimum) and EVERY row carries EXACTLY ONE visible Draft button (.cp-draftbtn) that names the SLOT — the S15 one-button design, cp-quick retired (the Architect decision, the continuation order §2.3) — top3=4 rows=60 oneButtonPerRow=true named=true e.g. "Draft at QB"
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('.cp-rows .cp-row .cp-draftbtn').first()
+    - locator resolved to <button class="cp-draftbtn svelte-q412k cp-istop" aria-label="Draft Brock Purdy at QB — one of your top three priorities">Draft at QB</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div role="status" tabindex="-1" aria-live="polite" data-cine-step="1" data-cinematic="welcome" class="cp-fin cp-fin-welcome svelte-1dsmddl">…</div> intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div role="status" tabindex="-1" aria-live="polite" data-cine-step="1" data-cinematic="welcome" class="cp-fin cp-fin-welcome svelte-1dsmddl">…</div> intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div role="status" tabindex="-1" aria-live="polite" data-cine-step="1" data-cinematic="welcome" class="cp-fin cp-fin-welcome svelte-1dsmddl">…</div> intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div role="status" tabindex="-1" aria-live="polite" data-cine-step="2" data-cinematic="welcome" class="cp-fin cp-fin-welcome svelte-1dsmddl">…</div> intercepts pointer events
+  5 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div role="status" tabindex="-1" aria-live="polite" data-cine-step="3" data-cinematic="welcome" class="cp-fin cp-fin-welcome svelte-1dsmddl">…</div> intercepts pointer events
+  6 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div role="status" tabindex="-1" aria-live="polite" data-cine-step="3" data-cinematic="welcome" class="cp-fin cp-fin-welcome svelte-1dsmddl cp-wt-out">…</div> intercepts pointer events
+  3 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div role="status" tabindex="-1" aria-live="polite" data-cine-step="3" data-cinematic="welcome" class="cp-fin cp-fin-welcome svelte-1dsmddl cp-wt-out cp-fin-fadebg">…</div> intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+
+    at /tmp/cp-board-falsify-jMKagc/batteries/board.battery.mjs:188:18 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

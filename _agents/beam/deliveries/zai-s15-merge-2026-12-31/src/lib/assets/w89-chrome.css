@@ -1,0 +1,133 @@
+/* w89-chrome.css — S15 (the merge UI/UX spec, D1–D7): the shell's chrome re-composed to the live w89's
+   anatomy. Layered AFTER shell.css; every class the batteries hook (.cp-topbar, .cp-nav, .cp-navbtn,
+   .cp-ts-team, .cp-ts-slot, .cp-ts-go, .cp-status, .cp-stateorigin, #set-mode …) keeps its name and its
+   job — only the composition changes. Tokens only (tokens-w89.css is the palette law); no new hex.
+
+   WHAT IS PORTED, AND FROM WHERE (measured on Football-Sim-Z-post-blue-w89.html, gh-pages live):
+     • the sky            body::before / body::after — two drifting radial glows (w89 :607-614, zpbdrift1/2)
+     • the bar            .zpb-bar (w89 :640): the wordmark left, a marquee of shimmering 20-0s filling the rest
+     • the marquee        .zpb-marquee / .zpb-mq (w89 :662-676): two tracks drifting opposite ways, masked at the edges
+     • the DRAFT hero     #startDraftBtn (w89 :701-715): Cinzel Decorative 900, liquid-metal ramp, the sheen sweep
+     • the stage          #draftSetup (w89 :717): open air, everything centred on the DRAFT moment
+     • the dock           .zpb-footnav (w89 :393) + the w89 note "the season tab cluster docks at the bottom as the
+                          side-scrolling second footer"
+     • the mode pill      w33 (w89 :2397): a LIGHT/DARK pill centred under the dock, on every screen
+     • the cinematics     .zpb-fin-welcome (w89 :2065-2072) + zpbWelcomeCine (w89 :12507) — the timeline is in
+                          Cinematic.svelte, verbatim */
+/* (tokens-w89.css is imported once by shell.css — never again here: it inlines the Cinzel faces, and a
+   second @import doubled the stylesheet, measured 151 → 269 kB) */
+
+/* ---------- the sky (w89 :607-614) — fixed, behind everything, drifting ---------- */
+body.cp-body::before, body.cp-body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; border-radius: 50%; }
+body.cp-body::before { top: -28vmax; left: -16vmax; width: 72vmax; height: 72vmax;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gold3) 22%, transparent), transparent 70%);
+  animation: cpdrift1 26s ease-in-out infinite alternate; }
+body.cp-body::after { bottom: -30vmax; right: -18vmax; width: 78vmax; height: 78vmax;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--rosehair) 55%, transparent), transparent 70%);
+  animation: cpdrift2 34s ease-in-out infinite alternate; }
+@keyframes cpdrift1 { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(10vmax, 8vmax, 0) scale(1.14); } }
+@keyframes cpdrift2 { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-9vmax, -7vmax, 0) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { body.cp-body::before, body.cp-body::after { animation: none !important; } }
+body.cp-reduced::before, body.cp-reduced::after { animation: none !important; }
+
+/* ---------- the bar (w89 :640) : wordmark · marquee · the status cluster ---------- */
+.cp-root { max-width: 1100px; padding: 0 14px 118px; }
+.cp-topbar { display: flex; align-items: center; flex-wrap: nowrap; gap: 0; min-height: 54px; margin: 0 -14px 14px; padding: 0 14px;
+  border-top: 1px solid var(--rosehair); border-bottom: 1px solid var(--rosehair); }
+.cp-brand { flex: 0 0 auto; padding-right: 18px; }
+/* the marquee: two overlapped tracks, opposite directions, masked at both edges (w89 :662-676) */
+.cp-marquee { position: relative; overflow: hidden; flex: 1 1 auto; min-width: 0; height: 54px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 90%, transparent); }
+.cp-mq { position: absolute; top: 0; left: 0; display: flex; align-items: center; height: 54px; width: max-content; white-space: nowrap;
+  will-change: transform; animation: cpmqa 52s linear infinite; }
+.cp-mq.cp-mqB { animation: cpmqb 76s linear infinite; opacity: .42; }
+.cp-mq span { font-family: 'Bodoni Moda', Didot, 'Bodoni MT', 'Playfair Display', var(--font-display), Georgia, ui-serif, serif; font-weight: 600;
+  font-size: 1.5rem; letter-spacing: .22em; padding: 0 .5em;
+  background: linear-gradient(92deg, var(--gold3), var(--goldm) 24%, var(--gold2) 42%, var(--goldm) 58%, var(--gold2) 72%, var(--goldm) 88%, var(--gold3));
+  background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  animation: cpshine 9s linear infinite; }
+.cp-mq i { font-style: normal; color: var(--goldm); opacity: .55; font-size: 1.05rem; }
+@keyframes cpmqa { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes cpmqb { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+/* the status cluster sits at the bar's right end, over the marquee's masked edge */
+.cp-topbtns { position: relative; z-index: 2; flex: 0 0 auto; display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 6px 8px; margin-left: 10px; background: var(--bg); }
+@media (max-width: 900px) {
+  /* phones: the cluster wraps to its own row under the bar; the marquee keeps its own line */
+  .cp-topbar { flex-wrap: wrap; }
+  .cp-marquee { order: 3; flex-basis: 100%; height: 42px; }
+  .cp-mq { height: 42px; } .cp-mq span { font-size: 1.2rem; }
+  .cp-topbtns { margin-left: auto; flex: 1 1 100%; order: 2; padding: 6px 0; }
+  .cp-brand { order: 1; }
+  .cp-topbtns .cp-modes { margin-left: 0; flex-wrap: wrap; }
+}
+
+/* ---------- the dock (w89 :393 + the side-scrolling second footer) ---------- */
+.cp-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; gap: 10px; flex-direction: column; align-items: center;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: none;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 86%, transparent) 40%); }
+.cp-nav { pointer-events: auto; display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; margin: 0; padding: 6px;
+  border: 1px solid var(--glassbd); border-radius: 999px; background: var(--glass); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.cp-nav::-webkit-scrollbar { display: none; }
+.cp-navbtn { flex: 0 0 auto; font-family: var(--font-ui); font-size: .74rem; padding: 6px 12px; letter-spacing: .08em; }
+.cp-navbtn[aria-current='true'] { background: linear-gradient(100deg, var(--gold3), var(--goldm) 55%, var(--gold2)); color: var(--on-gold); border-color: var(--gold3); box-shadow: 0 6px 18px var(--glow); }
+/* the mode pill (w33): centred under the dock */
+.cp-dock .cp-modepill { pointer-events: auto; }
+
+/* ---------- the Team Select stage (w89 :717): open air, centred on the DRAFT moment ---------- */
+.cp-root .cp-ts.cp-ts { border: 0; background: transparent; box-shadow: none; padding: 18px 4px 0; text-align: center; }
+.cp-root .cp-ts.cp-ts .cp-ts-title { font-family: var(--font-display); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: 1.5rem; margin: 0 0 6px; }
+.cp-root .cp-ts .cp-cygline { text-align: center; font-size: 1.15rem; }
+.cp-root .cp-ts .cp-prov { text-align: center; }
+.cp-root .cp-ts.cp-ts .cp-ts-conf { text-align: left; letter-spacing: .2em; margin-top: 18px; }
+/* the division cards dissolve into the open air: no border, no fill — just the team pills in their lanes */
+.cp-root .cp-ts.cp-ts .cp-ts-div { border: 0; background: transparent; padding: 4px 6px; }
+.cp-root .cp-ts.cp-ts .cp-ts-div h3 { text-align: center; color: var(--goldm); }
+.cp-root .cp-ts.cp-ts .cp-ts-team { text-align: center; border-color: var(--rosehair); color: var(--zcream); font-family: var(--font-ui); font-size: .84rem; padding: 7px 10px; }
+.cp-root .cp-ts.cp-ts .cp-ts-team:hover { background: color-mix(in srgb, var(--goldm) 14%, transparent); }
+.cp-root .cp-ts.cp-ts .cp-ts-team.cp-on { background: linear-gradient(100deg, var(--gold3), var(--goldm) 55%, var(--gold2)); color: var(--on-gold); border-color: var(--gold3); box-shadow: 0 6px 18px var(--glow); }
+/* the detail aside becomes the w89 "filters" row under the field, centred */
+.cp-root .cp-ts.cp-ts .cp-ts-detail { margin: 16px auto 0; max-width: 720px; border: 1px solid var(--rosehair); border-radius: 18px; background: var(--glass); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+.cp-root .cp-ts.cp-ts .cp-ts-idle { background: transparent; border-style: dashed; }
+/* the DRAFT hero: beat the scoped rule on every property it sets */
+.cp-root .cp-ts .cp-ts-go.cp-ts-go { position: relative; overflow: hidden; display: inline-block; margin: 22px auto 0; padding: 20px 62px; border-radius: 999px; cursor: pointer;
+  font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; letter-spacing: .3em; text-indent: .3em;
+  border: 1px solid var(--gold3); color: var(--on-gold); text-shadow: 0 1px 0 rgba(255, 243, 214, .5), 0 0 16px rgba(255, 243, 214, .38);
+  background: linear-gradient(100deg, var(--gold3), var(--goldm) 26%, var(--gold2) 44%, var(--goldm) 62%, var(--gold3) 82%, var(--goldm));
+  background-size: 240% 100%; animation: cpshine 6.5s linear infinite;
+  box-shadow: 0 14px 38px var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .6);
+  transition: transform .16s ease, box-shadow .16s ease; }
+.cp-root .cp-ts .cp-ts-go.cp-ts-go:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 20px 48px var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .6); filter: none; background: linear-gradient(100deg, var(--gold3), var(--goldm) 26%, var(--gold2) 44%, var(--goldm) 62%, var(--gold3) 82%, var(--goldm)); }
+.cp-root .cp-ts .cp-ts-go.cp-ts-go:disabled { opacity: .55; animation: none; }
+@media (max-width: 480px) { .cp-root .cp-ts .cp-ts-go.cp-ts-go { padding: 16px 30px; font-size: 1.15rem; letter-spacing: .2em; text-indent: .2em; } }
+@media (prefers-reduced-motion: reduce) { .cp-ts-go, .cp-ts-go::after, .cp-mq, .cp-mq span { animation: none !important; } }
+body.cp-reduced .cp-ts-go, body.cp-reduced .cp-ts-go::after, body.cp-reduced .cp-mq, body.cp-reduced .cp-mq span { animation: none !important; }
+/* the team field stays the batteries' 32 .cp-ts-team + 32 .cp-ts-slot; it reads as one panel on the stage */
+.cp-ts-divs { text-align: left; }
+
+/* ---------- the toast (D4, the w89 fxtoast shape): bottom-centred, rises and holds ---------- */
+.cp-toast { position: fixed; left: 50%; bottom: 128px; transform: translateX(-50%); z-index: 30; pointer-events: none;
+  padding: 10px 18px; border-radius: 999px; border: 1px solid var(--glassbd); background: var(--glass); color: var(--zcream);
+  box-shadow: var(--shadow); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  font-family: var(--font-body); font-size: .92rem; max-width: min(92vw, 520px); text-align: center;
+  animation: cptoast 2.6s ease forwards; }
+@keyframes cptoast { 0% { opacity: 0; transform: translate(-50%, 14px); } 12% { opacity: 1; transform: translate(-50%, 0); } 78% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -6px); } }
+@media (prefers-reduced-motion: reduce) { .cp-toast { animation: none; } }
+
+/* ---------- D4: the landed-pick toast takes the fxtoast shape (bottom-centred, rises and holds) ---------- */
+.cp-root .cp-drafted.cp-drafted { position: fixed; left: 50%; bottom: 132px; z-index: 30; transform: translateX(-50%);
+  border-radius: 999px; padding: 10px 18px; box-shadow: var(--shadow); animation: cptoast 2.6s ease forwards; max-width: min(92vw, 560px); justify-content: center; }
+
+/* ---------- nothing lands under the sticky needs strip (the L-CLIP family) ----------
+   .cp-needs is sticky at the top (NeedsRow); a row scrolled into view used to land beneath it, so a
+   tap on a top-three Draft button hit the strip instead (measured at 390px: the visual walk's click was
+   intercepted). Every row now keeps a scroll margin the size of the strip, so scrollIntoView, focus and
+   find-in-page all stop clear of it. */
+.cp-root .cp-rows .cp-row { scroll-margin-top: 104px; }
+html { scroll-padding-top: 104px; }
+@media (max-width: 480px) { .cp-root .cp-rows .cp-row { scroll-margin-top: 112px; } html { scroll-padding-top: 112px; } }
+/* On phones the needs strip is NOT sticky: two rows of chips pinned to the top of an 844px screen cost a
+   ninth of the viewport for the whole draft, and every row scrolled to the top landed beneath it (the
+   visual walk's top-three click was intercepted at 390px — measured). It scrolls with the board instead. */
+@media (max-width: 600px) { .cp-root .cp-needs.cp-needs { position: static; } }
