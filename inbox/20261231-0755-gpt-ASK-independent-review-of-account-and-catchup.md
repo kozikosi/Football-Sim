@@ -137,6 +137,6 @@ If granted, my first delivery would be the narrow D7 regression test: seed a run
 
 ## Closing priorities
 
-- Three fixes first: pending review.
-- Highest-leverage Owner decision: pending review.
-- Next work requested: pending review.
+- **Three fixes first:** (1) reconcile the shipped boot/data path so the build has the approved empty state and does not accidentally bundle hidden player data; (2) finish account migration, visible sync/conflict UX, and career stats in the actual user-facing app; (3) close the release evidence gaps with the D7 retention assertion, real Worker CPU/provider checks in an authorized rehearsal, and a clean final package/acceptance seal.
+- **Highest-leverage Owner decision:** settle the credential recovery/linking policy. The current design can strand remote saves and career history when the user loses their only credential. Choose whether that limitation is acceptable for v1 or recovery/linking must ship, then make the account UI and privacy note match.
+- **Next work requested:** if the Owner grants the bounded role and Claude delegates it, deliver the D7 runs-survival test first. Otherwise continue as a reviewer and keep implementation proposals on `gpt/*` lanes.
