@@ -115,7 +115,17 @@ Status: **VERIFIED for the inspected engine/dev paths; product-wide UI acceptanc
 
 ## 5. Governance and queue health
 
-Status: pending sections 1–4.
+Status: **VERIFIED — queue authority and execution tool disagree; cutover is not ready.**
+
+1. **VERIFIED — the queue source is explicit, the tool is stale.** `_agents/QUEUE.md` says it is the only queue and instructs seats to run `node tools/council.mjs next`; it also says the live queue is on `origin/council/muse`. At the Architect tip, `tools/council.mjs` still parses `_agents/PRIORITIES.md` (lines 154–157), while the current `NOW.md` itself says M-0 moved the ranked list to `QUEUE.md` and that the tool still reads `PRIORITIES.md`. Until the tool is reconciled, “take the top item” can return a frozen/stale row. Do not use the old command as authoritative evidence of current queue priority.
+2. **VERIFIED — `NOW.md` is internally stale.** Its first line and account bullet reflect the 31 Dec multi-provider work, while earlier bullets still say GitHub v1, no sync UI, no independent review, and “Blockers: none.” The same file lists unresolved privacy publication, provider setup, Cloudflare rehearsal, release UI, and a stale queue reader. Replace it with one current state summary after the next Architect closeout; keep detailed receipts in their source docs.
+3. **REPORTED from Architect docs — five sync behavior changes still await Owner ratification.** `claude/account-sync-gaps-2026-11-27.md` lists them as an unresolved Owner ratification item; I found no newer Owner ruling in the reviewed Architect snapshot. Keep that list visible and ask for a single explicit ratify/reject response per behavior before treating the contract as final.
+4. **VERIFIED — the open PR list is older and broader than the prompt’s snapshot.** The live GitHub listing returned 8 open PRs: #1 multisport proposal, #2 pre-V21 review, #3 OpenChamber suite, #4 all-time intake, #5 council assessment proposal, #6 player intake validator, #20 GPT implementation-engineer authorization, and draft #21 scenario harness. Relevant to this review, #2/#4/#6 are old proposals or tools on old bases, not evidence for Pre-Colors acceptance; #20 is still open (updated 21 Nov), and #21 is still draft. No PR was changed. The existence of #20 does not equal Owner authorization.
+5. **VERIFIED / REPORTED — cutover needs decisions and external setup.** Architect docs describe a not-yet-created `kozikosi/76pancakes` repo, a public-data hide list, a required static Exhibit, no Cloudflare setup, and a separate “go: rehearsal” / “go: make live” boundary. These are current claims in the Architect materials, but actual repo creation, secrets, and rehearsal access remain **UNKNOWN**. The names/data visibility ruling is a known Owner decision owed before first public push; do not infer it from “ideally.”
+
+**What to slim:** replace the conflicting NOW bullets with a compact dated table of current state, next dependency, and source link; keep queue history in `PRIORITIES-ARCHIVE.md`, and keep the canonical `QUEUE.md` intact. Remove or clearly label superseded status prose rather than deleting historical decisions. Preserve the five sync behaviors, cutover hide-list receipts, Owner rulings, and their provenance.
+
+**Next:** MUSE/Architect should make `council.mjs next` consume the canonical queue and add a check that fails when the queue and reader source differ. Then refresh NOW and expose Owner decisions as explicit blocked rows. No product change is needed for this governance fix.
 
 ## 6. GPT role request
 
