@@ -16,6 +16,15 @@ Local results behind this: `claude/cloudflare-local-rehearsal-2026-11-27.md`.
    - Authorization callback URL: `https://play.<subdomain>.workers.dev/api/auth/callback/github`
 
    Register it and stop there. You copy its two values in step 10. **Send me:** "done".
+3b. **Other sign-in buttons (each optional; do any, now or later).** Passkeys and username + password already work with no setup. For each service below, create an app, and give it the callback address `https://play.<subdomain>.workers.dev/api/auth/callback/<name>`, with `<name>` as shown. A button appears on `/account/` only once both its values are set (step 10). None of these has been tried against the real service (U), and their menus change (U).
+
+   | `<name>` | Where to create the app | Watch for |
+   |---|---|---|
+   | `google` | `console.cloud.google.com/apis/credentials` | Whether Google accepts a `workers.dev` address is not confirmed (U) |
+   | `discord` | `discord.com/developers/applications` | |
+   | `twitch` | `dev.twitch.tv/console/apps` | May require two-factor sign-in on your Twitch account (R). Try one real sign-in before relying on it |
+   | `microsoft` | `entra.microsoft.com` (App registrations; allow personal accounts) | A personal Microsoft account may not be able to register apps without a directory (R) |
+   | `facebook` | `developers.facebook.com/apps` | Asks for a public privacy-policy address before going live (R); the note is not on the site yet |
 
 Dashboard menu names may differ slightly from the ones above (U).
 
@@ -29,7 +38,7 @@ Before you agree, two facts about the rehearsal:
 - The check page is public too. Anyone who finds it and signs in with GitHub gets their own account and sees only their own saves.
 
 What the server will hold about a visitor (a privacy note on the site should say so before launch):
-- On sign-in: the name, email address and picture from GitHub, and GitHub's access token (encrypted). Their saves, once sent.
+- On sign-up: a display name and an account number, passkey public key or scrambled password. No email, picture or service token. Their saves, once sent.
 - For 7 days, Cloudflare can restore the database, deleted rows included.
 - For each sign-in: the visitor's IP address and browser name (V, the sign-in library). Removed at sign-out, on account deletion, or by the daily cleanup after the session expires (30 days after it was last renewed).
 - Cloudflare's server log, which I switched on so processor time can be read: it records each request, share-link addresses included, and can include the visitor's IP address, browser details and approximate location. Only you can read it. Free plan from 1 Dec: kept 7 days, collection stops at 0.5 GB a day, no charge (V, [pricing](https://developers.cloudflare.com/observability/pricing/)).
@@ -86,6 +95,7 @@ Practice run here, 30 Nov, from a fresh copy (V): `npm ci` in both folders, all 
     npx wrangler@4.177.0 secret put GITHUB_CLIENT_ID
     npx wrangler@4.177.0 secret put GITHUB_CLIENT_SECRET
     ```
+    For each service from step 3b: `npx wrangler@4.177.0 secret put GOOGLE_CLIENT_ID`, then `..._CLIENT_SECRET` (same for `DISCORD_`, `TWITCH_`, `MICROSOFT_`, `FACEBOOK_`).
     The session secret must be at least 32 characters (step 9 gives 44). If "not set up" remains after all three, redo step 9 and the first command.
 
 I probably cannot run these for you: this cloud workspace has no Cloudflare login and its network is limited (I; not tested, because nothing may connect to Cloudflare before "go").
@@ -116,4 +126,5 @@ If it fails: (a) I cut more, mainly by having the server store a save without op
 - The game has no sign-in or sync screens; Z.ai wires them after the merge. Players can already delete their account at `/account/`; the game screens do not link to it yet.
 - No privacy note on the site yet. Draft for you to read: `claude/privacy-note-draft-2026-12-27.md`.
 - The live build leaves out the check-page line in step 6. At "make live" we confirm `/rehearsal/` shows the game, not the check page.
-- Google sign-in is not set up. GitHub only.
+- Accounts (31 Dec): GitHub, Google, Discord, Microsoft, Facebook, Twitch, passkey, username + password are built and pass local tests; no real service tried. Check the processor time of sign-up and sign-in in check 4 as well.
+- To change the address later (a new subdomain or domain) would stop every passkey from working.

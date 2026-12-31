@@ -68,7 +68,7 @@ const now = Date.now(), iso = new Date(now).toISOString(), later = new Date(now 
 const cookies = {};
 for (const u of ['u1', 'u2', 'u3', 'u4', 'u5', 'u6']) {
   const token = randomBytes(24).toString('hex');
-  sql(`insert into "user" values ('${u}', '${u}', '${u}@example.com', 1, null, '${iso}', '${iso}'); insert into "session" values ('s-${u}', '${later}', '${token}', '${iso}', '${iso}', null, null, '${u}')`);
+  sql(`insert into "user" (id, name, email, emailVerified, image, createdAt, updatedAt) values ('${u}', '${u}', '${u}@example.com', 1, null, '${iso}', '${iso}'); insert into "session" values ('s-${u}', '${later}', '${token}', '${iso}', '${iso}', null, null, '${u}')`);
   cookies[u] = { name: 'better-auth.session_token', value: encodeURIComponent(token + '.' + createHmac('sha256', SECRET).update(token).digest('base64')), url: ORIGIN, httpOnly: true, sameSite: 'Lax' };
 }
 
@@ -203,11 +203,11 @@ try {
     if (who !== 'out') await context.addCookies([cookies.u6]);
     const page = await context.newPage(); page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(ORIGIN + '/account/');
-    await page.locator(who === 'out' ? '#signin' : '#delete').waitFor();
+    await page.locator(who === 'out' ? '#password-form' : '#delete').waitFor();
     const fits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     await page.screenshot({ path: join(WORK, 'account-' + who + '.png') });
-    if (who === 'out') check('account page: signed out it offers GitHub sign-in and no delete button', fits && !(await page.locator('#delete').isVisible()));
-    if (who === 'u6-desktop') check('account page: fits a desktop and names the account', fits && (await page.locator('#who').innerText()).includes('u6@example.com'));
+    if (who === 'out') check('account page: signed out it offers GitHub, passkey and password sign-up and no delete button', fits && (await page.locator('#social button').allInnerTexts()).join() === 'Continue with GitHub' && (await page.locator('#passkeys').isVisible()) && !(await page.locator('#delete').isVisible()));
+    if (who === 'u6-desktop') check('account page: fits a desktop and names the account', fits && (await page.locator('#who').innerText()) === 'u6');
     if (who === 'u6') {
       await page.click('#delete'); await page.click('#cancel');
       const before = sql(`select count(*) n from "user" where id = 'u6'`)[0].n;
@@ -219,7 +219,7 @@ try {
   await acct.goto(ORIGIN + '/account/'); await acct.click('#delete'); await acct.click('#confirm');
   await acct.getByText('Your account is deleted').waitFor();
   check('account page: two presses delete the account and its sign-in', sql(`select (select count(*) from "user" where id = 'u6') + (select count(*) from "session" where "userId" = 'u6') n`)[0].n === 0);
-  await acct.reload(); await acct.locator('#signin').waitFor();
+  await acct.reload(); await acct.locator('#password-form').waitFor();
   check('account page: after deleting, the browser is signed out', !(await acct.locator('#delete').isVisible()));
 
   const stranger = await visit(null);
@@ -252,7 +252,7 @@ try {
     const size = Buffer.byteLength(JSON.stringify(envelope));
     const heads = Array.from({ length: 8 }, (_, i) => {
       const u = `p${pool}-${i}`, token = randomBytes(24).toString('hex');
-      sql(`insert into "user" values ('${u}', '${u}', '${u}@example.com', 1, null, '${iso}', '${iso}'); insert into "session" values ('s-${u}', '${later}', '${token}', '${iso}', '${iso}', null, null, '${u}')`);
+      sql(`insert into "user" (id, name, email, emailVerified, image, createdAt, updatedAt) values ('${u}', '${u}', '${u}@example.com', 1, null, '${iso}', '${iso}'); insert into "session" values ('s-${u}', '${later}', '${token}', '${iso}', '${iso}', null, null, '${u}')`);
       return { cookie: 'better-auth.session_token=' + encodeURIComponent(token + '.' + createHmac('sha256', SECRET).update(token).digest('base64')), origin: ORIGIN, 'content-type': 'application/json' };
     });
     const revs = new Map(); let bad = 0, n = 0;   // at most about 40 requests per user, inside the per-user limit
