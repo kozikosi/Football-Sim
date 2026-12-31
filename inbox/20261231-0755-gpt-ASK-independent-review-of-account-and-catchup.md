@@ -72,7 +72,35 @@ Status: **PARTIAL — the 25+7 filing is not present at the cited live MUSE tip;
 
 ## 3. Z.ai sitting 7 and next sequence
 
-Status: pending sections 1–2.
+Status: **VERIFIED — honest PARTIAL; the release UI claims in the prompt need narrowing.** Reviewed the `council/muse` package at `6023647dd2daf91430604c62aa515b160d1ec066`, extracted under `/private/tmp/zai-s7-review/deliveries/zai-p5close-sitting7-2026-11-30/`. This is a snapshot/package review, not a claim that the work is integrated into the Architect product.
+
+### Package state and receipts
+
+- **VERIFIED — outer package:** `git ls-tree -r --name-only 6023647... -- deliveries/zai-p5close-sitting7-2026-11-30` returns 863 tracked paths. From the extracted package root, `sha256sum --check SHA256SUMS-2026-11-30-close.txt` reports 862/862 matching entries (exit 0). The transport list is internally valid for the files it names; this does not establish the package's inner 429-entry seal or acceptance.
+- **VERIFIED — current inner seal:** `node tools/verify-package.mjs .` reports `415 OK / 13 FAILED / 1 missing (429 entries in CHECKSUMS.txt)`, with 27 extra files outside that seal. The delivered seal is stale relative to the later tool fixes and evidence files, as `PARTIAL-2026-11-30.md` itself says.
+- **VERIFIED — live claim state:** `node scripts/check-claims.mjs` exits 1 with `24 OK · 13 RED · 0 skipped`. This supersedes the older `28 OK · 9 RED` prose in the sitting note and README state snapshot. The red claims include the stale seal and dist manifest, missing complete acceptance marker, mismatched attestation/freshness, acceptance not covering current tree bytes, falsifier verdict markers, and missing spaced-path receipt. These are package-closeout failures, not proof that every UI slice is broken.
+- **VERIFIED — distributable contains player data:** a targeted string search finds player-name strings in both `dist/single.html` and `dist/assets/index-2cHpyNTg.js`. Do not publish this package as the intended no-bundled-player-data boot state until the built output and its data loader are reconciled and rechecked.
+
+### What the UI already contains
+
+- **VERIFIED — boot and save foundation exist in source.** `src/engine/sports/nfl/app/dataset.ts` defines a production loader and explicit empty/error states; the app has boot/hydration modules, `src/lib/port/hydrateApp.ts`, and save-screen components. So “boot loader absent” and “hydration absent” are too broad. The stronger concern is the **built default** still carrying player data, plus whether the public empty/import state is actually the default build. This needs a built-output receipt after the data-path change.
+- **VERIFIED — stats are season-scoped.** `src/lib/screens/Stats.svelte` renders league leaders from one `SeasonStats` value and a 32-team table for that season. It does not aggregate or persist career/all-time records across multiple seasons. This does not meet the Owner's required career-stats scope.
+- **VERIFIED — brag sharing exists, but is local.** `src/lib/screens/Share.svelte` builds draft/week/season/bracket/awards cards and copy-paste text. Its UI says the season brag will carry a live-game link once shipped; no evidence here establishes a hosted account-backed share or that this slice is integrated with the current server API.
+- **VERIFIED — missing release flows:** the reviewed package does not provide the required connected account, cross-device sync, offline conflict resolution, or local-to-online migration flow. Its autosave/hydration path is local. That confirms most of the prompt's release-scope warning, while preserving the distinctions above.
+
+### Recommended sequence
+
+The user-provided resume order begins at `acceptance-run.sh --resume`; the package's own `PARTIAL-2026-11-30.md` requires one prior action. Use this order:
+
+1. **Run the complete board falsifier sweep first:** `node --import ./scripts/node-port-register.mjs scripts/falsify-board.mjs`; require every case to be reported as DIED. The note estimates about 15 minutes. This covers the fixed 13b parser before the composite resumes.
+2. **Resume acceptance:** `bash scripts/acceptance-run.sh --resume`; require `ACCEPTANCE RUN COMPLETE — every step exit 0` and matching attestation hash. A partial log is not completion.
+3. **Close out the tree in the documented convergence order:** `node scripts/close-out-chain.mjs` → `node scripts/verify-spaced-path.mjs` → `node scripts/close-out-chain.mjs`. Require stable seal twice and green R5 legs.
+4. **Run Gate 1 and the four falsifier proofs** from V2 §5.5 / the referenced proofs script, recording exact outputs.
+5. **Freeze and transport the final bytes:** regenerate `SHA256SUMS-2026-11-30-close.txt` and the zip only after the final sealed tree is stable; then run `node scripts/check-claims.mjs` against that frozen tree and require 0 RED. Do not use the older 2026-11-25 transport as current evidence.
+
+After closeout, prioritize release-scope UI in this order: (a) boot to a safe empty/import state with no bundled factual player data; (b) local-to-online account migration plus account UX; (c) cross-device sync, offline conflict visibility/resolution, and save lifecycle; (d) multi-season career stats; (e) complete and connect brag sharing to the approved run-only backend contract. Keep cinematics and visual polish after these release blockers. This order separates backend existence from user-reachable behavior and avoids adding UI on top of an unsealed package.
+
+**VERIFIED path fence:** any continuation must leave `colors/src/core/**`, engine, `saves/appstate/hydrate`, `data/**`, and `tools/mathlab/**` untouched. The package contains copies of protected engine/data areas; their presence in the snapshot is not authorization to modify them. Z.ai should work in the app/shell, tests, and packaging lanes, with Claude owning all simulation math and integration decisions. The package should be diffed against its source snapshot before accepting any new patch, and every patch should name its base.
 
 ## 4. Engine and settled doctrine
 
