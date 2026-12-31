@@ -1,0 +1,1167 @@
+[
+ {
+  "started": "2026-12-30T22:25:40Z",
+  "command": "bash scripts/acceptance-run.sh",
+  "mode": "fresh",
+  "complete": false,
+  "tree_sha_start": "087e4f4bbb45dd4496666193fb3120e9156aa8bbe8ce1b4d9e98fdfd478f78ba",
+  "steps": [
+   {
+    "n": 1,
+    "name": "1. npm ci (clean lock — no --legacy-peer-deps)",
+    "command": "npm ci",
+    "blockSha256": "ebfa2f487d9be9079501e77371286b125dbb256a3f1311680aa1548e10c50b3c",
+    "exitCode": 0
+   },
+   {
+    "n": 2,
+    "name": "2. npm run test:engine (the pin's own suite — expect 430/430 at pin 408410477, exit 0)",
+    "command": "npm run test:engine",
+    "blockSha256": "737b6810ac4a2f4168227cca9dfb49cafe3ab597662ced907fe8624b4c2c1b6d",
+    "exitCode": 0
+   },
+   {
+    "n": 3,
+    "name": "2b. npm run precompile (the Part-D generated copy src/engine-node — the node suites' freshness gate regenerates it too, this makes the step explicit)",
+    "command": "npm run precompile",
+    "blockSha256": "18b771c014fe755e0d4a9e67e681d394a8694bd4f8c471014ede300e53c765c2",
+    "exitCode": 0
+   },
+   {
+    "n": 4,
+    "name": "3. the node battery via the Part-D register (expect 37/37: the 33 c12 laws + N34 the seam golden + N35 the b36 anchor (S13) + N36 the truthful engine stamp (S15 §4.4) + N37 the brag-share text law (S15 §4.8); runs on Node 24 AND 26) — A2: stdout tees into deliveries/receipts/node-battery.log so the FILED receipt is this live run",
+    "command": "bash -c set -o pipefail; npm run battery:node 2>&1 | tee deliveries/receipts/node-battery.log",
+    "blockSha256": "65fff87eada1f63605918d7147cd1efe266818695c9beb2ddf136bee3f89028b",
+    "exitCode": 0
+   },
+   {
+    "n": 5,
+    "name": "3b. the contrast guardrail (T6/W5 — the 32 team inks × 2 modes + the token audit; the six KNOWN holes stay named, a NEW hole FAILS)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/contrast.battery.mjs",
+    "blockSha256": "553c78274b7f88fbf6c651173d53bfb8a8187a09721ee4c6feb17360b67f68bc",
+    "exitCode": 0
+   },
+   {
+    "n": 6,
+    "name": "3c. npm run battery:waveb (the Wave B node-side laws — item 5, HY4 N5: one law per theme, the honest banner '# WAVE B · N pass · 0 fail' printed by the battery from its own outcomes; stdout tees into deliveries/receipts/waveb-battery.log so the claims banner reads the LIVE run — at the delivered bytes this battery never RAN, killed by an 'as const' SyntaxError)",
+    "command": "bash -c set -o pipefail; npm run battery:waveb 2>&1 | tee deliveries/receipts/waveb-battery.log",
+    "blockSha256": "d1b190d3eb217ae3d7b310564c07a34eb03da5bbbd36f6f19f0ebd51d9585d69",
+    "exitCode": 1
+   }
+  ],
+  "stoppedAt": "3c. npm run battery:waveb (the Wave B node-side laws — item 5, HY4 N5: one law per theme, the honest banner '# WAVE B · N pass · 0 fail' printed by the battery from its own outcomes; stdout tees into deliveries/receipts/waveb-battery.log so the claims banner reads the LIVE run — at the delivered bytes this battery never RAN, killed by an 'as const' SyntaxError)",
+  "failedStep": "3c. npm run battery:waveb (the Wave B node-side laws — item 5, HY4 N5: one law per theme, the honest banner '# WAVE B · N pass · 0 fail' printed by the battery from its own outcomes; stdout tees into deliveries/receipts/waveb-battery.log so the claims banner reads the LIVE run — at the delivered bytes this battery never RAN, killed by an 'as const' SyntaxError)",
+  "failedExit": 1,
+  "terminalMarker": "ACCEPTANCE RUN PARTIAL — stopped after step 5",
+  "log_sha256": "50acc31e233d02582b1234215912d8af34d745b62590c05926a849222fa73c93",
+  "tree_sha_end": "087e4f4bbb45dd4496666193fb3120e9156aa8bbe8ce1b4d9e98fdfd478f78ba",
+  "dist_sha": "96ecaa37fa90eabf9f60df681ada99127e4b9149d3439451c88ecdbd09f7ad64",
+  "finished": "2026-12-30T22:27:04Z",
+  "per_step_exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "started": "2026-12-30T22:30:33Z",
+  "command": "bash scripts/acceptance-run.sh",
+  "mode": "fresh",
+  "complete": false,
+  "tree_sha_start": "3698931890a62983e9df3e8f6ceb66472af48cbf2bfdac0c3013565449c50b1e",
+  "steps": [
+   {
+    "n": 1,
+    "name": "1. npm ci (clean lock — no --legacy-peer-deps)",
+    "command": "npm ci",
+    "blockSha256": "ebfa2f487d9be9079501e77371286b125dbb256a3f1311680aa1548e10c50b3c",
+    "exitCode": 0
+   },
+   {
+    "n": 2,
+    "name": "2. npm run test:engine (the pin's own suite — expect 430/430 at pin 408410477, exit 0)",
+    "command": "npm run test:engine",
+    "blockSha256": "adf7d6b5ad97ce659779c554afd339d88e5a8c18288650fec181f86c05152e95",
+    "exitCode": 0
+   },
+   {
+    "n": 3,
+    "name": "2b. npm run precompile (the Part-D generated copy src/engine-node — the node suites' freshness gate regenerates it too, this makes the step explicit)",
+    "command": "npm run precompile",
+    "blockSha256": "18b771c014fe755e0d4a9e67e681d394a8694bd4f8c471014ede300e53c765c2",
+    "exitCode": 0
+   },
+   {
+    "n": 4,
+    "name": "3. the node battery via the Part-D register (expect 37/37: the 33 c12 laws + N34 the seam golden + N35 the b36 anchor (S13) + N36 the truthful engine stamp (S15 §4.4) + N37 the brag-share text law (S15 §4.8); runs on Node 24 AND 26) — A2: stdout tees into deliveries/receipts/node-battery.log so the FILED receipt is this live run",
+    "command": "bash -c set -o pipefail; npm run battery:node 2>&1 | tee deliveries/receipts/node-battery.log",
+    "blockSha256": "2420356f8b2c150c513f4da7e5c791adca848239cddbd2ae11da5e42a403cb9d",
+    "exitCode": 0
+   },
+   {
+    "n": 5,
+    "name": "3b. the contrast guardrail (T6/W5 — the 32 team inks × 2 modes + the token audit; the six KNOWN holes stay named, a NEW hole FAILS)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/contrast.battery.mjs",
+    "blockSha256": "553c78274b7f88fbf6c651173d53bfb8a8187a09721ee4c6feb17360b67f68bc",
+    "exitCode": 0
+   },
+   {
+    "n": 6,
+    "name": "3c. npm run battery:waveb (the Wave B node-side laws — item 5, HY4 N5: one law per theme, the honest banner '# WAVE B · N pass · 0 fail' printed by the battery from its own outcomes; stdout tees into deliveries/receipts/waveb-battery.log so the claims banner reads the LIVE run — at the delivered bytes this battery never RAN, killed by an 'as const' SyntaxError)",
+    "command": "bash -c set -o pipefail; npm run battery:waveb 2>&1 | tee deliveries/receipts/waveb-battery.log",
+    "blockSha256": "204290fe46734219ef6f5c38a19c86b4fe7f38ecbc0d80fc21456c162f3e46b4",
+    "exitCode": 0
+   },
+   {
+    "n": 7,
+    "name": "3d. node scripts/gate-battery-syntax.mjs (item 5: node --check on EVERY batteries/*.mjs + zero TypeScript tokens in .mjs — the SyntaxError class that silenced Wave B is extinct)",
+    "command": "node scripts/gate-battery-syntax.mjs",
+    "blockSha256": "95a0f37aa0d72e851bf620f1d0e8ba69968083dc151daf883aa31a159047ca73",
+    "exitCode": 0
+   },
+   {
+    "n": 8,
+    "name": "4. npm run build (green; dist/assets ships)",
+    "command": "npm run build",
+    "blockSha256": "07472c3a1191c44b38d204fb41976f393fb5a8407b92733497dc8d38306aaabc",
+    "exitCode": 0
+   },
+   {
+    "n": 9,
+    "name": "5. npm run distfile (single-file dist/single.html)",
+    "command": "npm run distfile",
+    "blockSha256": "2524ad83b29d0aa3ff76493d0b2247f6d8b870f9f6e8dbee438084d23ac153b9",
+    "exitCode": 0
+   },
+   {
+    "n": 10,
+    "name": "6. vite preview serves dist/ (the D3 + D-2 guards as ONE steppable command: HTTP 200 + the served js asset must equal the on-disk dist asset — a zombie preview once served a stale build and poisoned a receipt; the server stays up for the browser batteries)",
+    "command": "bash scripts/preview-serve.sh 4179",
+    "blockSha256": "a7e7d8e0fa134e3981a2a6817bcfbf66943e9a30a5b43210ce763ebcc3f30b81",
+    "exitCode": 0
+   },
+   {
+    "n": 11,
+    "name": "7. npm run battery (the slice battery — expect 29/0/10/3: 26 carried + 3 Slice-3 laws)",
+    "command": "npm run battery",
+    "blockSha256": "d6abd81d2f5fced5c1aa58cec47d0dd8536044b39a072d650b38d70fe5781b7f",
+    "exitCode": 0
+   },
+   {
+    "n": 12,
+    "name": "8. the shell battery S1a–S31 + L12 + S32/S33/S34/S35 (one uninterrupted run, exit 0 — 53/0: the A2 split, the boot path MANDATORY when an autosave exists, S31 the manual path, L12 the uniform-board law (cakepanz-9); S15: +S32 law L-ERR both halves (the dispatchAsync contract), +S33 the glass panel law (w89 :625), +S34 the envelope stamp law (the engineVersion the save carries equals the running engineVersion(), §4.4), +S35 the brag-surface law (P-209: no download, the link only from the build-time constant, hidden while unset); 53 = 51 + the stamp law + the brag law; Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/shell.battery.mjs",
+    "blockSha256": "92d1f5faa3346816bed60f610e9b75d588074f11ba4dc11e96845aef0868564a",
+    "exitCode": 0
+   },
+   {
+    "n": 13,
+    "name": "8b. the uniform-board battery (cakepanz-9 + T2 + cakepanz-12 + S13 + S15 — expect 24/0: L16 EVERY row carries ONE visible Draft button (.cp-draftbtn) naming the slot, one click lands one pick (the S15 one-button design, cp-quick retired) + L17 undo/expand/keyboard + L18 the double-click guard, L19 the staged-banner disarm, L20 the value cells announce their values, L21 the keyboard path to the gone% method (cakepanz-12), L22 the staged-Confirm double-click guard (S13); carried: L13 the top-three treatment, L8 the last pick lands on Complete (re-quoted), L14 the Complete roster print, L15 the wall-slip reveal, L10 the new draft after a done draft, L11 the partial Complete screen; S15: L23 the CORRECTED w89 glow (EVERY button pulses, the three opt out to the sheen, reduced-motion kills both), L26 the TOP badge exactly on the three, L27 the sheen exactly on the three, L28 zero cp-quick / zero ring class / the why copy exactly on the three, L30 sort-after-restore (the pickle F4 law), L31 the toast-truth law (the one-click toast rides a LANDED pick — a refused pick shows only the error line, the 0305 finding); Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/board.battery.mjs",
+    "blockSha256": "87034c40021ed9bdafeac8ede91fe5a0eec21677b201e07ccd8f334f555f2f84",
+    "exitCode": 0
+   },
+   {
+    "n": 14,
+    "name": "8c. the P-317 slot battery (T1 + S4 — expect 28/0: the draft-position selector end-to-end, node + browser laws, the independent order oracle)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/slot.battery.mjs",
+    "blockSha256": "d6c26f44e31eceb227433f2a229e6c6adb029fc0741370c624b705378b09fe1a",
+    "exitCode": 0
+   },
+   {
+    "n": 15,
+    "name": "8d. the seeded visual battery (T5/T3 — expect 18/0 at named seeds a3f2,k1x9: the top-three laws (the ring retired, S15 — every selector rides .cp-top3 .cp-draftbtn), the 390 walk, the identical-boards replay, the seed code, W12 the restored-draft URL law, W13 the new-seed affordance law, W14 the link-beats-autosave law (S14/P0))",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/visual.battery.mjs",
+    "blockSha256": "4190e7655ea9b6eb0e37d5fc16b864d7a3b8f63baf4bda36db4880c707a94519",
+    "exitCode": 0
+   },
+   {
+    "n": 16,
+    "name": "8e. the S15 sync shell battery (C: 13 laws — the Architect's REAL createSync over an in-memory transport: every chip state reachable, flush/onVisible/onOnline, held slots, account choice, the slot hooks, the host-without-server path)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/sync-shell.battery.mjs",
+    "blockSha256": "b4aa199adc156f2276d64fced072790959d616cf15d018ea4d71d191fdbd95c9",
+    "exitCode": 0
+   },
+   {
+    "n": 17,
+    "name": "8f. the S15 boot loader probe (B: 17 laws — http with/without ?dev=1, a no-asset host, file:// gate + upload + reload, a corrupt stored CSV, publishability: zero player data in dist; CP_PORT=4179 — the step-6 server serves this tree, no rebuild mid-run)",
+    "command": "env CP_PORT=4179 node scripts/probe-boot-loader.mjs",
+    "blockSha256": "a96fd106bb8c3ffa738d1f5f1a320beae385976e3c033a0c6b4b63c2627d47ec",
+    "exitCode": 1
+   }
+  ],
+  "stoppedAt": "8f. the S15 boot loader probe (B: 17 laws — http with/without ?dev=1, a no-asset host, file:// gate + upload + reload, a corrupt stored CSV, publishability: zero player data in dist; CP_PORT=4179 — the step-6 server serves this tree, no rebuild mid-run)",
+  "failedStep": "8f. the S15 boot loader probe (B: 17 laws — http with/without ?dev=1, a no-asset host, file:// gate + upload + reload, a corrupt stored CSV, publishability: zero player data in dist; CP_PORT=4179 — the step-6 server serves this tree, no rebuild mid-run)",
+  "failedExit": 1,
+  "terminalMarker": "ACCEPTANCE RUN PARTIAL — stopped after step 16",
+  "log_sha256": "681dd94fd85dd1fa83e5597eb682ae915e9c9ff5cbad18ce73d667ba47582fe9",
+  "tree_sha_end": "f63d6ec3be5f4825bce1a9b7917ecf732c6fc6d6792ce6fbdc245133188fa046",
+  "dist_sha": "bb44b394f4b158e0c201de489970db8e13481e86688d74cb938857cc6a3f65df",
+  "finished": "2026-12-30T22:41:22Z",
+  "per_step_exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "resumed": true,
+  "resumeCount": 2
+ },
+ {
+  "started": "2026-12-30T22:50:46Z",
+  "command": "bash scripts/acceptance-run.sh",
+  "mode": "fresh",
+  "complete": false,
+  "tree_sha_start": "6bd149625914e61de53421e3f4f6564492b0d8566e19182b483af0e391bef6d9",
+  "steps": [
+   {
+    "n": 1,
+    "name": "1. npm ci (clean lock — no --legacy-peer-deps)",
+    "command": "npm ci",
+    "blockSha256": "44ae9d4ed3a8516c7371facf812e08cab5e02a0df1efa2d70e2b39e62b5dbdc2",
+    "exitCode": 0
+   },
+   {
+    "n": 2,
+    "name": "2. npm run test:engine (the pin's own suite — expect 430/430 at pin 408410477, exit 0)",
+    "command": "npm run test:engine",
+    "blockSha256": "7525bb1600579f06b657a783c7e77d4ce9df486ad06fcead76a6515137d528a4",
+    "exitCode": 0
+   },
+   {
+    "n": 3,
+    "name": "2b. npm run precompile (the Part-D generated copy src/engine-node — the node suites' freshness gate regenerates it too, this makes the step explicit)",
+    "command": "npm run precompile",
+    "blockSha256": "18b771c014fe755e0d4a9e67e681d394a8694bd4f8c471014ede300e53c765c2",
+    "exitCode": 0
+   },
+   {
+    "n": 4,
+    "name": "3. the node battery via the Part-D register (expect 37/37: the 33 c12 laws + N34 the seam golden + N35 the b36 anchor (S13) + N36 the truthful engine stamp (S15 §4.4) + N37 the brag-share text law (S15 §4.8); runs on Node 24 AND 26) — A2: stdout tees into deliveries/receipts/node-battery.log so the FILED receipt is this live run",
+    "command": "bash -c set -o pipefail; npm run battery:node 2>&1 | tee deliveries/receipts/node-battery.log",
+    "blockSha256": "91b51fab60efe7a2b979948dfef1d45d0144b363aed952db6261005afa4b345e",
+    "exitCode": 0
+   },
+   {
+    "n": 5,
+    "name": "3b. the contrast guardrail (T6/W5 — the 32 team inks × 2 modes + the token audit; the six KNOWN holes stay named, a NEW hole FAILS)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/contrast.battery.mjs",
+    "blockSha256": "553c78274b7f88fbf6c651173d53bfb8a8187a09721ee4c6feb17360b67f68bc",
+    "exitCode": 0
+   },
+   {
+    "n": 6,
+    "name": "3c. npm run battery:waveb (the Wave B node-side laws — item 5, HY4 N5: one law per theme, the honest banner '# WAVE B · N pass · 0 fail' printed by the battery from its own outcomes; stdout tees into deliveries/receipts/waveb-battery.log so the claims banner reads the LIVE run — at the delivered bytes this battery never RAN, killed by an 'as const' SyntaxError)",
+    "command": "bash -c set -o pipefail; npm run battery:waveb 2>&1 | tee deliveries/receipts/waveb-battery.log",
+    "blockSha256": "204290fe46734219ef6f5c38a19c86b4fe7f38ecbc0d80fc21456c162f3e46b4",
+    "exitCode": 0
+   },
+   {
+    "n": 7,
+    "name": "3d. node scripts/gate-battery-syntax.mjs (item 5: node --check on EVERY batteries/*.mjs + zero TypeScript tokens in .mjs — the SyntaxError class that silenced Wave B is extinct)",
+    "command": "node scripts/gate-battery-syntax.mjs",
+    "blockSha256": "95a0f37aa0d72e851bf620f1d0e8ba69968083dc151daf883aa31a159047ca73",
+    "exitCode": 0
+   },
+   {
+    "n": 8,
+    "name": "4. npm run build (green; dist/assets ships)",
+    "command": "npm run build",
+    "blockSha256": "f12fda0e4a5645fc9960bc99865468931f12cc5d4dbfa87ce002e35a0063e681",
+    "exitCode": 0
+   },
+   {
+    "n": 9,
+    "name": "5. npm run distfile (single-file dist/single.html)",
+    "command": "npm run distfile",
+    "blockSha256": "de31ef74d21d292e1c8478ebc68df4080aa77caea64b8fc621f763548e7130be",
+    "exitCode": 0
+   },
+   {
+    "n": 10,
+    "name": "6. vite preview serves dist/ (the D3 + D-2 guards as ONE steppable command: HTTP 200 + the served js asset must equal the on-disk dist asset — a zombie preview once served a stale build and poisoned a receipt; the server stays up for the browser batteries)",
+    "command": "bash scripts/preview-serve.sh 4179",
+    "blockSha256": "d1fe677f07916624e1ab65d937cc205a4a6adfc2f7075771a1070893b93d1fc0",
+    "exitCode": 0
+   },
+   {
+    "n": 11,
+    "name": "7. npm run battery (the slice battery — expect 29/0/10/3: 26 carried + 3 Slice-3 laws)",
+    "command": "npm run battery",
+    "blockSha256": "637f55a1537bbdbcffff0518cd9ce20e46bca4ad06b2e980942b9d6ce796e8a1",
+    "exitCode": 0
+   },
+   {
+    "n": 12,
+    "name": "8. the shell battery S1a–S31 + L12 + S32/S33/S34/S35 (one uninterrupted run, exit 0 — 53/0: the A2 split, the boot path MANDATORY when an autosave exists, S31 the manual path, L12 the uniform-board law (cakepanz-9); S15: +S32 law L-ERR both halves (the dispatchAsync contract), +S33 the glass panel law (w89 :625), +S34 the envelope stamp law (the engineVersion the save carries equals the running engineVersion(), §4.4), +S35 the brag-surface law (P-209: no download, the link only from the build-time constant, hidden while unset); 53 = 51 + the stamp law + the brag law; Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/shell.battery.mjs",
+    "blockSha256": "92d1f5faa3346816bed60f610e9b75d588074f11ba4dc11e96845aef0868564a",
+    "exitCode": 0
+   },
+   {
+    "n": 13,
+    "name": "8b. the uniform-board battery (cakepanz-9 + T2 + cakepanz-12 + S13 + S15 — expect 24/0: L16 EVERY row carries ONE visible Draft button (.cp-draftbtn) naming the slot, one click lands one pick (the S15 one-button design, cp-quick retired) + L17 undo/expand/keyboard + L18 the double-click guard, L19 the staged-banner disarm, L20 the value cells announce their values, L21 the keyboard path to the gone% method (cakepanz-12), L22 the staged-Confirm double-click guard (S13); carried: L13 the top-three treatment, L8 the last pick lands on Complete (re-quoted), L14 the Complete roster print, L15 the wall-slip reveal, L10 the new draft after a done draft, L11 the partial Complete screen; S15: L23 the CORRECTED w89 glow (EVERY button pulses, the three opt out to the sheen, reduced-motion kills both), L26 the TOP badge exactly on the three, L27 the sheen exactly on the three, L28 zero cp-quick / zero ring class / the why copy exactly on the three, L30 sort-after-restore (the pickle F4 law), L31 the toast-truth law (the one-click toast rides a LANDED pick — a refused pick shows only the error line, the 0305 finding); Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/board.battery.mjs",
+    "blockSha256": "617dd0f105cf005aa74ccf80b9fa9e558f1fa869275dabb6d64a25ed4c957910",
+    "exitCode": 0
+   },
+   {
+    "n": 14,
+    "name": "8c. the P-317 slot battery (T1 + S4 — expect 28/0: the draft-position selector end-to-end, node + browser laws, the independent order oracle)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/slot.battery.mjs",
+    "blockSha256": "d6c26f44e31eceb227433f2a229e6c6adb029fc0741370c624b705378b09fe1a",
+    "exitCode": 0
+   },
+   {
+    "n": 15,
+    "name": "8d. the seeded visual battery (T5/T3 — expect 18/0 at named seeds a3f2,k1x9: the top-three laws (the ring retired, S15 — every selector rides .cp-top3 .cp-draftbtn), the 390 walk, the identical-boards replay, the seed code, W12 the restored-draft URL law, W13 the new-seed affordance law, W14 the link-beats-autosave law (S14/P0))",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/visual.battery.mjs",
+    "blockSha256": "b84bd27cd832140c56a228eefd8cec8d205f5a27ec2d5f6ca451052cf4a8db1f",
+    "exitCode": 0
+   },
+   {
+    "n": 16,
+    "name": "8e. the S15 sync shell battery (C: 13 laws — the Architect's REAL createSync over an in-memory transport: every chip state reachable, flush/onVisible/onOnline, held slots, account choice, the slot hooks, the host-without-server path)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/sync-shell.battery.mjs",
+    "blockSha256": "47b4e6bdfe5e22043df4e3a6e15dc85db396a945412502eb19c1432d95d76820",
+    "exitCode": 0
+   },
+   {
+    "n": 17,
+    "name": "8f. the S15 boot loader probe (B: 17 laws — http with/without ?dev=1, a no-asset host, file:// gate + upload + reload, a corrupt stored CSV, publishability: zero player data in dist; CP_PORT=4179 — the step-6 server serves this tree, no rebuild mid-run)",
+    "command": "env CP_PORT=4179 node scripts/probe-boot-loader.mjs",
+    "blockSha256": "9d22be698decb33b31c63950701678f4ad3d6df25ebef533da95ab9cd20e327f",
+    "exitCode": 0
+   },
+   {
+    "n": 18,
+    "name": "10. the P-369 node-count probe (five screens, 1180px + 390px; Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs scripts/probe-node-counts.mjs",
+    "blockSha256": "1dfe77af88ec60bd16f6b4cf9772568e05ac6bf953d6a67692b8d0f033eb5414",
+    "exitCode": 0
+   },
+   {
+    "n": 19,
+    "name": "11. the reduced-motion screenshot pairs (normal vs reduced, both modes; Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs scripts/probe-motion-shots.mjs",
+    "blockSha256": "1701d41efcac940a3d9c618da47c19be7712828bcc4f9536db0fd6ef72e2610d",
+    "exitCode": 0
+   },
+   {
+    "n": 20,
+    "name": "12. the receipt falsifiers F0–F14 (every law must DIE — zero tautologies, zero could-not-run; F11/F12 the cakepanz-8 A1 falsifiers; S15: F13 the stale stamp re-planted → N36 must DIE, F14 the download path re-planted → N37 must DIE)",
+    "command": "node scripts/receipt-falsifier.mjs",
+    "blockSha256": "c577280e09b10245e266ac6246cb7341c751fa9049182a5838077537461a034d",
+    "exitCode": 0
+   },
+   {
+    "n": 21,
+    "name": "13. the shell falsifiers FA/FB/FC/FD/FE/FF (the render laws must die too; S15: FD the L-ERR clear-half reverted → S32 must DIE, FE the stale hardcoded stamp re-planted → S34 must DIE, FF a hardcoded brag URL planted → S35 must DIE; every child log filed under deliveries/receipts/partH-s15/)",
+    "command": "node scripts/shell-falsifier.mjs",
+    "blockSha256": "61f450125b1d141391eff6e18d64344e6a21c4c3777d783f6615b7cbee00df24",
+    "exitCode": 0
+   },
+   {
+    "n": 22,
+    "name": "13a2. node scripts/anchor-check.mjs (S15: every falsifier anchor present at the CURRENT bytes — the fifth-PARTIAL class, 13b dying on TARGET MOVED after seven clean DIEDs, is caught here in one second)",
+    "command": "node scripts/anchor-check.mjs",
+    "blockSha256": "53b6a0af6063feb2929c267c9be3c66bede7086b7397af83e11e46b2badf70e6",
+    "exitCode": 0
+   },
+   {
+    "n": 23,
+    "name": "13b. the uniform-board falsifier (cakepanz-12 + S15: the D-2 STALE-SERVER GUARD carried in — served-hash asserted per case; F0-board clean baseline + F0-shell baseline (the S15 bytes), then F15-board the completing-pick handoff deleted → L8 must DIE, F17 the START order reverted (re-anchored to the dispatchAsync bytes) → L10 must DIE, F18 the unconditional Complete h1 + live CTA re-planted → L11 must DIE, F19 the simple branch planted → L12 must DIE, F20 the suggestion wiring killed → L13 must DIE (the walk FAILS LOUD, never crashes), F21 the roster print deleted → L14 must DIE, F22 the cascade deleted → L15 must DIE, F23-w14 the naive link guard → W14 must DIE, F24 the primary re-derived from rendered text → L24 must DIE, F25 the autosave drops suggestIds → L25 must DIE, F26 the pulse removed (re-anchored to .cp-draftbtn) → L23 must DIE; S15: F27 the badge on every row → L26 must DIE, F28 the sheen on every button → L27 must DIE, F29 cp-quick + the ring class re-planted → L28 must DIE, F30 setSort keeps the restored suggestIds → L30 must DIE, F31 the sync toast lie re-planted (the toast set before the dispatch resolves) → L31 must DIE; every child log filed under deliveries/receipts/partH-s15/; staged builds, PID ports)",
+    "command": "node --import ./scripts/node-port-register.mjs scripts/falsify-board.mjs",
+    "blockSha256": "6c0368ce374f31550ae410d1b211f61b90e121f0cf08de9534fdc1af68f21e93",
+    "exitCode": 1
+   }
+  ],
+  "stoppedAt": "13b. the uniform-board falsifier (cakepanz-12 + S15: the D-2 STALE-SERVER GUARD carried in — served-hash asserted per case; F0-board clean baseline + F0-shell baseline (the S15 bytes), then F15-board the completing-pick handoff deleted → L8 must DIE, F17 the START order reverted (re-anchored to the dispatchAsync bytes) → L10 must DIE, F18 the unconditional Complete h1 + live CTA re-planted → L11 must DIE, F19 the simple branch planted → L12 must DIE, F20 the suggestion wiring killed → L13 must DIE (the walk FAILS LOUD, never crashes), F21 the roster print deleted → L14 must DIE, F22 the cascade deleted → L15 must DIE, F23-w14 the naive link guard → W14 must DIE, F24 the primary re-derived from rendered text → L24 must DIE, F25 the autosave drops suggestIds → L25 must DIE, F26 the pulse removed (re-anchored to .cp-draftbtn) → L23 must DIE; S15: F27 the badge on every row → L26 must DIE, F28 the sheen on every button → L27 must DIE, F29 cp-quick + the ring class re-planted → L28 must DIE, F30 setSort keeps the restored suggestIds → L30 must DIE, F31 the sync toast lie re-planted (the toast set before the dispatch resolves) → L31 must DIE; every child log filed under deliveries/receipts/partH-s15/; staged builds, PID ports)",
+  "failedStep": "13b. the uniform-board falsifier (cakepanz-12 + S15: the D-2 STALE-SERVER GUARD carried in — served-hash asserted per case; F0-board clean baseline + F0-shell baseline (the S15 bytes), then F15-board the completing-pick handoff deleted → L8 must DIE, F17 the START order reverted (re-anchored to the dispatchAsync bytes) → L10 must DIE, F18 the unconditional Complete h1 + live CTA re-planted → L11 must DIE, F19 the simple branch planted → L12 must DIE, F20 the suggestion wiring killed → L13 must DIE (the walk FAILS LOUD, never crashes), F21 the roster print deleted → L14 must DIE, F22 the cascade deleted → L15 must DIE, F23-w14 the naive link guard → W14 must DIE, F24 the primary re-derived from rendered text → L24 must DIE, F25 the autosave drops suggestIds → L25 must DIE, F26 the pulse removed (re-anchored to .cp-draftbtn) → L23 must DIE; S15: F27 the badge on every row → L26 must DIE, F28 the sheen on every button → L27 must DIE, F29 cp-quick + the ring class re-planted → L28 must DIE, F30 setSort keeps the restored suggestIds → L30 must DIE, F31 the sync toast lie re-planted (the toast set before the dispatch resolves) → L31 must DIE; every child log filed under deliveries/receipts/partH-s15/; staged builds, PID ports)",
+  "failedExit": 1,
+  "terminalMarker": "ACCEPTANCE RUN PARTIAL — stopped after step 22",
+  "log_sha256": "9f91a47c617c0da997a93f584b5cedbbe46c020b429a5412ace39874f0a36bdb",
+  "tree_sha_end": "cb9549a7150dac2770059a4555d9568100540814a22ecc5eb5a1b87420651a88",
+  "dist_sha": "6b6f5d7bc5f897c39794340accf520379ba5bad016a1171fe98988e924cbb7b9",
+  "finished": "2026-12-30T23:19:00Z",
+  "per_step_exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "resumed": true,
+  "resumeCount": 1
+ },
+ {
+  "started": "2026-12-30T23:32:45Z",
+  "command": "bash scripts/acceptance-run.sh",
+  "mode": "fresh",
+  "complete": false,
+  "tree_sha_start": "ab13761b4598967aaec4636832de1933a7530cccba31294f3e62bd4abc73a68b",
+  "steps": [
+   {
+    "n": 1,
+    "name": "1. npm ci (clean lock — no --legacy-peer-deps)",
+    "command": "npm ci",
+    "blockSha256": "bc9272dfaac732aaf85794871275308d80cb8abd34f7cef273ff5c3fd0ea3f51",
+    "exitCode": 0
+   },
+   {
+    "n": 2,
+    "name": "2. npm run test:engine (the pin's own suite — expect 430/430 at pin 408410477, exit 0)",
+    "command": "npm run test:engine",
+    "blockSha256": "9f3c4754780296c0bd54455e688c4f6ea835a3c1b0d94a09dc495411712449cf",
+    "exitCode": 0
+   },
+   {
+    "n": 3,
+    "name": "2b. npm run precompile (the Part-D generated copy src/engine-node — the node suites' freshness gate regenerates it too, this makes the step explicit)",
+    "command": "npm run precompile",
+    "blockSha256": "18b771c014fe755e0d4a9e67e681d394a8694bd4f8c471014ede300e53c765c2",
+    "exitCode": 0
+   },
+   {
+    "n": 4,
+    "name": "3. the node battery via the Part-D register (expect 37/37: the 33 c12 laws + N34 the seam golden + N35 the b36 anchor (S13) + N36 the truthful engine stamp (S15 §4.4) + N37 the brag-share text law (S15 §4.8); runs on Node 24 AND 26) — A2: stdout tees into deliveries/receipts/node-battery.log so the FILED receipt is this live run",
+    "command": "bash -c set -o pipefail; npm run battery:node 2>&1 | tee deliveries/receipts/node-battery.log",
+    "blockSha256": "0d66f3ca21e536e0cbc7dda9bb69ffe418e599ed653c3f0294c43d62b148e246",
+    "exitCode": 0
+   },
+   {
+    "n": 5,
+    "name": "3b. the contrast guardrail (T6/W5 — the 32 team inks × 2 modes + the token audit; the six KNOWN holes stay named, a NEW hole FAILS)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/contrast.battery.mjs",
+    "blockSha256": "553c78274b7f88fbf6c651173d53bfb8a8187a09721ee4c6feb17360b67f68bc",
+    "exitCode": 0
+   },
+   {
+    "n": 6,
+    "name": "3c. npm run battery:waveb (the Wave B node-side laws — item 5, HY4 N5: one law per theme, the honest banner '# WAVE B · N pass · 0 fail' printed by the battery from its own outcomes; stdout tees into deliveries/receipts/waveb-battery.log so the claims banner reads the LIVE run — at the delivered bytes this battery never RAN, killed by an 'as const' SyntaxError)",
+    "command": "bash -c set -o pipefail; npm run battery:waveb 2>&1 | tee deliveries/receipts/waveb-battery.log",
+    "blockSha256": "204290fe46734219ef6f5c38a19c86b4fe7f38ecbc0d80fc21456c162f3e46b4",
+    "exitCode": 0
+   },
+   {
+    "n": 7,
+    "name": "3d. node scripts/gate-battery-syntax.mjs (item 5: node --check on EVERY batteries/*.mjs + zero TypeScript tokens in .mjs — the SyntaxError class that silenced Wave B is extinct)",
+    "command": "node scripts/gate-battery-syntax.mjs",
+    "blockSha256": "95a0f37aa0d72e851bf620f1d0e8ba69968083dc151daf883aa31a159047ca73",
+    "exitCode": 0
+   },
+   {
+    "n": 8,
+    "name": "4. npm run build (green; dist/assets ships)",
+    "command": "npm run build",
+    "blockSha256": "a91ef7193c2dd6e034f2b703746f4db591b61e5d5619c46094c64b311d5f2a53",
+    "exitCode": 0
+   },
+   {
+    "n": 9,
+    "name": "5. npm run distfile (single-file dist/single.html)",
+    "command": "npm run distfile",
+    "blockSha256": "19d767c219bbcbcf2532efdd8d21930f7c024ff9471c58e4276e431165b18f88",
+    "exitCode": 0
+   },
+   {
+    "n": 10,
+    "name": "6. vite preview serves dist/ (the D3 + D-2 guards as ONE steppable command: HTTP 200 + the served js asset must equal the on-disk dist asset — a zombie preview once served a stale build and poisoned a receipt; the server stays up for the browser batteries)",
+    "command": "bash scripts/preview-serve.sh 4179",
+    "blockSha256": "d5ae50ee6443f4054a99788494b209e9e26657e26144d685ab3490292e1c4211",
+    "exitCode": 0
+   },
+   {
+    "n": 11,
+    "name": "7. npm run battery (the slice battery — expect 29/0/10/3: 26 carried + 3 Slice-3 laws)",
+    "command": "npm run battery",
+    "blockSha256": "2b34eccf8724cc6d1fa8609d7d34523fea7a04612de314149410fe27f44da7db",
+    "exitCode": 0
+   },
+   {
+    "n": 12,
+    "name": "8. the shell battery S1a–S31 + L12 + S32/S33/S34/S35 (one uninterrupted run, exit 0 — 53/0: the A2 split, the boot path MANDATORY when an autosave exists, S31 the manual path, L12 the uniform-board law (cakepanz-9); S15: +S32 law L-ERR both halves (the dispatchAsync contract), +S33 the glass panel law (w89 :625), +S34 the envelope stamp law (the engineVersion the save carries equals the running engineVersion(), §4.4), +S35 the brag-surface law (P-209: no download, the link only from the build-time constant, hidden while unset); 53 = 51 + the stamp law + the brag law; Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/shell.battery.mjs",
+    "blockSha256": "92d1f5faa3346816bed60f610e9b75d588074f11ba4dc11e96845aef0868564a",
+    "exitCode": 0
+   },
+   {
+    "n": 13,
+    "name": "8b. the uniform-board battery (cakepanz-9 + T2 + cakepanz-12 + S13 + S15 — expect 24/0: L16 EVERY row carries ONE visible Draft button (.cp-draftbtn) naming the slot, one click lands one pick (the S15 one-button design, cp-quick retired) + L17 undo/expand/keyboard + L18 the double-click guard, L19 the staged-banner disarm, L20 the value cells announce their values, L21 the keyboard path to the gone% method (cakepanz-12), L22 the staged-Confirm double-click guard (S13); carried: L13 the top-three treatment, L8 the last pick lands on Complete (re-quoted), L14 the Complete roster print, L15 the wall-slip reveal, L10 the new draft after a done draft, L11 the partial Complete screen; S15: L23 the CORRECTED w89 glow (EVERY button pulses, the three opt out to the sheen, reduced-motion kills both), L26 the TOP badge exactly on the three, L27 the sheen exactly on the three, L28 zero cp-quick / zero ring class / the why copy exactly on the three, L30 sort-after-restore (the pickle F4 law), L31 the toast-truth law (the one-click toast rides a LANDED pick — a refused pick shows only the error line, the 0305 finding); Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/board.battery.mjs",
+    "blockSha256": "9795a7f822138d6946c0ba72a74a239fa2335159de27e16dae2e0aac6228bdc6",
+    "exitCode": 0
+   },
+   {
+    "n": 14,
+    "name": "8c. the P-317 slot battery (T1 + S4 — expect 28/0: the draft-position selector end-to-end, node + browser laws, the independent order oracle)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/slot.battery.mjs",
+    "blockSha256": "d6c26f44e31eceb227433f2a229e6c6adb029fc0741370c624b705378b09fe1a",
+    "exitCode": 0
+   },
+   {
+    "n": 15,
+    "name": "8d. the seeded visual battery (T5/T3 — expect 18/0 at named seeds a3f2,k1x9: the top-three laws (the ring retired, S15 — every selector rides .cp-top3 .cp-draftbtn), the 390 walk, the identical-boards replay, the seed code, W12 the restored-draft URL law, W13 the new-seed affordance law, W14 the link-beats-autosave law (S14/P0))",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/visual.battery.mjs",
+    "blockSha256": "d3b87e5d11c77b03eb6a6b5a584d5af9d55df722b444807a41d3e61c9bc11d02",
+    "exitCode": 0
+   },
+   {
+    "n": 16,
+    "name": "8e. the S15 sync shell battery (C: 13 laws — the Architect's REAL createSync over an in-memory transport: every chip state reachable, flush/onVisible/onOnline, held slots, account choice, the slot hooks, the host-without-server path)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/sync-shell.battery.mjs",
+    "blockSha256": "d89fbcc9d23b187c8d2d11b5d36b60956dee74e541f4ca45b3ee19e5f1607cb7",
+    "exitCode": 0
+   },
+   {
+    "n": 17,
+    "name": "8f. the S15 boot loader probe (B: 17 laws — http with/without ?dev=1, a no-asset host, file:// gate + upload + reload, a corrupt stored CSV, publishability: zero player data in dist; CP_PORT=4179 — the step-6 server serves this tree, no rebuild mid-run)",
+    "command": "env CP_PORT=4179 node scripts/probe-boot-loader.mjs",
+    "blockSha256": "0e5414eed39ef6997c21f37e555b7c4da2bd61b5bac0143b9e37ecbc33e5ef1d",
+    "exitCode": 0
+   },
+   {
+    "n": 18,
+    "name": "10. the P-369 node-count probe (five screens, 1180px + 390px; Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs scripts/probe-node-counts.mjs",
+    "blockSha256": "9f93223842b2f2962cc29c2ce9cad4fe7fde357f116c378c0525276c6819c0ee",
+    "exitCode": 0
+   },
+   {
+    "n": 19,
+    "name": "11. the reduced-motion screenshot pairs (normal vs reduced, both modes; Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs scripts/probe-motion-shots.mjs",
+    "blockSha256": "7dd7af97fdf982947635960f60b4505c71abacef29b8ed9e0edeaea83097d054",
+    "exitCode": 0
+   },
+   {
+    "n": 20,
+    "name": "12. the receipt falsifiers F0–F14 (every law must DIE — zero tautologies, zero could-not-run; F11/F12 the cakepanz-8 A1 falsifiers; S15: F13 the stale stamp re-planted → N36 must DIE, F14 the download path re-planted → N37 must DIE)",
+    "command": "node scripts/receipt-falsifier.mjs",
+    "blockSha256": "df84491a480adeb95dbc90649c980b81c307e5c58aa3364f0cc95ccf2ceaac03",
+    "exitCode": 0
+   },
+   {
+    "n": 21,
+    "name": "13. the shell falsifiers FA/FB/FC/FD/FE/FF (the render laws must die too; S15: FD the L-ERR clear-half reverted → S32 must DIE, FE the stale hardcoded stamp re-planted → S34 must DIE, FF a hardcoded brag URL planted → S35 must DIE; every child log filed under deliveries/receipts/partH-s15/)",
+    "command": "node scripts/shell-falsifier.mjs",
+    "blockSha256": "93367a14336e5575160128fd4ce0590121690f164dcf4ccc9dc3e98b7157d276",
+    "exitCode": 0
+   },
+   {
+    "n": 22,
+    "name": "13a2. node scripts/anchor-check.mjs (S15: every falsifier anchor present at the CURRENT bytes — the fifth-PARTIAL class, 13b dying on TARGET MOVED after seven clean DIEDs, is caught here in one second)",
+    "command": "node scripts/anchor-check.mjs",
+    "blockSha256": "a2bcc726b303464055a12687838951f280ad07c29a196e0064d9d3c726921418",
+    "exitCode": 0
+   },
+   {
+    "n": 23,
+    "name": "13b. the uniform-board falsifier (cakepanz-12 + S15: the D-2 STALE-SERVER GUARD carried in — served-hash asserted per case; F0-board clean baseline + F0-shell baseline (the S15 bytes), then F15-board the completing-pick handoff deleted → L8 must DIE, F17 the START order reverted (re-anchored to the dispatchAsync bytes) → L10 must DIE, F18 the unconditional Complete h1 + live CTA re-planted → L11 must DIE, F19 the simple branch planted → L12 must DIE, F20 the suggestion wiring killed → L13 must DIE (the walk FAILS LOUD, never crashes), F21 the roster print deleted → L14 must DIE, F22 the cascade deleted → L15 must DIE, F23-w14 the naive link guard → W14 must DIE, F24 the primary re-derived from rendered text → L24 must DIE, F25 the autosave drops suggestIds → L25 must DIE, F26 the pulse removed (re-anchored to .cp-draftbtn) → L23 must DIE; S15: F27 the badge on every row → L26 must DIE, F28 the sheen on every button → L27 must DIE, F29 cp-quick + the ring class re-planted → L28 must DIE, F30 setSort keeps the restored suggestIds → L30 must DIE, F31 the sync toast lie re-planted (the toast set before the dispatch resolves) → L31 must DIE; every child log filed under deliveries/receipts/partH-s15/; staged builds, PID ports)",
+    "command": "node --import ./scripts/node-port-register.mjs scripts/falsify-board.mjs",
+    "blockSha256": "6df3a89afa6fa8403ca27e93fdd360d7d5a9fdff429b2600c153096fb4356345",
+    "exitCode": 0
+   },
+   {
+    "n": 24,
+    "name": "13c. the P-317 slot falsifier (F-S1: the START dispatch drops pickSlot → B1+B3 must DIE)",
+    "command": "node scripts/falsify-slot.mjs",
+    "blockSha256": "4a819a1151b8b5f5565fa21167072320b3393435d82dad0ed1c719c62cd6efd6",
+    "exitCode": 0
+   },
+   {
+    "n": 25,
+    "name": "13d. tools/shell-status.mjs (SHELL-STATUS.md is MEASURED, never hand-written — the T6 anti-rot tool; written BEFORE the manifest so the gates hash the fresh file)",
+    "command": "node --import ./scripts/node-port-register.mjs tools/shell-status.mjs",
+    "blockSha256": "59d264ac1ce43dafec07b5916c2f94aa6f58b9a15f98b73fe9c75b0c5ba28692",
+    "exitCode": 0
+   },
+   {
+    "n": 26,
+    "name": "14. node scripts/regen-manifest.mjs (dist/ covered — the D4 fix)",
+    "command": "node scripts/regen-manifest.mjs",
+    "blockSha256": "3f1dad8f89f3d8146ee016a1de50eca708be3392b44f2f4b537350b6de710bdc",
+    "exitCode": 0
+   },
+   {
+    "n": 27,
+    "name": "15. node scripts/gate-manifest.mjs (PASS: dist/ hashed + boot target asserted)",
+    "command": "node scripts/gate-manifest.mjs",
+    "blockSha256": "bdf5148c99d886e7e667c13378f239c678505eca104178b713ca747efbd4a61b",
+    "exitCode": 1
+   }
+  ],
+  "stoppedAt": "15. node scripts/gate-manifest.mjs (PASS: dist/ hashed + boot target asserted)",
+  "failedStep": "15. node scripts/gate-manifest.mjs (PASS: dist/ hashed + boot target asserted)",
+  "failedExit": 1,
+  "terminalMarker": "ACCEPTANCE RUN PARTIAL — stopped after step 26",
+  "log_sha256": "0ed39250c5338b65e0c799510a301a022b093c8ea5e8ad2343a48a68ccdb6174",
+  "tree_sha_end": "61e921588d7ddebdf4991d139bf7d58742e9188791838d942c1567108420d993",
+  "dist_sha": "c07d1c29ea5d07fdf7ff4956b9fa6d7a25298bafa98b325e9f385731fcc6624a",
+  "finished": "2026-12-31T00:33:16Z",
+  "per_step_exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "resumed": true,
+  "resumeCount": 2
+ },
+ {
+  "started": "2026-12-31T00:33:32Z",
+  "command": "bash scripts/acceptance-run.sh",
+  "mode": "fresh",
+  "complete": false,
+  "tree_sha_start": "61e921588d7ddebdf4991d139bf7d58742e9188791838d942c1567108420d993",
+  "steps": [
+   {
+    "n": 1,
+    "name": "1. npm ci (clean lock — no --legacy-peer-deps)",
+    "command": "npm ci",
+    "blockSha256": "ebfa2f487d9be9079501e77371286b125dbb256a3f1311680aa1548e10c50b3c",
+    "exitCode": 0
+   },
+   {
+    "n": 2,
+    "name": "2. npm run test:engine (the pin's own suite — expect 430/430 at pin 408410477, exit 0)",
+    "command": "npm run test:engine",
+    "blockSha256": "9393d66e3d7b9691e2fcb075f34075461272b1816d0df4e1e03e25914e035027",
+    "exitCode": 0
+   },
+   {
+    "n": 3,
+    "name": "2b. npm run precompile (the Part-D generated copy src/engine-node — the node suites' freshness gate regenerates it too, this makes the step explicit)",
+    "command": "npm run precompile",
+    "blockSha256": "18b771c014fe755e0d4a9e67e681d394a8694bd4f8c471014ede300e53c765c2",
+    "exitCode": 0
+   },
+   {
+    "n": 4,
+    "name": "3. the node battery via the Part-D register (expect 37/37: the 33 c12 laws + N34 the seam golden + N35 the b36 anchor (S13) + N36 the truthful engine stamp (S15 §4.4) + N37 the brag-share text law (S15 §4.8); runs on Node 24 AND 26) — A2: stdout tees into deliveries/receipts/node-battery.log so the FILED receipt is this live run",
+    "command": "bash -c set -o pipefail; npm run battery:node 2>&1 | tee deliveries/receipts/node-battery.log",
+    "blockSha256": "0058924f1ac50b830a3ed2223c9f1757dd30bf510e913854362118e19a8d10c7",
+    "exitCode": 0
+   },
+   {
+    "n": 5,
+    "name": "3b. the contrast guardrail (T6/W5 — the 32 team inks × 2 modes + the token audit; the six KNOWN holes stay named, a NEW hole FAILS)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/contrast.battery.mjs",
+    "blockSha256": "553c78274b7f88fbf6c651173d53bfb8a8187a09721ee4c6feb17360b67f68bc",
+    "exitCode": 0
+   },
+   {
+    "n": 6,
+    "name": "3c. npm run battery:waveb (the Wave B node-side laws — item 5, HY4 N5: one law per theme, the honest banner '# WAVE B · N pass · 0 fail' printed by the battery from its own outcomes; stdout tees into deliveries/receipts/waveb-battery.log so the claims banner reads the LIVE run — at the delivered bytes this battery never RAN, killed by an 'as const' SyntaxError)",
+    "command": "bash -c set -o pipefail; npm run battery:waveb 2>&1 | tee deliveries/receipts/waveb-battery.log",
+    "blockSha256": "204290fe46734219ef6f5c38a19c86b4fe7f38ecbc0d80fc21456c162f3e46b4",
+    "exitCode": 0
+   },
+   {
+    "n": 7,
+    "name": "3d. node scripts/gate-battery-syntax.mjs (item 5: node --check on EVERY batteries/*.mjs + zero TypeScript tokens in .mjs — the SyntaxError class that silenced Wave B is extinct)",
+    "command": "node scripts/gate-battery-syntax.mjs",
+    "blockSha256": "95a0f37aa0d72e851bf620f1d0e8ba69968083dc151daf883aa31a159047ca73",
+    "exitCode": 0
+   },
+   {
+    "n": 8,
+    "name": "4. npm run build (green; dist/assets ships)",
+    "command": "npm run build",
+    "blockSha256": "dd56e7637bfcdad50183006d127a7561fbe4014dd90026536acd3ce4c6e55877",
+    "exitCode": 0
+   },
+   {
+    "n": 9,
+    "name": "5. npm run distfile (single-file dist/single.html)",
+    "command": "npm run distfile",
+    "blockSha256": "72c7f8ffe163f3c36d2435bdde8607c3b601fe1fcea3a497b0e4c7d8361dffd9",
+    "exitCode": 0
+   },
+   {
+    "n": 10,
+    "name": "6. vite preview serves dist/ (the D3 + D-2 guards as ONE steppable command: HTTP 200 + the served js asset must equal the on-disk dist asset — a zombie preview once served a stale build and poisoned a receipt; the server stays up for the browser batteries)",
+    "command": "bash scripts/preview-serve.sh 4179",
+    "blockSha256": "2d094e5def471cd0e098f745b43806dd0224f417ae9cf78d3a1dd6f80b9b8490",
+    "exitCode": 0
+   },
+   {
+    "n": 11,
+    "name": "7. npm run battery (the slice battery — expect 29/0/10/3: 26 carried + 3 Slice-3 laws)",
+    "command": "npm run battery",
+    "blockSha256": "36eef63390f4ad60b3ba508fa06198b6a798205954483b25b05f7d9eac1b47cd",
+    "exitCode": 0
+   },
+   {
+    "n": 12,
+    "name": "8. the shell battery S1a–S31 + L12 + S32/S33/S34/S35 (one uninterrupted run, exit 0 — 53/0: the A2 split, the boot path MANDATORY when an autosave exists, S31 the manual path, L12 the uniform-board law (cakepanz-9); S15: +S32 law L-ERR both halves (the dispatchAsync contract), +S33 the glass panel law (w89 :625), +S34 the envelope stamp law (the engineVersion the save carries equals the running engineVersion(), §4.4), +S35 the brag-surface law (P-209: no download, the link only from the build-time constant, hidden while unset); 53 = 51 + the stamp law + the brag law; Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/shell.battery.mjs",
+    "blockSha256": "92d1f5faa3346816bed60f610e9b75d588074f11ba4dc11e96845aef0868564a",
+    "exitCode": 0
+   },
+   {
+    "n": 13,
+    "name": "8b. the uniform-board battery (cakepanz-9 + T2 + cakepanz-12 + S13 + S15 — expect 24/0: L16 EVERY row carries ONE visible Draft button (.cp-draftbtn) naming the slot, one click lands one pick (the S15 one-button design, cp-quick retired) + L17 undo/expand/keyboard + L18 the double-click guard, L19 the staged-banner disarm, L20 the value cells announce their values, L21 the keyboard path to the gone% method (cakepanz-12), L22 the staged-Confirm double-click guard (S13); carried: L13 the top-three treatment, L8 the last pick lands on Complete (re-quoted), L14 the Complete roster print, L15 the wall-slip reveal, L10 the new draft after a done draft, L11 the partial Complete screen; S15: L23 the CORRECTED w89 glow (EVERY button pulses, the three opt out to the sheen, reduced-motion kills both), L26 the TOP badge exactly on the three, L27 the sheen exactly on the three, L28 zero cp-quick / zero ring class / the why copy exactly on the three, L30 sort-after-restore (the pickle F4 law), L31 the toast-truth law (the one-click toast rides a LANDED pick — a refused pick shows only the error line, the 0305 finding); Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/board.battery.mjs",
+    "blockSha256": "ae350af398e130786e6649bc35c06918a140f9948364a01a3beaf5e4223f2b5a",
+    "exitCode": 0
+   },
+   {
+    "n": 14,
+    "name": "8c. the P-317 slot battery (T1 + S4 — expect 28/0: the draft-position selector end-to-end, node + browser laws, the independent order oracle)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/slot.battery.mjs",
+    "blockSha256": "d6c26f44e31eceb227433f2a229e6c6adb029fc0741370c624b705378b09fe1a",
+    "exitCode": 0
+   },
+   {
+    "n": 15,
+    "name": "8d. the seeded visual battery (T5/T3 — expect 18/0 at named seeds a3f2,k1x9: the top-three laws (the ring retired, S15 — every selector rides .cp-top3 .cp-draftbtn), the 390 walk, the identical-boards replay, the seed code, W12 the restored-draft URL law, W13 the new-seed affordance law, W14 the link-beats-autosave law (S14/P0))",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/visual.battery.mjs",
+    "blockSha256": "51f25f614d023adc5fc03fe738ca8d8215b908d88f67f6a657135be5668cdd31",
+    "exitCode": 0
+   },
+   {
+    "n": 16,
+    "name": "8e. the S15 sync shell battery (C: 13 laws — the Architect's REAL createSync over an in-memory transport: every chip state reachable, flush/onVisible/onOnline, held slots, account choice, the slot hooks, the host-without-server path)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/sync-shell.battery.mjs",
+    "blockSha256": "3a724065b35f21c3ade695022e058650fa905056b54a5b4a440ffd41c53d5a28",
+    "exitCode": 0
+   },
+   {
+    "n": 17,
+    "name": "8f. the S15 boot loader probe (B: 17 laws — http with/without ?dev=1, a no-asset host, file:// gate + upload + reload, a corrupt stored CSV, publishability: zero player data in dist; CP_PORT=4179 — the step-6 server serves this tree, no rebuild mid-run)",
+    "command": "env CP_PORT=4179 node scripts/probe-boot-loader.mjs",
+    "blockSha256": "0e5414eed39ef6997c21f37e555b7c4da2bd61b5bac0143b9e37ecbc33e5ef1d",
+    "exitCode": 0
+   },
+   {
+    "n": 18,
+    "name": "10. the P-369 node-count probe (five screens, 1180px + 390px; Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs scripts/probe-node-counts.mjs",
+    "blockSha256": "6519f4e8283f1c02c4eecad518182bc1ab08a85acceb67c58d4e6f9d5118e656",
+    "exitCode": 0
+   },
+   {
+    "n": 19,
+    "name": "11. the reduced-motion screenshot pairs (normal vs reduced, both modes; Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs scripts/probe-motion-shots.mjs",
+    "blockSha256": "b121b279ce811d896ea2603eb409adf93bb3448dd56ec965ebf6f60bb41551bf",
+    "exitCode": 0
+   },
+   {
+    "n": 20,
+    "name": "12. the receipt falsifiers F0–F14 (every law must DIE — zero tautologies, zero could-not-run; F11/F12 the cakepanz-8 A1 falsifiers; S15: F13 the stale stamp re-planted → N36 must DIE, F14 the download path re-planted → N37 must DIE)",
+    "command": "node scripts/receipt-falsifier.mjs",
+    "blockSha256": "439e9c1ea315a66d86904a4f21f32222f523f5c3f356084c21bf54f6fa7e82ec",
+    "exitCode": 0
+   },
+   {
+    "n": 21,
+    "name": "13. the shell falsifiers FA/FB/FC/FD/FE/FF (the render laws must die too; S15: FD the L-ERR clear-half reverted → S32 must DIE, FE the stale hardcoded stamp re-planted → S34 must DIE, FF a hardcoded brag URL planted → S35 must DIE; every child log filed under deliveries/receipts/partH-s15/)",
+    "command": "node scripts/shell-falsifier.mjs",
+    "blockSha256": "d303b7f01ecb314edff0449e46c80838d966e0228020f4f978137932041593f7",
+    "exitCode": 0
+   },
+   {
+    "n": 22,
+    "name": "13a2. node scripts/anchor-check.mjs (S15: every falsifier anchor present at the CURRENT bytes — the fifth-PARTIAL class, 13b dying on TARGET MOVED after seven clean DIEDs, is caught here in one second)",
+    "command": "node scripts/anchor-check.mjs",
+    "blockSha256": "a2bcc726b303464055a12687838951f280ad07c29a196e0064d9d3c726921418",
+    "exitCode": 0
+   },
+   {
+    "n": 23,
+    "name": "13b. the uniform-board falsifier (cakepanz-12 + S15: the D-2 STALE-SERVER GUARD carried in — served-hash asserted per case; F0-board clean baseline + F0-shell baseline (the S15 bytes), then F15-board the completing-pick handoff deleted → L8 must DIE, F17 the START order reverted (re-anchored to the dispatchAsync bytes) → L10 must DIE, F18 the unconditional Complete h1 + live CTA re-planted → L11 must DIE, F19 the simple branch planted → L12 must DIE, F20 the suggestion wiring killed → L13 must DIE (the walk FAILS LOUD, never crashes), F21 the roster print deleted → L14 must DIE, F22 the cascade deleted → L15 must DIE, F23-w14 the naive link guard → W14 must DIE, F24 the primary re-derived from rendered text → L24 must DIE, F25 the autosave drops suggestIds → L25 must DIE, F26 the pulse removed (re-anchored to .cp-draftbtn) → L23 must DIE; S15: F27 the badge on every row → L26 must DIE, F28 the sheen on every button → L27 must DIE, F29 cp-quick + the ring class re-planted → L28 must DIE, F30 setSort keeps the restored suggestIds → L30 must DIE, F31 the sync toast lie re-planted (the toast set before the dispatch resolves) → L31 must DIE; every child log filed under deliveries/receipts/partH-s15/; staged builds, PID ports)",
+    "command": "node --import ./scripts/node-port-register.mjs scripts/falsify-board.mjs",
+    "blockSha256": "6df3a89afa6fa8403ca27e93fdd360d7d5a9fdff429b2600c153096fb4356345",
+    "exitCode": 0
+   },
+   {
+    "n": 24,
+    "name": "13c. the P-317 slot falsifier (F-S1: the START dispatch drops pickSlot → B1+B3 must DIE)",
+    "command": "node scripts/falsify-slot.mjs",
+    "blockSha256": "a591eeee4c8630de092880068a93615c4d6e4261fd4c5179ee4f1ff84b713f32",
+    "exitCode": 0
+   },
+   {
+    "n": 25,
+    "name": "13d. tools/shell-status.mjs (SHELL-STATUS.md is MEASURED, never hand-written — the T6 anti-rot tool; written BEFORE the manifest so the gates hash the fresh file)",
+    "command": "node --import ./scripts/node-port-register.mjs tools/shell-status.mjs",
+    "blockSha256": "82602269da81f528280e3b2bc10b9cffd32ab7f632426ca2f72510c45dd81e68",
+    "exitCode": 0
+   },
+   {
+    "n": 26,
+    "name": "14. node scripts/regen-manifest.mjs (dist/ covered — the D4 fix)",
+    "command": "node scripts/regen-manifest.mjs",
+    "blockSha256": "f298d2b7d1364de70d4145d4f656dee333997c893b68798358ed387a453a5f60",
+    "exitCode": 0
+   },
+   {
+    "n": 27,
+    "name": "15. node scripts/gate-manifest.mjs (PASS: dist/ hashed + boot target asserted)",
+    "command": "node scripts/gate-manifest.mjs",
+    "blockSha256": "bdf5148c99d886e7e667c13378f239c678505eca104178b713ca747efbd4a61b",
+    "exitCode": 1
+   }
+  ],
+  "stoppedAt": "15. node scripts/gate-manifest.mjs (PASS: dist/ hashed + boot target asserted)",
+  "failedStep": "15. node scripts/gate-manifest.mjs (PASS: dist/ hashed + boot target asserted)",
+  "failedExit": 1,
+  "terminalMarker": "ACCEPTANCE RUN PARTIAL — stopped after step 26",
+  "log_sha256": "0f8327da22f7c08e5cbc891ed2b8a5af2b6286e39be9cd96e25eab27986e25d8",
+  "tree_sha_end": "19a7f2d545be069509825329b62a58ad4483eec841b51f202ead7285efc2232c",
+  "dist_sha": "c07d1c29ea5d07fdf7ff4956b9fa6d7a25298bafa98b325e9f385731fcc6624a",
+  "finished": "2026-12-31T01:28:34Z",
+  "per_step_exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ {
+  "started": "2026-12-31T01:30:26Z",
+  "command": "bash scripts/acceptance-run.sh",
+  "mode": "fresh",
+  "complete": true,
+  "tree_sha_start": "5c7774768f1014ecfa03c4a6feeec5ec83f8aef59b1e78c6699e519cbfe64307",
+  "steps": [
+   {
+    "n": 1,
+    "name": "1. npm ci (clean lock — no --legacy-peer-deps)",
+    "command": "npm ci",
+    "blockSha256": "4e7c90188c266993b4b59a80225cfd0568fe1b77a25b1140870417f8e24f5e51",
+    "exitCode": 0
+   },
+   {
+    "n": 2,
+    "name": "2. npm run test:engine (the pin's own suite — expect 430/430 at pin 408410477, exit 0)",
+    "command": "npm run test:engine",
+    "blockSha256": "c34b14d4f2a30ca9f276b62d044920fe836a5b68c6a47b66a2305c45f79f0358",
+    "exitCode": 0
+   },
+   {
+    "n": 3,
+    "name": "2b. npm run precompile (the Part-D generated copy src/engine-node — the node suites' freshness gate regenerates it too, this makes the step explicit)",
+    "command": "npm run precompile",
+    "blockSha256": "18b771c014fe755e0d4a9e67e681d394a8694bd4f8c471014ede300e53c765c2",
+    "exitCode": 0
+   },
+   {
+    "n": 4,
+    "name": "3. the node battery via the Part-D register (expect 37/37: the 33 c12 laws + N34 the seam golden + N35 the b36 anchor (S13) + N36 the truthful engine stamp (S15 §4.4) + N37 the brag-share text law (S15 §4.8); runs on Node 24 AND 26) — A2: stdout tees into deliveries/receipts/node-battery.log so the FILED receipt is this live run",
+    "command": "bash -c set -o pipefail; npm run battery:node 2>&1 | tee deliveries/receipts/node-battery.log",
+    "blockSha256": "fb15f03a4a7e1c7e249fd18549d961917fcf070c6375bce7cbe8fb948ac53d79",
+    "exitCode": 0
+   },
+   {
+    "n": 5,
+    "name": "3b. the contrast guardrail (T6/W5 — the 32 team inks × 2 modes + the token audit; the six KNOWN holes stay named, a NEW hole FAILS)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/contrast.battery.mjs",
+    "blockSha256": "553c78274b7f88fbf6c651173d53bfb8a8187a09721ee4c6feb17360b67f68bc",
+    "exitCode": 0
+   },
+   {
+    "n": 6,
+    "name": "3c. npm run battery:waveb (the Wave B node-side laws — item 5, HY4 N5: one law per theme, the honest banner '# WAVE B · N pass · 0 fail' printed by the battery from its own outcomes; stdout tees into deliveries/receipts/waveb-battery.log so the claims banner reads the LIVE run — at the delivered bytes this battery never RAN, killed by an 'as const' SyntaxError)",
+    "command": "bash -c set -o pipefail; npm run battery:waveb 2>&1 | tee deliveries/receipts/waveb-battery.log",
+    "blockSha256": "204290fe46734219ef6f5c38a19c86b4fe7f38ecbc0d80fc21456c162f3e46b4",
+    "exitCode": 0
+   },
+   {
+    "n": 7,
+    "name": "3d. node scripts/gate-battery-syntax.mjs (item 5: node --check on EVERY batteries/*.mjs + zero TypeScript tokens in .mjs — the SyntaxError class that silenced Wave B is extinct)",
+    "command": "node scripts/gate-battery-syntax.mjs",
+    "blockSha256": "95a0f37aa0d72e851bf620f1d0e8ba69968083dc151daf883aa31a159047ca73",
+    "exitCode": 0
+   },
+   {
+    "n": 8,
+    "name": "4. npm run build (green; dist/assets ships)",
+    "command": "npm run build",
+    "blockSha256": "f2594114b04006356b47be230769dcd369e07892ecdd8ad705c0e37252192af7",
+    "exitCode": 0
+   },
+   {
+    "n": 9,
+    "name": "5. npm run distfile (single-file dist/single.html)",
+    "command": "npm run distfile",
+    "blockSha256": "ea7b81df3b6c3d4114b6e923f471d37a11fa1a258cdfa4802f9167a57108d844",
+    "exitCode": 0
+   },
+   {
+    "n": 10,
+    "name": "6. vite preview serves dist/ (the D3 + D-2 guards as ONE steppable command: HTTP 200 + the served js asset must equal the on-disk dist asset — a zombie preview once served a stale build and poisoned a receipt; the server stays up for the browser batteries)",
+    "command": "bash scripts/preview-serve.sh 4179",
+    "blockSha256": "5abcdfc53bc19341ddf082b1d53a5d1c6458361075023e0e31a41193de04ad93",
+    "exitCode": 0
+   },
+   {
+    "n": 11,
+    "name": "7. npm run battery (the slice battery — expect 29/0/10/3: 26 carried + 3 Slice-3 laws)",
+    "command": "npm run battery",
+    "blockSha256": "03b0646bf9bdbd9b85e721bd82b33a8aab7dafbe86c9f2bd9436f4d8b209fc7a",
+    "exitCode": 0
+   },
+   {
+    "n": 12,
+    "name": "8. the shell battery S1a–S31 + L12 + S32/S33/S34/S35 (one uninterrupted run, exit 0 — 53/0: the A2 split, the boot path MANDATORY when an autosave exists, S31 the manual path, L12 the uniform-board law (cakepanz-9); S15: +S32 law L-ERR both halves (the dispatchAsync contract), +S33 the glass panel law (w89 :625), +S34 the envelope stamp law (the engineVersion the save carries equals the running engineVersion(), §4.4), +S35 the brag-surface law (P-209: no download, the link only from the build-time constant, hidden while unset); 53 = 51 + the stamp law + the brag law; Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/shell.battery.mjs",
+    "blockSha256": "92d1f5faa3346816bed60f610e9b75d588074f11ba4dc11e96845aef0868564a",
+    "exitCode": 0
+   },
+   {
+    "n": 13,
+    "name": "8b. the uniform-board battery (cakepanz-9 + T2 + cakepanz-12 + S13 + S15 — expect 24/0: L16 EVERY row carries ONE visible Draft button (.cp-draftbtn) naming the slot, one click lands one pick (the S15 one-button design, cp-quick retired) + L17 undo/expand/keyboard + L18 the double-click guard, L19 the staged-banner disarm, L20 the value cells announce their values, L21 the keyboard path to the gone% method (cakepanz-12), L22 the staged-Confirm double-click guard (S13); carried: L13 the top-three treatment, L8 the last pick lands on Complete (re-quoted), L14 the Complete roster print, L15 the wall-slip reveal, L10 the new draft after a done draft, L11 the partial Complete screen; S15: L23 the CORRECTED w89 glow (EVERY button pulses, the three opt out to the sheen, reduced-motion kills both), L26 the TOP badge exactly on the three, L27 the sheen exactly on the three, L28 zero cp-quick / zero ring class / the why copy exactly on the three, L30 sort-after-restore (the pickle F4 law), L31 the toast-truth law (the one-click toast rides a LANDED pick — a refused pick shows only the error line, the 0305 finding); Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/board.battery.mjs",
+    "blockSha256": "11fddc92f439f83084c02d2e8edd1c539be1c33a681b34f1a8eb8b19daf655c3",
+    "exitCode": 0
+   },
+   {
+    "n": 14,
+    "name": "8c. the P-317 slot battery (T1 + S4 — expect 28/0: the draft-position selector end-to-end, node + browser laws, the independent order oracle)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/slot.battery.mjs",
+    "blockSha256": "d6c26f44e31eceb227433f2a229e6c6adb029fc0741370c624b705378b09fe1a",
+    "exitCode": 0
+   },
+   {
+    "n": 15,
+    "name": "8d. the seeded visual battery (T5/T3 — expect 18/0 at named seeds a3f2,k1x9: the top-three laws (the ring retired, S15 — every selector rides .cp-top3 .cp-draftbtn), the 390 walk, the identical-boards replay, the seed code, W12 the restored-draft URL law, W13 the new-seed affordance law, W14 the link-beats-autosave law (S14/P0))",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/visual.battery.mjs",
+    "blockSha256": "3d731bea9d71cb183577adf0e32f60902594def8ddc66cbc7f59e411251a67e3",
+    "exitCode": 0
+   },
+   {
+    "n": 16,
+    "name": "8e. the S15 sync shell battery (C: 13 laws — the Architect's REAL createSync over an in-memory transport: every chip state reachable, flush/onVisible/onOnline, held slots, account choice, the slot hooks, the host-without-server path)",
+    "command": "node --import ./scripts/node-port-register.mjs batteries/sync-shell.battery.mjs",
+    "blockSha256": "f2d0302f3cfe7992b8a5844664d7a84d5c417b9e8191a33aa227daa213ccb98a",
+    "exitCode": 0
+   },
+   {
+    "n": 17,
+    "name": "8f. the S15 boot loader probe (B: 17 laws — http with/without ?dev=1, a no-asset host, file:// gate + upload + reload, a corrupt stored CSV, publishability: zero player data in dist; CP_PORT=4179 — the step-6 server serves this tree, no rebuild mid-run)",
+    "command": "env CP_PORT=4179 node scripts/probe-boot-loader.mjs",
+    "blockSha256": "0e5414eed39ef6997c21f37e555b7c4da2bd61b5bac0143b9e37ecbc33e5ef1d",
+    "exitCode": 0
+   },
+   {
+    "n": 18,
+    "name": "10. the P-369 node-count probe (five screens, 1180px + 390px; Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs scripts/probe-node-counts.mjs",
+    "blockSha256": "77f02e89fd64ba42a238547354043793bfd620af8fc67320c217150824950124",
+    "exitCode": 0
+   },
+   {
+    "n": 19,
+    "name": "11. the reduced-motion screenshot pairs (normal vs reduced, both modes; Part-D register)",
+    "command": "node --import ./scripts/node-port-register.mjs scripts/probe-motion-shots.mjs",
+    "blockSha256": "22cc5730ff2a88445a2ebd828a9642b41f3759f8d566f07d2fb72403a75e5dd6",
+    "exitCode": 0
+   },
+   {
+    "n": 20,
+    "name": "12. the receipt falsifiers F0–F14 (every law must DIE — zero tautologies, zero could-not-run; F11/F12 the cakepanz-8 A1 falsifiers; S15: F13 the stale stamp re-planted → N36 must DIE, F14 the download path re-planted → N37 must DIE)",
+    "command": "node scripts/receipt-falsifier.mjs",
+    "blockSha256": "739912d86e717b85377ddc9dffbfdc2b485d9f5b656b06e0d2df40ab0c3c52e8",
+    "exitCode": 0
+   },
+   {
+    "n": 21,
+    "name": "13. the shell falsifiers FA/FB/FC/FD/FE/FF (the render laws must die too; S15: FD the L-ERR clear-half reverted → S32 must DIE, FE the stale hardcoded stamp re-planted → S34 must DIE, FF a hardcoded brag URL planted → S35 must DIE; every child log filed under deliveries/receipts/partH-s15/)",
+    "command": "node scripts/shell-falsifier.mjs",
+    "blockSha256": "bcab2681eb813ad282a527ac2400b136466f0ac55971f58b5c81be93fd496b5a",
+    "exitCode": 0
+   },
+   {
+    "n": 22,
+    "name": "13a2. node scripts/anchor-check.mjs (S15: every falsifier anchor present at the CURRENT bytes — the fifth-PARTIAL class, 13b dying on TARGET MOVED after seven clean DIEDs, is caught here in one second)",
+    "command": "node scripts/anchor-check.mjs",
+    "blockSha256": "a2bcc726b303464055a12687838951f280ad07c29a196e0064d9d3c726921418",
+    "exitCode": 0
+   },
+   {
+    "n": 23,
+    "name": "13b. the uniform-board falsifier (cakepanz-12 + S15: the D-2 STALE-SERVER GUARD carried in — served-hash asserted per case; F0-board clean baseline + F0-shell baseline (the S15 bytes), then F15-board the completing-pick handoff deleted → L8 must DIE, F17 the START order reverted (re-anchored to the dispatchAsync bytes) → L10 must DIE, F18 the unconditional Complete h1 + live CTA re-planted → L11 must DIE, F19 the simple branch planted → L12 must DIE, F20 the suggestion wiring killed → L13 must DIE (the walk FAILS LOUD, never crashes), F21 the roster print deleted → L14 must DIE, F22 the cascade deleted → L15 must DIE, F23-w14 the naive link guard → W14 must DIE, F24 the primary re-derived from rendered text → L24 must DIE, F25 the autosave drops suggestIds → L25 must DIE, F26 the pulse removed (re-anchored to .cp-draftbtn) → L23 must DIE; S15: F27 the badge on every row → L26 must DIE, F28 the sheen on every button → L27 must DIE, F29 cp-quick + the ring class re-planted → L28 must DIE, F30 setSort keeps the restored suggestIds → L30 must DIE, F31 the sync toast lie re-planted (the toast set before the dispatch resolves) → L31 must DIE; every child log filed under deliveries/receipts/partH-s15/; staged builds, PID ports)",
+    "command": "node --import ./scripts/node-port-register.mjs scripts/falsify-board.mjs",
+    "blockSha256": "6df3a89afa6fa8403ca27e93fdd360d7d5a9fdff429b2600c153096fb4356345",
+    "exitCode": 0
+   },
+   {
+    "n": 24,
+    "name": "13c. the P-317 slot falsifier (F-S1: the START dispatch drops pickSlot → B1+B3 must DIE)",
+    "command": "node scripts/falsify-slot.mjs",
+    "blockSha256": "8ceed9d4b3f2553c117c7da03e16f06b24cb0e813e9c44be41dbda51cb7be380",
+    "exitCode": 0
+   },
+   {
+    "n": 25,
+    "name": "13d. tools/shell-status.mjs (SHELL-STATUS.md is MEASURED, never hand-written — the T6 anti-rot tool; written BEFORE the manifest so the gates hash the fresh file)",
+    "command": "node --import ./scripts/node-port-register.mjs tools/shell-status.mjs",
+    "blockSha256": "da55877c5ca37bf4e3fcddd90c5a39e3c3af8b6e1f33184cca46cc1b05bd8c66",
+    "exitCode": 0
+   },
+   {
+    "n": 26,
+    "name": "14. node scripts/regen-manifest.mjs until the self-referential seal converges (≤4 passes; gate-manifest must PASS — the D4 fix, S15 loop)",
+    "command": "bash -c for i in 1 2 3 4; do node scripts/regen-manifest.mjs | tail -1; if node scripts/gate-manifest.mjs >/dev/null 2>&1; then echo \"seal converged on pass $i\"; exit 0; fi; done; echo \"seal did NOT converge in 4 passes\"; exit 1",
+    "blockSha256": "22399f23e024a03d6dd07e1f80b56ce5ce0326c7e9ebbfe1de81febe20bac3bf",
+    "exitCode": 0
+   },
+   {
+    "n": 27,
+    "name": "15. node scripts/gate-manifest.mjs (PASS: dist/ hashed + boot target asserted)",
+    "command": "node scripts/gate-manifest.mjs",
+    "blockSha256": "05550a372f70f52c9e0c547ea5ae4000227b27509cfac344dfa5e54a6955ecf8",
+    "exitCode": 0
+   },
+   {
+    "n": 28,
+    "name": "16. node scripts/gate-numerals.mjs — CLEAN (1st pass; CP_PIN=408410477 — the shipped tree's pin)",
+    "command": "env CP_PIN=408410477 node scripts/gate-numerals.mjs",
+    "blockSha256": "ca90b0f50c22bb1c89416e8732800b90a49c6fc5b30517af3f3d5a917bea6481",
+    "exitCode": 0
+   },
+   {
+    "n": 29,
+    "name": "17. node scripts/gate-numerals.mjs — CLEAN (2nd pass)",
+    "command": "env CP_PIN=408410477 node scripts/gate-numerals.mjs",
+    "blockSha256": "1c94cb0e1311393568238ff0aabdc63080a69005c3d9f89a2796664f42d9f8f4",
+    "exitCode": 0
+   },
+   {
+    "n": 30,
+    "name": "17b. node tools/verify-package.mjs . (S15 §4.1: the D1 digest defect CLOSED — both widths parse by length; the converse check holds: the tree carries no unlisted file)",
+    "command": "node tools/verify-package.mjs .",
+    "blockSha256": "ed3b371ce691377f963b3fafb120548581483ea7bf99824d861e4632edfe1c66",
+    "exitCode": 0
+   },
+   {
+    "n": 31,
+    "name": "17c. node scripts/check-claims.mjs --phase packaging (the T2 claims protocol — 2026-11-24, the orcads F2 fix: the claim list is machine-checkable in claims.json, matched against the formats the tools ACTUALLY print; a RED is a failing line, never a paragraph the author can overrule)",
+    "command": "node scripts/check-claims.mjs --phase packaging",
+    "blockSha256": "a99f0e115d8ceca362ac8071583ebad6badf889f7bd1764f12a73884e6ebe4bc",
+    "exitCode": 0
+   }
+  ],
+  "terminalMarker": "ACCEPTANCE RUN COMPLETE — every step exit 0",
+  "log_sha256": "82df989b47fd391f41dd3fe033a6d8a3871cea198136a1446f21b7877d0d3ca6",
+  "tree_sha_end": "42a485269d82bd9db959c794ba587a25815571dfe7e78682fbd83bc05aab14dc",
+  "dist_sha": "c07d1c29ea5d07fdf7ff4956b9fa6d7a25298bafa98b325e9f385731fcc6624a",
+  "finished": "2026-12-31T02:25:33Z",
+  "per_step_exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+]

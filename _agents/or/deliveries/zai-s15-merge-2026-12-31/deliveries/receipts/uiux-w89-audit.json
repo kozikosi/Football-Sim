@@ -1,0 +1,304 @@
+{
+  "generatedAt": "2026-11-30T07:35:31.363Z",
+  "labelledDev": true,
+  "dist": "/home/z/my-project/p5close/dist",
+  "w89": "/home/z/my-project/w89.html",
+  "port": 4181,
+  "captures": [
+    {
+      "name": "shell-home-1280-light",
+      "file": "deliveries/evidence/uiux-shell-home-1280-light.jpg",
+      "bytes": 76335
+    },
+    {
+      "name": "shell-home-1280-dark",
+      "file": "deliveries/evidence/uiux-shell-home-1280-dark.jpg",
+      "bytes": 74696
+    },
+    {
+      "name": "shell-home-390-light",
+      "file": "deliveries/evidence/uiux-shell-home-390-light.jpg",
+      "bytes": 32888
+    },
+    {
+      "name": "shell-home-390-dark",
+      "file": "deliveries/evidence/uiux-shell-home-390-dark.jpg",
+      "bytes": 33941
+    },
+    {
+      "name": "shell-board-1280-light",
+      "file": "deliveries/evidence/uiux-shell-board-1280-light.jpg",
+      "bytes": 64962
+    },
+    {
+      "name": "shell-board-1280-dark",
+      "file": "deliveries/evidence/uiux-shell-board-1280-dark.jpg",
+      "bytes": 69755
+    },
+    {
+      "name": "shell-board-390-light",
+      "file": "deliveries/evidence/uiux-shell-board-390-light.jpg",
+      "bytes": 28540
+    },
+    {
+      "name": "shell-board-390-dark",
+      "file": "deliveries/evidence/uiux-shell-board-390-dark.jpg",
+      "bytes": 32383
+    },
+    {
+      "name": "w89-home-1280-light",
+      "file": "deliveries/evidence/uiux-w89-home-1280-light.jpg",
+      "bytes": 26352
+    },
+    {
+      "name": "w89-home-1280-dark",
+      "file": "deliveries/evidence/uiux-w89-home-1280-dark.jpg",
+      "bytes": 29500
+    },
+    {
+      "name": "w89-home-390-light",
+      "file": "deliveries/evidence/uiux-w89-home-390-light.jpg",
+      "bytes": 14063
+    },
+    {
+      "name": "w89-home-390-dark",
+      "file": "deliveries/evidence/uiux-w89-home-390-dark.jpg",
+      "bytes": 14081
+    }
+  ],
+  "measures": [
+    {
+      "surface": "shell-signature",
+      "width": "1280",
+      "theme": "light",
+      "brandFamily": "\"Bodoni Moda\", Didot, \"Bodoni MT\", \"Playfair Display\", \"Cinzel Decorative\", Cinzel, Georgia, serif, Georgia, ui-serif, serif",
+      "brandSpacing": "5.28px",
+      "bodyFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "panelRadius": null,
+      "panelBlur": null,
+      "panelBg": null,
+      "pageBg": "rgb(253, 242, 246)",
+      "inkText": "rgb(142, 85, 102)",
+      "draftPulse": null,
+      "shine": "cpshine",
+      "takeoverAttr": null
+    },
+    {
+      "surface": "shell-home",
+      "width": "1280",
+      "theme": "light",
+      "noScroll": true,
+      "scrollW": 1280,
+      "innerW": 1280,
+      "consoleErrors": 0
+    },
+    {
+      "surface": "shell-signature",
+      "width": "1280",
+      "theme": "light",
+      "brandFamily": "\"Bodoni Moda\", Didot, \"Bodoni MT\", \"Playfair Display\", \"Cinzel Decorative\", Cinzel, Georgia, serif, Georgia, ui-serif, serif",
+      "brandSpacing": "5.28px",
+      "bodyFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "panelRadius": null,
+      "panelBlur": null,
+      "panelBg": null,
+      "pageBg": "rgb(30, 17, 25)",
+      "inkText": "rgb(142, 85, 102)",
+      "draftPulse": null,
+      "shine": "cpshine",
+      "takeoverAttr": null
+    },
+    {
+      "surface": "shell-home",
+      "width": "1280",
+      "theme": "dark",
+      "noScroll": true,
+      "scrollW": 1280,
+      "innerW": 1280,
+      "consoleErrors": 0
+    },
+    {
+      "surface": "shell-signature",
+      "width": "1280",
+      "theme": "light",
+      "brandFamily": "\"Bodoni Moda\", Didot, \"Bodoni MT\", \"Playfair Display\", \"Cinzel Decorative\", Cinzel, Georgia, serif, Georgia, ui-serif, serif",
+      "brandSpacing": "5.28px",
+      "bodyFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "panelRadius": null,
+      "panelBlur": null,
+      "panelBg": null,
+      "pageBg": "rgb(253, 242, 246)",
+      "inkText": "rgb(142, 85, 102)",
+      "draftPulse": null,
+      "shine": "cpshine",
+      "takeoverAttr": null
+    },
+    {
+      "surface": "shell-home",
+      "width": "390",
+      "theme": "light",
+      "noScroll": true,
+      "scrollW": 390,
+      "innerW": 390,
+      "consoleErrors": 0
+    },
+    {
+      "surface": "shell-signature",
+      "width": "1280",
+      "theme": "light",
+      "brandFamily": "\"Bodoni Moda\", Didot, \"Bodoni MT\", \"Playfair Display\", \"Cinzel Decorative\", Cinzel, Georgia, serif, Georgia, ui-serif, serif",
+      "brandSpacing": "5.28px",
+      "bodyFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "panelRadius": null,
+      "panelBlur": null,
+      "panelBg": null,
+      "pageBg": "rgb(30, 17, 25)",
+      "inkText": "rgb(142, 85, 102)",
+      "draftPulse": null,
+      "shine": "cpshine",
+      "takeoverAttr": null
+    },
+    {
+      "surface": "shell-home",
+      "width": "390",
+      "theme": "dark",
+      "noScroll": true,
+      "scrollW": 390,
+      "innerW": 390,
+      "consoleErrors": 0
+    },
+    {
+      "surface": "board-signature",
+      "width": "1280",
+      "theme": "light",
+      "takeoverAttr": "Chicago Bears",
+      "panelRadius": null,
+      "panelBlur": null,
+      "plainPulse": "zpbBtnPulse",
+      "topAnimation": "none",
+      "topSheen": "zpbsheen",
+      "nameFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "bodyFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "gold2": "#496eb2",
+      "zcream": "#53382b"
+    },
+    {
+      "surface": "shell-board",
+      "width": "1280",
+      "theme": "light",
+      "noScroll": true,
+      "scrollW": 1280,
+      "innerW": 1280,
+      "consoleErrors": 0
+    },
+    {
+      "surface": "board-signature",
+      "width": "1280",
+      "theme": "light",
+      "takeoverAttr": "Chicago Bears",
+      "panelRadius": null,
+      "panelBlur": null,
+      "plainPulse": "zpbBtnPulse",
+      "topAnimation": "none",
+      "topSheen": "zpbsheen",
+      "nameFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "bodyFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "gold2": "#6383bf",
+      "zcream": "#f2e7d5"
+    },
+    {
+      "surface": "shell-board",
+      "width": "1280",
+      "theme": "dark",
+      "noScroll": true,
+      "scrollW": 1280,
+      "innerW": 1280,
+      "consoleErrors": 0
+    },
+    {
+      "surface": "board-signature",
+      "width": "1280",
+      "theme": "light",
+      "takeoverAttr": "Chicago Bears",
+      "panelRadius": null,
+      "panelBlur": null,
+      "plainPulse": "zpbBtnPulse",
+      "topAnimation": "none",
+      "topSheen": "zpbsheen",
+      "nameFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "bodyFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "gold2": "#496eb2",
+      "zcream": "#53382b"
+    },
+    {
+      "surface": "shell-board",
+      "width": "390",
+      "theme": "light",
+      "noScroll": true,
+      "scrollW": 390,
+      "innerW": 390,
+      "consoleErrors": 0
+    },
+    {
+      "surface": "board-signature",
+      "width": "1280",
+      "theme": "light",
+      "takeoverAttr": "Chicago Bears",
+      "panelRadius": null,
+      "panelBlur": null,
+      "plainPulse": "zpbBtnPulse",
+      "topAnimation": "none",
+      "topSheen": "zpbsheen",
+      "nameFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "bodyFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "gold2": "#6383bf",
+      "zcream": "#f2e7d5"
+    },
+    {
+      "surface": "shell-board",
+      "width": "390",
+      "theme": "dark",
+      "noScroll": true,
+      "scrollW": 390,
+      "innerW": 390,
+      "consoleErrors": 0
+    },
+    {
+      "surface": "w89-home",
+      "width": "1280",
+      "theme": "light",
+      "noScroll": true,
+      "scrollW": 1270,
+      "innerW": 1280,
+      "consoleErrors": 0
+    },
+    {
+      "surface": "w89-home",
+      "width": "1280",
+      "theme": "dark",
+      "noScroll": true,
+      "scrollW": 1270,
+      "innerW": 1280,
+      "consoleErrors": 0
+    },
+    {
+      "surface": "w89-home",
+      "width": "390",
+      "theme": "light",
+      "noScroll": true,
+      "scrollW": 385,
+      "innerW": 390,
+      "consoleErrors": 0
+    },
+    {
+      "surface": "w89-home",
+      "width": "390",
+      "theme": "dark",
+      "noScroll": true,
+      "scrollW": 385,
+      "innerW": 390,
+      "consoleErrors": 0
+    }
+  ],
+  "notes": []
+}
