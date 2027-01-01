@@ -123,7 +123,7 @@ If it fails: (a) I cut more, mainly by having the server store a save without op
 
 ## Not ready for launch yet (not needed for the rehearsal)
 
-- The game has no sign-in or sync screens; Z.ai wires them after the merge. Players can already delete their account at `/account/`; the game screens do not link to it yet.
+- (1 Jan) The game has an Account screen with sign-in and sync (merged from Z.ai S16) that links to `/account/`. Still missing: a privacy page (`claude/zai-followup-2027-01-01.md`).
 - No privacy note on the site yet. Draft for you to read: `claude/privacy-note-draft-2026-12-27.md`.
 - The live build leaves out the check-page line in step 6. At "make live" we confirm `/rehearsal/` shows the game, not the check page.
 - Accounts (31 Dec): GitHub, Google, Discord, Microsoft, Facebook, Twitch, passkey, username + password are built and pass local tests; no real service tried. Check the processor time of sign-up and sign-in in check 4 as well.
