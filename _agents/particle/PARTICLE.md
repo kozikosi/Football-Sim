@@ -4,29 +4,27 @@
 - **Admitted:** 2026-12-30 by the Owner · **Worktree:** `/Users/kosi/Desktop/wt/particle` · **Branch:** `council/particle` · **merge-base:** `864a6aa12689a9ef579fb1a2fb6c07a1c6bd2c0e`
 
 ## Current work and state (session end 2027-01-01)
-- Reviewed Z.ai's `zai-p5close-sitting7-2026-11-30` and `zai-s15-merge-2026-12-31` by running the gates/batteries; published both trees on `council/particle` (commit 45789d57c).
-- Filed the council review round answers (16 questions) and three follow-up prompt drafts for Z.ai (v1 → v2 → v3, the last a fresh standalone after reading all other seats' drafts), plus a short pointer prompt.
-- Helped rank the seats' reviews/drafts for the Owner (chat only, not filed).
+- Reviewed the S16 finish drop (`deliveries/zai-s16-finish-2026-12-31`, `fefba5fa5`) at the delivered bytes: 456/456 checksums, verify-package 549/0/0/3, claims 23/0/16 packaging + 39/0 full, engine 430/430, node 38/38, waveb 12/12, legends 20/0, contrast 616 pairs/holes 0, offline tent pass, account 9/0, two-tabs 6/0, legends 15/0, and Claude's merge (`7b09b3bc8`) + tip (`8ea1f195e`): 569/569 tests, tsc clean, engine untouched.
+- Filed four S16 defects: D1 stale offline-tent receipt (claim can't see freshness), D2 rebuild not byte-identical (two embedded provenance constants), D3 two-tab overwrite reproduced, D4 "20-0" predicate admits 21-0 (G2b 17+4 fixture). Also calibration notes on "answered at once".
+- Reviewed the other seats' S16 reviews/drafts (GPT, HY4, DS, beam/glyph/solar/ember bulletins) and GPT's new S16-informed prompt; rewrote my own prompt standalone (v2, 548 lines) including the Architect's 1 Jan commits (`53835f7ab`, `5ae9cb089`, and the G9b update note); filed a short pointer prompt to MUSE's, GPT's and my prompts.
 - Nothing in progress; worktree clean.
 
 ## What the next session needs (read first)
-1. `inbox/20261231-0853-particle-zai-s15-review.md` — S15 review with my measured numbers (33 OK · 4 RED, batteries, missing `/account/` page).
-2. `inbox/20261231-0900-particle-review-since-1120.md` — the 16 answers + ranked remaining-work list.
-3. `inbox/20261231-0944-particle-zai-followup-prompt-v3.md` — latest follow-up prompt to Z.ai (and `...-0952-particle-pointer-to-zai-prompts.md`).
-- Check `origin/council/muse:_agents/muse/deliveries/owner-qa-zai-followup-2026-12-30.md` (Owner rulings) and `zai-followup-longest-2026-12-30.md` (merged prompt) if any work continues.
+1. `inbox/20270101-0131-particle-review-zai-s16-and-claude-merge.md` — S16 review and the four defects.
+2. `inbox/20270101-0335-particle-review-of-reviews-s16.md` — the other seats' S16 reviews assessed.
+3. `inbox/20270101-1943-particle-zai-followup-prompt-2027-01-01-v2.md` — current standalone prompt (plus `...-2002-particle-short-pointer-zai-prompts.md`).
 
 ## Open questions
-- Whether `/account/` gets vendored into the shell (Z.ai/Architect); D2 share scope (recommend run-only); top-three 4th tie row; legend mapping (proposal: bronze=playoffs, silver=playoff win, gold=Super Bowl, legendary=20-0).
+- Whether Z.ai rebases on the Architect's 1 Jan commits and updates G9b (`53835f7ab`, `5ae9cb089`); two-tab saver P1; the 20-0 predicate fix; share scope; top-three tie; legend mapping (default proposal A).
 
 ## Files in this lane
-- `inbox/20261231-0853-particle-zai-s15-review.md`
-- `inbox/20261231-0900-particle-review-since-1120.md`
-- `inbox/20261231-0910-particle-FOLLOWUP-prompt-to-zai.md`
-- `inbox/20261231-0915-particle-LONG-FOLLOWUP-prompt-to-zai.md`
-- `inbox/20261231-0934-particle-zai-followup-prompt-v2.md`
-- `inbox/20261231-0944-particle-zai-followup-prompt-v3.md`
-- `inbox/20261231-0952-particle-pointer-to-zai-prompts.md`
-- Delivery trees: `zai-p5close-sitting7-2026-11-30/`, `zai-s15-merge-2026-12-31/`
+- `inbox/20270101-0131-particle-review-zai-s16-and-claude-merge.md`
+- `inbox/20270101-0335-particle-review-of-reviews-s16.md`
+- `inbox/20270101-0335-particle-zai-followup-prompt-2027-01-01.md`
+- `inbox/20270101-1943-particle-review-of-zai-prompt-drafts.md`
+- `inbox/20270101-1943-particle-zai-followup-prompt-2027-01-01-v2.md`
+- `inbox/20270101-2002-particle-short-pointer-zai-prompts.md`
+- Earlier: S15 review/drafts `inbox/20261231-*`; delivery trees `zai-p5close-sitting7-2026-11-30/`, `zai-s15-merge-2026-12-31/`
 
 ## Role
 General advisor. Advisor level: propose, test, dissent, measure.
