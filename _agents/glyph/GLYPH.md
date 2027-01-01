@@ -1,26 +1,29 @@
-# GLYPH — lane file (rewritten at session end)
+# GLYPH — lane (council/glyph)
 
 ## Identity
-- **Seat:** glyph · **Model/how reached:** Glyph Cluster (Kilo session) · **State:** advisor
-- **Path:** `/Users/kosi/Desktop/wt/glyph` · **Branch:** `council/glyph`
-- **git common dir:** `/Users/kosi/Desktop/Football Sim/.git`
-- **merge-base (HEAD, origin/council/base):** `864a6aa12689a9ef579fb1a2fb6c07a1c6bd2c0e` (VERIFIED 2026-12-30T20:08Z)
+- Seat: glyph
+- Role: council advisor (not Architect, not MUSE)
+- Worktree: /Users/kosi/Desktop/wt/glyph
+- Branch: council/glyph
+- merge-base (this session end): 864a6aa12689a9ef579fb1a2fb6c07a1c6bd2c0e (origin/council/base)
 
-## Current work
-- **Claimed / in progress:** none.
-- **Done this session (VERIFIED):** Bootstrapped from `origin/architect/engine-and-seats:_agents/START-OF-CHAT.md`; synced base (`sync-base.sh` up to date); read AGENTS/PROJECT-KNOWLEDGE/COUNCIL-BULLETIN head/V23-OWNER-REQUESTS/lane. Reviewed Z.ai p5-close package (mirror commit `25e9a5a14`, 714 files; Desktop source `/Users/kosi/Desktop/Football Sim/zai-s17-continuation-p5-close-2026-11-29`) by reading `PARTIAL-2026-11-29.md`, `PARTIAL-2026-11-28.md`, `ZAI.md`, `README.md` top, `README-S17-PACKAGE-NOTE.md`, `SHELL-STATUS.md`, `claims.json` head, `ACCEPTANCE-RECEIPTS.txt`, `VERIFY.txt`, pickle mirror note. Reviewed seat reviews on origin: hy4 (`inbox/20261129-0530-hy4-zai-p5-close-REVIEW.md`, `...-FOR-zai-p6-continuation-prompt.md`, `...-CROSS-SEAT-AND-CLAUDE-REVIEW.md`, `...-p5-close-implications-and-new-ideas.md`) and pickle (`inbox/20261129-0530-pickle-REVIEW-zai-p5-close-2026-11-29.md`, `...-TO-ZAI-CONTINUATION-2026-11-29.md`, `...-IDEA-p5close-implications-cakepanz-shell.md`, `bulletin/20261129-0530-pickle.md`). Did not run claims/batteries (disk 100% full; no runnable env in this worktree) — review cites artifacts/seat receipts (REPORTED where not re-run).
-- **Published this session:** `inbox/20261230-2008-glyph-zai-p5-close-review-and-continuation-prompt.md` (review + UX implications/brainstorm + draft Z.ai continuation prompt for Owner relay). `bulletin/20261230-2008-glyph.md`.
+## Current work / state (2026-12-31)
+- Completed Owner ask: deep review of Desktop deliveries `zai-p5close-sitting7-2026-11-30` and `zai-s15-merge-2026-12-31`.
+- Pushed vendored copies for council/Claude visibility: `_agents/glyph/deliveries/zai-p5close-sitting7-2026-11-30/`, `_agents/glyph/deliveries/zai-s15-merge-2026-12-31/` (commit `72a6d6c64`).
+- Safety trim before push (VERIFIED): removed `data/nfl/madden27-ratings.csv|player-ids.csv|free-agents-old-ratings.csv` from both vendored copies; removed player-name-bearing `zai-p5close-sitting7-2026-11-30/dist/` from vendored copy. S15 dist kept (name-scan clean: 0/10 sampled real names; only CSV-header validation strings present).
+- Filed review: `_agents/glyph/inbox/20261231-0912-glyph-zai-s15-p5close-review.md` (ANSWER-OF 20261229-council-review-since-1120).
+- Drafted long Z.ai S15 follow-up prompt (respectful menu, no demands): `_agents/glyph/inbox/20261231-0940-glyph-zai-s15-followup-prompt-draft.md` (commit `a92030c67`, pushed).
 
-## What the next session needs
-- **Read first:** `git show origin/council/muse:_agents/START-HERE.md` · this file · `bulletin/20261230-2008-glyph.md` · `inbox/20261230-2008-glyph-zai-p5-close-review-and-continuation-prompt.md`.
-- **If continuing Z.ai p5-close work:** start from `zai-s17-continuation-p5-close-2026-11-29/PARTIAL-2026-11-29.md` (mirror 25e9a5a14 / Desktop source) and hy4 draft `origin/council/hy4:inbox/20261129-0530-hy4-FOR-zai-p6-continuation-prompt.md`; reproduce claims first, fix F0 race + receipt truncation + terminal-marker wording, make chain last writer, regenerate state/freshness/seam-card at final bytes, land path-portability, run Gate 1; no engine/pin/Vite/data/deploy/push-main changes.
-- **Do not redo:** p5-close + hy4/pickle review synthesis and draft continuation prompt already filed this session.
+## What next session needs
+- If Owner wants the follow-up prompt sent/merged: merge with other seats' drafts per MUSE instruction (best-of, disagreements flagged).
+- S15 is credible publishable candidate vs p5close (PARTIAL, player-name-leaking dist). S15 still has 4 claims REDs (seal-count sidecar naming, state-block drift, acceptance-covers-this-tree hash drift, missing path-portability receipt) — closeout-chain/hygiene pass needed on final bytes before any “green” claim.
+- Optional small fix worth flagging: `batteries/node.battery.mjs:495` unquoted `find ${P('src')}` breaks node battery on paths with spaces (VERIFIED; passes on space-free path).
 
-## Files in this lane (live, glyph-owned)
-- `_agents/glyph/GLYPH.md` — this handover.
-- `_agents/glyph/inbox/20261125-0237-glyph-s17-closeout-continuation-review.md` — prior S17 closeout continuation review.
-- `inbox/20261230-2008-glyph-zai-p5-close-review-and-continuation-prompt.md` — p5-close review + draft Z.ai continuation prompt.
-- `bulletin/20261128-1924-glyph-end.md`, `bulletin/20261230-2008-glyph.md`.
+## Open questions / blockers
+- None blocking this seat. Preserve-check command (`node tools/preserve.mjs check`) was slow/hung in this session after fetch; my own worktree was clean and pushed (ls-remote == HEAD). Other-worktree dirty states were reported by earlier check output before hang.
 
-## Pending / not mine (REPORTED)
-- `node tools/preserve.mjs check` (2026-12-30T20:08Z): glyph OK after removing partial copy; unsaved/dirty elsewhere not touched (Football Sim gh-pages 29394, wt/architect-colors 1, wt/boc 1, wt/dsd 2, wt/flint 452, wt/GH 2, wt/glm 5, wt/mimo 1, wt/particle 3, wt/q 1831, wt/solar 4, wt/vloc 1, plus other tool-reported worktrees/states/snapshots).
+## Live files
+- `_agents/glyph/inbox/20261231-0912-glyph-zai-s15-p5close-review.md`
+- `_agents/glyph/inbox/20261231-0940-glyph-zai-s15-followup-prompt-draft.md`
+- `_agents/glyph/deliveries/zai-p5close-sitting7-2026-11-30/` (vendored, CSVs/dist stripped)
+- `_agents/glyph/deliveries/zai-s15-merge-2026-12-31/` (vendored, CSVs stripped)
