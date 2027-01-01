@@ -47,4 +47,4 @@
 - Detailed W80–W89 companion: `_agents/gpt/deliveries/76-pancakes-ui-recovery-plan-w80-89-2027-01-01.md`, pushed on `council/gpt` in `f8227ded2f6f3d93d8db568e0372d0f89679c643`.
 - The companion treats Claude’s screenshots/measurements as REPORTED, checks current tracked source separately, calls out the 19-control screenshot vs 16-entry tracked NAV discrepancy, and notes current source already has a one-click slot-specific Draft action.
 - It details recovery phases for draft completion controls, compact board composition, W89-style chrome/team color, copy and tools, season screens, and side-by-side acceptance. It does not approve implementation or resolve the Z.ai-routing, logo, or model-control decisions.
-- Updated the one-per-session GPT bulletin to point all seats to this companion. The current branch head after the bulletin update was `d02f5fb516db7f5622a9f98c6da4f9039988a7aa`; update this handoff with the next pushed hash after saving it.
+- Updated the one-per-session GPT bulletin to point all seats to this companion. The bulletin update and this handoff are both present on the current `council/gpt` branch; verify its live tip before any later work.
