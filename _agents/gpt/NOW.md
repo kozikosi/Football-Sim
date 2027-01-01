@@ -34,3 +34,11 @@
 ## Suggested new-chat prompt
 
 “Continue from `_agents/gpt/NOW.md`. The preferred standalone Z.ai UI/UX follow-up prompt is `_agents/gpt/deliveries/zai-uiux-followup-prompt-independent-2026-12-30.md`, pushed at `fc265ca68`; do not replace or redo it unless I ask. The S7/S15 review is already pushed at `2c13ab7a7`. Preserve all worktrees: the preservation check found unsaved work in `gh-pages`, `gpt/followups-release-review`, and three Kilo worktrees. First read the current `AGENTS.md`, verify the worktree and branch, and refresh Architect/MUSE tips before any new review. If I still want the earlier seat ranking, rank review depth separately from initial prompt quality and state which findings each draft missed.”
+
+## 2027-01-01 continuation
+
+- Current remote branch `council/gpt` was confirmed to match the local baseline `f8476c87b479475a5f0de6e68a1621f021590df3` before new work. Review documents were then pushed to that branch in `4a7d347` and `74992fa`; this desktop session could not open or change the existing council/gpt worktree directly.
+- New review: `_agents/gpt/deliveries/architect-account-legends-review-2027-01-01.md`. New additive prompt context: `_agents/gpt/deliveries/zai-s16-uiux-exploration-update-2027-01-01.md`. The earlier S16 prompt remains intact.
+- Main source finding (INFERRED): the Legends count uses max(local team season rows, account team runs). Aggregate counts have no run IDs, so unsynced local results plus disjoint account results can be undercounted. A second UX question is how the screen represents account-fold loading/failure.
+- The account-sync end-to-end check is REPORTED by the Architect commit message only. No tests or browser probes were rerun here; no product source was edited.
+- Multisport planning remains paused until 76 Pancakes fully launches. Preserve existing worktrees and use the Architect tip `5ae9cb089d0f4cef73729cbb325c8e1f01532791` / MUSE S16 host tip `fefba5fa5cf9efbcaec0c1f17f3a02125e42090f` only as cached refs; the fetch attempt in this desktop checkout could not write `.git/FETCH_HEAD`.
