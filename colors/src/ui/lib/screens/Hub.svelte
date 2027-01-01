@@ -37,7 +37,9 @@
             {:else}<span class="cp-pending">NOT YET PLAYED</span>{/if}
             <span class="cp-abbr">{nextUserGame.homeAbbr}</span>
           </div>
-          <button class="cp-stepbtn cp-cta" onclick={onplayweek}>{nextUserGame.hs !== null ? 'WATCH THE FEED' : 'PLAY THE WEEK'}</button>
+          {#if !season.finished}<button class="cp-stepbtn cp-cta" onclick={onplayweek}>{nextUserGame.hs !== null ? 'WATCH THE FEED' : 'PLAY THE WEEK'}</button>{/if}
+        {:else if season.finished}
+          <p class="cp-note">The season is over.</p>
         {:else}
           <p class="cp-note">No game for you this week — the league plays on.</p>
           <button class="cp-stepbtn cp-cta" onclick={onplayweek}>PLAY THE WEEK</button>

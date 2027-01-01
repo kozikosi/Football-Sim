@@ -231,6 +231,7 @@
     bootOrigin = 'fresh';    // Wave B #5: a NEW draft IS a fresh boot — the chip follows the behaviour
     shareNotice = '';        // a fresh draft dismisses the share notice (W14)
     savedSuggest = null;     // a fresh draft recomputes the ring (S14/P2)
+    draftSaveId = '';        // a new draft is a new save: the server counts a finished season once per save id
     seed = parseSeed();
     writeSeedToUrl(seed);   // R2: the resolved seed rides the URL — the draft is always shareable
     syncSeedPinned();       // the URL now pins the tab — the Team Select affordance offers the fresh draw (R2)
@@ -457,6 +458,7 @@
       if (!sess.ok) { error = 'the season autosave was refused: ' + sess.message; return; }
       bootOrigin = 'season';
       seasonFacade.resume(sess.value.state, sess.value.teams, sess.value.userTeamName, sess.value.roster);
+      draftSaveId = r.week.env.saveId;
       go('hub');                                                               // a resumed season always lands home (A1, cakepanz-8: the season outranks the finished draft's screen)
     }
   }
@@ -500,6 +502,7 @@
     const sess = sessionFromWeekPayload(loaded.env.payload);
     if (!sess.ok) { error = 'restore refused: ' + sess.message; return; }
     seasonFacade.resume(sess.value.state, sess.value.teams, sess.value.userTeamName, sess.value.roster);
+    draftSaveId = loaded.env.saveId;
     statsAcc = null;
     seasonStats.set(null);
     go('hub');
@@ -522,7 +525,9 @@
   function saveSeasonFinal() {
     const snap = seasonFacade.snapshot();
     if (!snap.state) return;
-    const payload = seasonPayloadFromSession(snap.state, snap.userTeamName, seasonFacade.userRoster);
+    const built = seasonPayloadFromSession(snap.state, snap.userTeamName, seasonFacade.userRoster);
+    // statsRecorded is what makes sync report the season to a signed-in account (sync.ts sendRuns)
+    const payload = { ...built, statsRecorded: seasonFacade.finished };
     void saveSeasonSlot('C', payload, metaNow(), new Date());
     if (seasonFacade.finished) recordLegendSeason(payload);   // S16: a finished season is a legend fact — the moment it ends
   }
