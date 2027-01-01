@@ -69,13 +69,35 @@ test('stats are folds over the ledger', async () => {
   const s = (await call(db, 'u1', 'GET', '/api/stats')).json;
   assert.deepEqual([s.runs, s.titles, s.superBowls, s.playoffs, s.undefeatedSeasons, s.perfectSeasons], [3, 1, 1, 2, 2, 1]);
   assert.equal(s.byFranchise.Me.runs, 3);
-  // legend = 1 title x 100 + 2 playoff appearances x 10 + best 17 wins = 137
-  assert.deepEqual([s.byFranchise.Me.playoffs, s.byFranchise.Me.bestWins, s.byFranchise.Me.legendPoints, s.legendPoints], [2, 17, 137, 137]);
+  // one entry per team, with what the screens need for its medal: playoff games won and 20-0 seasons. No numeric score (Owner, 30 Dec).
+  assert.deepEqual(s.byFranchise.Me, { runs: 3, titles: 1, superBowls: 1, playoffs: 2, playoffWins: 3, perfect: 1, bestWins: 17, bestLosses: 0, bestTies: 0 });
+  assert.equal('legendPoints' in s, false);
 });
 
-test('legend points: an empty ledger is 0, and a second franchise is scored on its own runs', async () => {
+test('playoff wins: a loss in the first playoff game adds none, and a home or road win both count', async () => {
   const db = await memoryD1();
-  assert.equal((await call(db, 'u1', 'GET', '/api/stats')).json.legendPoints, 0);
+  await post(db, seasonEnv('A', 'w1', 1, results(W17, [['Wild Card', 'L']])));
+  assert.equal((await call(db, 'u1', 'GET', '/api/stats')).json.byFranchise.Me.playoffWins, 0);
+  await post(db, seasonEnv('B', 'w2', 1, results(W17, [['Wild Card', 'W'], ['Divisional', 'L']])));
+  const road = seasonEnv('C', 'w3', 1, results(W17, [['Wild Card', 'W'], ['Divisional', 'L']]));
+  const g = (road as any).payload.userResults[17]; [g.home, g.away, g.hs, g.as] = [g.away, g.home, g.as, g.hs];
+  await post(db, road);
+  assert.equal((await call(db, 'u1', 'GET', '/api/stats')).json.byFranchise.Me.playoffWins, 2);
+});
+
+test('the best record is one real season: most wins, then fewest losses', async () => {
+  const db = await memoryD1();
+  await post(db,
+    seasonEnv('A', 'b1', 1, results('WWWWWWWWWWWWLLLLL')),
+    seasonEnv('B', 'b2', 1, results('WWWWWWWWWWWWLLLLT')),
+    seasonEnv('C', 'b3', 1, results('WWWWWWWWWWLLLLLLL')));
+  const me = (await call(db, 'u1', 'GET', '/api/stats')).json.byFranchise.Me;
+  assert.deepEqual([me.bestWins, me.bestLosses, me.bestTies], [12, 4, 1]);
+});
+
+test('an empty ledger has no franchises', async () => {
+  const db = await memoryD1();
+  assert.deepEqual((await call(db, 'u1', 'GET', '/api/stats')).json.byFranchise, {});
 });
 
 test('"perfect" needs the title: all wins but no playoff run is not perfect', async () => {
@@ -102,13 +124,13 @@ test('a team name that is also a built-in object word is just a name, and touche
   assert.equal((await post(db, ...envs)).json.inserted, 3);
   try {
     const s = (await call(db, 'u1', 'GET', '/api/stats')).json;
-    for (const k of ['runs', 'titles', 'playoffs', 'bestWins', 'legendPoints']) {
+    for (const k of ['runs', 'titles', 'superBowls', 'playoffs', 'playoffWins', 'perfect', 'bestWins', 'bestLosses', 'bestTies']) {
       assert.equal(({} as any)[k], undefined, 'every object in the server gained a "' + k + '" field');
       assert.equal((Object as any)[k], undefined); assert.equal((Object.prototype.toString as any)[k], undefined);
     }
     assert.deepEqual(Object.keys(s.byFranchise).sort(), [...names].sort());
-    for (const n of names) assert.deepEqual(Object.getOwnPropertyDescriptor(s.byFranchise, n)!.value, { runs: 1, titles: 0, playoffs: 1, bestWins: 17, legendPoints: 27 });
-  } finally { for (const k of ['runs', 'titles', 'playoffs', 'bestWins', 'legendPoints']) delete (Object.prototype as any)[k]; }
+    for (const n of names) assert.deepEqual(Object.getOwnPropertyDescriptor(s.byFranchise, n)!.value, { runs: 1, titles: 0, superBowls: 0, playoffs: 1, playoffWins: 0, perfect: 0, bestWins: 17, bestLosses: 0, bestTies: 0 });
+  } finally { for (const k of ['runs', 'titles', 'superBowls', 'playoffs', 'playoffWins', 'perfect', 'bestWins', 'bestLosses', 'bestTies']) delete (Object.prototype as any)[k]; }
 });
 
 test('statistics match a plain count of the ledger, over many mixed runs', async () => {
@@ -118,16 +140,15 @@ test('statistics match a plain count of the ledger, over many mixed runs', async
   const rows = Array.from({ length: 300 }, (_, i) => ({ i, franchise: 'F' + rnd(5), outcome: outcomes[rnd(6)], w: rnd(18), undefeated: rnd(4) === 0 ? 1 : 0, perfect: rnd(7) === 0 ? 1 : 0 }));
   for (const r of rows) await db.run("INSERT INTO runs VALUES ('u1','nfl',?,0,?,2026,?,?,0,0,0,0,?,?,NULL,'e','d','t','{}')", 'g' + r.i, r.franchise, r.outcome, r.w, r.undefeated, r.perfect);
   await db.run("INSERT INTO runs VALUES ('other','nfl','z',0,'F0',2026,'champion',17,0,0,0,0,1,1,NULL,'e','d','t','{}')");
-  const want: any = { runs: 300, titles: 0, superBowls: 0, playoffs: 0, undefeatedSeasons: 0, perfectSeasons: 0, legendPoints: 0, byFranchise: {} };
+  const want: any = { runs: 300, titles: 0, superBowls: 0, playoffs: 0, undefeatedSeasons: 0, perfectSeasons: 0, byFranchise: {} };
   for (const r of rows) {
-    const f = (want.byFranchise[r.franchise] ??= { runs: 0, titles: 0, playoffs: 0, bestWins: 0, legendPoints: 0 });
+    const f = (want.byFranchise[r.franchise] ??= { runs: 0, titles: 0, superBowls: 0, playoffs: 0, playoffWins: 0, perfect: 0, bestWins: 0, bestLosses: 0, bestTies: 0 });
     f.runs++; f.bestWins = Math.max(f.bestWins, r.w);
     if (r.outcome === 'champion') { want.titles++; f.titles++; }
-    if (r.outcome === 'champion' || r.outcome === 'super-bowl-loss') want.superBowls++;
+    if (r.outcome === 'champion' || r.outcome === 'super-bowl-loss') { want.superBowls++; f.superBowls++; }
     if (r.outcome !== 'missed-playoffs') { want.playoffs++; f.playoffs++; }
     want.undefeatedSeasons += r.undefeated; want.perfectSeasons += r.perfect;
+    f.perfect += r.perfect;
   }
-  for (const f of Object.values(want.byFranchise) as any[]) f.legendPoints = f.titles * 100 + f.playoffs * 10 + f.bestWins;
-  want.legendPoints = Math.max(...(Object.values(want.byFranchise) as any[]).map((f) => f.legendPoints));
   assert.deepEqual((await call(db, 'u1', 'GET', '/api/stats')).json, want);
 });

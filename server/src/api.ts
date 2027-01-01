@@ -191,15 +191,13 @@ async function postRuns(req: Request, db: Scoped, _now: string): Promise<Respons
 }
 
 // Folds over the ledger; nothing here is a stored counter.
-// legendPoints = titles x 100 + playoff appearances x 10 + best regular-season wins (per franchise; `legendPoints` overall is the best franchise).
-// INFERRED weights (canonical reference + Q-STATS, 21 Nov); the Owner may retune. They live only here, so a change re-folds every account's history for free.
+// Per team: what the screens need to award a medal (bronze/silver/gold/legendary). No numeric score (Owner, 30 Dec).
 async function statsOf(db: Scoped): Promise<Record<string, unknown>> {
   const rows = await db.franchiseTotals('nfl');
   const sum = (k: 'runs' | 'titles' | 'superBowls' | 'playoffs' | 'undefeated' | 'perfect'): number => rows.reduce((n, r) => n + r[k], 0);
   // fromEntries makes every team name an ordinary field of its own, "__proto__" included: a name comes from a save, so it can be any text.
-  const byFranchise = Object.fromEntries(rows.map((r) => [r.franchise, { runs: r.runs, titles: r.titles, playoffs: r.playoffs, bestWins: r.bestWins, legendPoints: r.titles * 100 + r.playoffs * 10 + r.bestWins }]));
-  const legendPoints = Math.max(0, ...Object.values(byFranchise).map((x) => x.legendPoints));
-  return { runs: sum('runs'), titles: sum('titles'), superBowls: sum('superBowls'), playoffs: sum('playoffs'), undefeatedSeasons: sum('undefeated'), perfectSeasons: sum('perfect'), legendPoints, byFranchise };
+  const byFranchise = Object.fromEntries(rows.map((r) => [r.franchise, { runs: r.runs, titles: r.titles, superBowls: r.superBowls, playoffs: r.playoffs, playoffWins: r.playoffWins, perfect: r.perfect, bestWins: r.bestWins, bestLosses: r.bestLosses, bestTies: r.bestTies }]));
+  return { runs: sum('runs'), titles: sum('titles'), superBowls: sum('superBowls'), playoffs: sum('playoffs'), undefeatedSeasons: sum('undefeated'), perfectSeasons: sum('perfect'), byFranchise };
 }
 
 async function postShare(req: Request, db: Scoped, now: string, nowD: Date): Promise<Response> {

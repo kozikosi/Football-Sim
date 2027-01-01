@@ -12,19 +12,20 @@
   import { systemReducedMotion } from '../port/settings.ts';
 
   let { facts, onaccount, signedIn = false }: { facts: readonly SeasonFact[]; onaccount: () => void; signedIn?: boolean } = $props();
-  const teams = legendsByTeam(facts);
-  const byTeam = new Map(teams.map((t) => [t.team, t]));
+  const teams = $derived(legendsByTeam(facts));   // account totals arrive after sign-in, so this must follow `facts`
+  const byTeam = $derived(new Map(teams.map((t) => [t.team, t])));
   // the career list (REPORT-S16 §3.3): season by season, newest first; the first page shows the latest ten
   const CAREER_PAGE = 10;
   const career = $derived(careerOf(facts));
   let showAll = $state(false);
   const shown = $derived(showAll ? career : career.slice(0, CAREER_PAGE));
   // the 32 NFL abbreviations (presentation only; the seam's TEAMS carry name/conf/div)
-  const TEAM_ABBR: Record<string, string> = { 'Arizona Cardinals': 'ARI', 'Atlanta Falcons': 'ATL', 'Baltimore Ravens': 'BAL', 'Buffalo Bills': 'BUF', 'Carolina Panthers': 'CAR', 'Chicago Bears': 'CHI', 'Cincinnati Bengals': 'CIN', 'Cleveland Browns': 'CLE', 'Dallas Cowboys': 'DAL', 'Denver Broncos': 'DEN', 'Detroit Lions': 'DET', 'Green Bay Packers': 'GB', 'Houston Texans': 'HOU', 'Indianapolis Colts': 'IND', 'Jacksonville Jaguars': 'JAX', 'Kansas City Chiefs': 'KC', 'Las Vegas Raiders': 'LV', 'Los Angeles Chargers': 'LAC', 'Los Angeles Rams': 'LA', 'Miami Dolphins': 'MIA', 'Minnesota Vikings': 'MIN', 'New England Patriots': 'NE', 'New Orleans Saints': 'NO', 'New York Giants': 'NYG', 'New York Jets': 'NYJ', 'Philadelphia Eagles': 'PHI', 'Pittsburgh Steelers': 'PIT', 'San Francisco 49ers': 'SF', 'Seattle Seahawks': 'SEA', 'Tampa Bay Buccaneers': 'TB', 'Tennessee Titans': 'TEN', 'Washington Commanders': 'WAS' };
+  const TEAM_ABBR: Record<string, string> = { 'Arizona Cardinals': 'ARI', 'Atlanta Falcons': 'ATL', 'Baltimore Ravens': 'BAL', 'Buffalo Bills': 'BUF', 'Carolina Panthers': 'CAR', 'Chicago Bears': 'CHI', 'Cincinnati Bengals': 'CIN', 'Cleveland Browns': 'CLE', 'Dallas Cowboys': 'DAL', 'Denver Broncos': 'DEN', 'Detroit Lions': 'DET', 'Green Bay Packers': 'GB', 'Houston Texans': 'HOU', 'Indianapolis Colts': 'IND', 'Jacksonville Jaguars': 'JAX', 'Kansas City Chiefs': 'KC', 'Las Vegas Raiders': 'LV', 'Los Angeles Chargers': 'LAC', 'Los Angeles Rams': 'LA', 'Miami Dolphins': 'MIA', 'Minnesota Vikings': 'MIN', 'New England Patriots': 'NE', 'New Orleans Saints': 'NO', 'NY Giants': 'NYG', 'NY Jets': 'NYJ', 'Philadelphia Eagles': 'PHI', 'Pittsburgh Steelers': 'PIT', 'San Francisco 49ers': 'SF', 'Seattle Seahawks': 'SEA', 'Tampa Bay Buccaneers': 'TB', 'Tennessee Titans': 'TEN', 'Washington Commanders': 'WAS' };
   // team names always read in the neutral ink (contrast guaranteed on both surfaces); the team colour is a DOT beside the name
   const inks = inkMapFor(TEAMS.map((t) => t.name), false);
   const tiers = $derived(teams.filter((t) => t.tier));
   const seasons = $derived(facts.filter((f) => f.at !== 'server').length);
+  const played = $derived(teams.reduce((n, t) => n + t.seasons, 0));   // this device plus the account
   const TIER_NOTE: Record<Tier, string> = { bronze: 'Reached the playoffs', silver: 'Won a playoff game', gold: 'Won the Super Bowl', legendary: 'A 20-0 season — every game won, the title included' };
   const when = (iso: string) => (iso && iso !== 'server' ? new Date(iso).toLocaleDateString([], { month: 'short', year: 'numeric' }) : '');
 </script>
@@ -62,7 +63,7 @@
 
     <h2 class="cp-leg-h2">Your legends</h2>
     {#if tiers.length === 0}
-      <p class="cp-sub">No team has reached the playoffs yet — {seasons} season{seasons === 1 ? '' : 's'} played.</p>
+      <p class="cp-sub">No team has reached the playoffs yet — {played} season{played === 1 ? '' : 's'} played.</p>
     {:else}
       <ol class="cp-leg-list">
         {#each tiers as lg (lg.team)}

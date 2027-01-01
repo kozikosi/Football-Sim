@@ -38,7 +38,8 @@ export interface SeasonFact {
   playoffWins: number;          // playoff games the player's team WON (counted from the results)
   playoffGames: number;         // playoff games the player's team PLAYED (wins + losses; 0 on rows recorded before this field)
   perfect: boolean;             // every game won, playoffs included, and the title
-  at: string;                   // ISO, when the season finished (display only)
+  at: string;                   // ISO, when the season finished (display only); 'server' marks an account entry
+  runs?: number;                // account entries only: how many seasons the account holds for this team
 }
 
 export const isPlayoffRound = (r: unknown): boolean => r === 'Wild Card' || r === 'Divisional' || r === 'Conference' || r === 'Super Bowl';
@@ -117,7 +118,7 @@ export function legendsByTeam(facts: readonly SeasonFact[], mapping = TIER_MAPPI
   return [...by.entries()].map(([team, rows]) => {
     const best = rows.slice().sort((a, b) => (b.w - a.w) || (a.l - b.l) || a.at.localeCompare(b.at))[0];
     const tierBest = rows.map((f) => ({ f, r: rankOf(tierOfSeason(f, mapping)) })).sort((a, b) => b.r - a.r)[0];
-    return { team, tier: bestTier(team, facts, mapping), seasons: rows.length, bestW: best.w, bestL: best.l, bestT: best.t, bestAt: best.at, caption: tierBest ? captionOf(tierBest.f, mapping) : 'missed the playoffs' };
+    return { team, tier: bestTier(team, facts, mapping), seasons: Math.max(rows.filter((f) => f.at !== 'server').length, ...rows.map((f) => f.runs ?? 0)), bestW: best.w, bestL: best.l, bestT: best.t, bestAt: best.at, caption: tierBest ? captionOf(tierBest.f, mapping) : 'missed the playoffs' };
   }).sort((a, b) => rankOf(b.tier) - rankOf(a.tier) || b.bestW - a.bestW || a.team.localeCompare(b.team));
 }
 
@@ -170,25 +171,16 @@ export function withSeason(ledger: LegendLedger, fact: SeasonFact): { ledger: Le
   return { ledger: { v: LEGENDS_VERSION, rows: rows.length > 2000 ? rows.slice(rows.length - 2000) : rows }, added: true };
 }
 
-/** Merge the server's career fold (GET /api/stats byFranchise: runs/titles/playoffs/bestWins) into the local
- *  facts as MINIMUM tiers — a signed-in player's account may hold seasons this device never played. The
- *  fold cannot express "won a playoff game", so it can only establish bronze (playoffs) and gold (titles);
- *  legendary comes from perfectSeasons only when it is the player's single franchise. legendPoints is
- *  never read (the Owner rejected a numeric score). */
-export function mergeServerFold(facts: readonly SeasonFact[], stats: { byFranchise?: Record<string, { runs?: number; titles?: number; playoffs?: number; bestWins?: number }>; perfectSeasons?: number } | null | undefined): SeasonFact[] {
-  if (!stats?.byFranchise) return [...facts];
+/** One team's line in the account's career totals (GET /api/stats byFranchise). */
+export interface AccountTeam { runs?: number; titles?: number; superBowls?: number; playoffs?: number; playoffWins?: number; perfect?: number; bestWins?: number; bestLosses?: number; bestTies?: number }
+
+/** Add the account's career totals to this device's facts: one entry per team, marked 'server'. A signed-in
+ *  player's account may hold seasons this device never played. Every number comes from a recorded season. */
+export function mergeServerFold(facts: readonly SeasonFact[], stats: { byFranchise?: Record<string, AccountTeam> } | null | undefined): SeasonFact[] {
   const out = [...facts];
-  const franchises = Object.keys(stats.byFranchise);
-  const single = franchises.length === 1;
-  for (const [team, r] of Object.entries(stats.byFranchise)) {
-    const haveGold = out.some((f) => f.team === team && f.outcome === 'champion');
-    const haveBronze = out.some((f) => f.team === team && f.outcome !== 'missed-playoffs');
-    const needGold = (r.titles ?? 0) > 0 && !haveGold;
-    const needBronze = (r.playoffs ?? 0) > 0 && !haveBronze && !needGold;
-    const perfect = single && (stats.perfectSeasons ?? 0) > 0 && !out.some((f) => f.team === team && f.perfect);
-    if (perfect) out.push({ team, year: 0, w: 20, l: 0, t: 0, outcome: 'champion', playoffWins: 3, playoffGames: 3, perfect: true, at: 'server' });
-    else if (needGold) out.push({ team, year: 0, w: r.bestWins ?? 0, l: 0, t: 0, outcome: 'champion', playoffWins: 0, playoffGames: 0, perfect: false, at: 'server' });
-    else if (needBronze) out.push({ team, year: 0, w: r.bestWins ?? 0, l: 0, t: 0, outcome: r.playoffs === r.titles ? 'champion' : 'wild-card', playoffWins: 0, playoffGames: 0, perfect: false, at: 'server' });
+  for (const [team, r] of Object.entries(stats?.byFranchise ?? {})) {
+    const outcome: UserOutcome = (r.titles ?? 0) > 0 ? 'champion' : (r.superBowls ?? 0) > 0 ? 'super-bowl-loss' : (r.playoffs ?? 0) > 0 ? 'wild-card' : 'missed-playoffs';
+    out.push({ team, year: 0, w: r.bestWins ?? 0, l: r.bestLosses ?? 0, t: r.bestTies ?? 0, outcome, playoffWins: r.playoffWins ?? 0, playoffGames: 0, perfect: (r.perfect ?? 0) > 0, at: 'server', runs: r.runs ?? 0 });
   }
   return out;
 }

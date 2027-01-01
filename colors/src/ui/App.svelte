@@ -156,6 +156,19 @@
   // the local rows plus, when signed in, the account's fold as minimum tiers (port/legends.ts mergeServerFold)
   let serverFold: Parameters<typeof mergeServerFold>[1] = null;
   function mergeFacts(rows: SeasonFact[]): SeasonFact[] { return serverFold ? mergeServerFold(rows, serverFold) : rows; }
+  function showAccountFold(fold: typeof serverFold) {
+    serverFold = fold;
+    try { legendFacts = mergeFacts(parseLedger(localStorage.getItem(LEGENDS_KEY)).rows); } catch { /* no storage: nothing to merge into */ }
+  }
+  // asked once per sign-in, at the first finished sync (asking on every sync would loop: stats() syncs first)
+  let foldAsked = false;
+  const unsubFold = syncApp.sync.subscribe((s) => {
+    if (s.kind === 'off') { foldAsked = false; if (serverFold) showAccountFold(null); }
+    else if (s.kind === 'idle' && !foldAsked) {
+      foldAsked = true;
+      void syncApp.sync.stats().then((r) => { if (r.ok && foldAsked) showAccountFold(r.value as NonNullable<typeof serverFold>); else if (!r.ok) foldAsked = false; });
+    }
+  });
   const season = seasonReadable();
   const seasonStats = makeWritable<SeasonStats | null>(null);
   let statsAcc: SeasonStatsAccumulator | null = null;
@@ -546,7 +559,7 @@
     boot_();
     const unbindSync = syncApp.bind(window);   // pagehide → flush · focus/pageshow → onVisible · online → onOnline
     void syncApp.session().then((sess) => { sessionIn = sess.state === 'in'; return syncApp.attach(sess); });   // the session decides whether sync is on
-    return () => { window.removeEventListener('hashchange', syncFromHash); window.removeEventListener('storage', onStorage); unbindSync(); unsubSync(); if (legendTimer) clearTimeout(legendTimer); };
+    return () => { window.removeEventListener('hashchange', syncFromHash); window.removeEventListener('storage', onStorage); unbindSync(); unsubSync(); unsubFold(); if (legendTimer) clearTimeout(legendTimer); };
   });
 
   // the nav (the shell chrome; the battery's phone laws ride the same classes)

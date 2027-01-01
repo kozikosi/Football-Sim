@@ -18,7 +18,7 @@ export interface RunRow {
   sport: string; saveId: string; run: number; franchise: string; year: number; outcome: string; w: number; l: number; t: number; pf: number; pa: number;
   undefeated: boolean; perfect: boolean; confSeed: number | null; engineVersion: string; dataVersion: string; recordedAt: string; detail: string;
 }
-export interface FranchiseTotals { franchise: string; runs: number; titles: number; superBowls: number; playoffs: number; undefeated: number; perfect: number; bestWins: number }
+export interface FranchiseTotals { franchise: string; runs: number; titles: number; superBowls: number; playoffs: number; undefeated: number; perfect: number; playoffWins: number; bestWins: number; bestLosses: number; bestTies: number }
 export interface ShareRow { id: string; sport: string; kind: string; created_at: string; expires_at: string | null; revoked_at: string | null; snapshot: string }
 
 // A save's label columns: everything but its text. The text can be 256 KB, and reading it back costs processor time, so only a download does.
@@ -112,9 +112,15 @@ export function scopedDb(db: D1Like, userId: string) {
     async franchiseTotals(sport: string): Promise<FranchiseTotals[]> {
       const r = await db.prepare(
         "SELECT franchise, COUNT(*) AS runs, SUM(outcome = 'champion') AS titles, SUM(outcome IN ('champion', 'super-bowl-loss')) AS superBowls, SUM(outcome <> 'missed-playoffs') AS playoffs, " +
-        'SUM(undefeated = 1) AS undefeated, SUM(perfect = 1) AS perfect, MAX(w) AS bestWins FROM runs WHERE user_id = ? AND sport = ? GROUP BY franchise ORDER BY MIN(recorded_at), franchise',
-      ).bind(userId, sport).all<FranchiseTotals>();
-      return r.results;
+        'SUM(undefeated = 1) AS undefeated, SUM(perfect = 1) AS perfect, ' +
+        // the best record as one number (most wins, then fewest losses), so its three parts come from the same season
+        'MAX(w * 10000 + (99 - l) * 100 + t) AS best, ' +
+        // playoff games won, counted inside the database from each run's stored results (so old rows count too, with no new column)
+        "SUM((SELECT COUNT(*) FROM json_each(runs.detail, '$.results') AS g WHERE json_extract(g.value, '$.round') IS NOT NULL AND " +
+        "CASE WHEN json_extract(g.value, '$.home') = runs.franchise THEN json_extract(g.value, '$.hs') > json_extract(g.value, '$.as') " +
+        "ELSE json_extract(g.value, '$.as') > json_extract(g.value, '$.hs') END)) AS playoffWins FROM runs WHERE user_id = ? AND sport = ? GROUP BY franchise ORDER BY MIN(recorded_at), franchise",
+      ).bind(userId, sport).all<Omit<FranchiseTotals, 'bestWins' | 'bestLosses' | 'bestTies'> & { best: number }>();
+      return r.results.map(({ best, ...x }) => ({ ...x, bestWins: Math.floor(best / 10000), bestLosses: 99 - Math.floor((best % 10000) / 100), bestTies: best % 100 }));
     },
     async getRun(sport: string, saveId: string, run: number): Promise<{ detail: string; franchise: string; year: number; outcome: string; w: number; l: number; t: number; pf: number; pa: number; undefeated: number; perfect: number } | null> {
       return db.prepare('SELECT detail, franchise, year, outcome, w, l, t, pf, pa, undefeated, perfect FROM runs WHERE user_id = ? AND sport = ? AND save_id = ? AND run = ?').bind(userId, sport, saveId, run).first();

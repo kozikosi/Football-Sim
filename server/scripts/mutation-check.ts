@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 
 type M = { name: string; file: string; from: string; to: string };
 const MUTANTS: M[] = [
-  { name: 'legend weights swapped', file: 'src/api.ts', from: 'r.titles * 100 + r.playoffs * 10', to: 'r.titles * 10 + r.playoffs * 100' },
+  { name: 'playoff wins count losses too', file: 'src/store.ts', from: "json_extract(g.value, '$.hs') > json_extract(g.value, '$.as') ", to: "json_extract(g.value, '$.hs') <> json_extract(g.value, '$.as') " },
   { name: 'account delete skips shares', file: 'src/store.ts', from: "db.prepare('DELETE FROM shares WHERE user_id = ?').bind(userId),", to: '' },
   { name: 'account delete skips sessions', file: 'src/store.ts', from: "db.prepare('DELETE FROM \"session\" WHERE \"userId\" = ?').bind(userId),", to: '' },
   { name: 'account delete hits every other user', file: 'src/store.ts', from: 'DELETE FROM "user" WHERE "id" = ?', to: 'DELETE FROM "user" WHERE "id" <> ?' },
