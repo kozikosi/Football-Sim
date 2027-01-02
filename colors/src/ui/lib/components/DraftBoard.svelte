@@ -14,16 +14,15 @@
   import BoardFooter from './BoardFooter.svelte';
   import SlotPicker from './SlotPicker.svelte';
   import NeedsRow from './NeedsRow.svelte';
-  import { heatStrip, pickConfidence, type HeatCell } from '../port/decisionVM.ts';
 
   let {
-    vm, onpick, onundo, onsort, canUndo, openSlots = [], oddsMeta = null, needsSelected = [], onneedtoggle, onneedclear, onplay, draftDone = false, seedCode = '', savedSuggest = null, busy = false, heat = [], winsNeighbours = [],
+    vm, onpick, onundo, onsimend, onsort, canUndo, openSlots = [], oddsMeta = null, needsSelected = [], onneedtoggle, onneedclear, onplay, draftDone = false, savedSuggest = null, busy = false, winsNeighbours = [],
   }: {
-    vm: BoardVM; onpick: (id: string, slot: string) => boolean | Promise<boolean>; onundo: () => void; onsort: (s: any) => void; canUndo: boolean;
+    vm: BoardVM; onpick: (id: string, slot: string) => boolean | Promise<boolean>; onundo: () => void; onsimend?: () => void; onsort: (s: any) => void; canUndo: boolean;
     openSlots?: SlotId[]; oddsMeta?: { picksBetween: number; sims: number; updating?: boolean } | null;
     needsSelected?: SlotId[]; onneedtoggle: (slot: SlotId) => void; onneedclear: () => void;
-    onplay: () => void; draftDone?: boolean; seedCode?: string; savedSuggest?: string[] | null; busy?: boolean;
-    heat?: HeatCell[]; winsNeighbours?: (string | number)[];
+    onplay: () => void; draftDone?: boolean; savedSuggest?: string[] | null; busy?: boolean;
+    winsNeighbours?: (string | number)[];
   } = $props();
   let picked = $state<{ id: string; slot: string } | null>(null);
   let row: HTMLDivElement | null = $state(null);
@@ -98,35 +97,11 @@
     }));
     return { ids: new Set(ids), why };
   });
-  // Wave B #5 (ernie C1/C2, pickle B2): the decision surface — the needs × gone-risk heat strip
-  // (one cell per open slot, the cells are the VM layer's PURE computation passed down) and the
-  // pick-confidence chip (the engine's own order + the gone-margin; the honest interim shape —
-  // decisionVM.pickConfidence does no display-string parsing). Both are pure reads; neither adds
-  // a column to the uniform rows (L12 holds).
-  const confidence = $derived.by(() => {
-    const ids = [...ring.ids];
-    if (ids.length < 2) return null;
-    const rows = shown as RingRow[];
-    const byId = new Map(rows.map((r) => [r.id, r]));
-    const top = byId.get(ids[0]), next = byId.get(ids[1]);
-    if (!top || !next) return null;
-    return pickConfidence(top.wins, next.wins, null);
-  });
 </script>
 
 <section class="cp-board" aria-label="Draft board">
-  <BoardHeader header={vm.header} />
+  <BoardHeader header={vm.header} onsimend={draftDone ? undefined : onsimend} {busy} />
   <NeedsRow open={openSlots} selected={needsSelected} ontoggle={onneedtoggle} onclear={onneedclear} />
-  {#if heat.length}
-    <div class="cp-heat" aria-label="Needs by open slot — gone-risk heat (the cells are the engine VM's own numbers)">
-      {#each heat as c (c.slot)}
-        <span class="cp-heatcell" data-tone={c.tone} data-slot={c.slot} title={`{c.slot}: gone-risk ${(c.risk * 100).toFixed(0)}% — need ${c.need ? 'yes' : 'flex'}`}>{c.slot}</span>
-      {/each}
-    </div>
-  {/if}
-  {#if confidence}
-    <p class="cp-confidence" data-verdict={confidence.verdict}>Top pick: <b>{confidence.topWins}</b> wins · next best: <b>{confidence.nextWins}</b> — {confidence.verdict} (INTERIM — display-rounded, awaiting rawSort)</p>
-  {/if}
   {#if draftedToast}
     <p class="cp-drafted" role="status" aria-live="polite">
       Drafted <b>{draftedToast.name}</b> ·
@@ -148,7 +123,7 @@
       <BoardRow {r} onpick={(id, slot) => (picked = { id, slot })} onpickDirect={quickDraft} {oddsMeta} suggest={ring.ids.has(r.id)} why={ring.why.get(r.id) ?? ''} winsNeighbours={shown.filter((x) => x.id !== r.id).map((x) => x.wins)} {busy} />
     {/each}
   </div>
-  <BoardFooter footer={vm.footer} canUndo={canUndo} onundo={onundo} onsort={onsort} sort={vm.sort} {onplay} {draftDone} {seedCode} {busy} />
+  <BoardFooter footer={vm.footer} canUndo={canUndo} onundo={onundo} onsort={onsort} sort={vm.sort} {onplay} {draftDone} {busy} />
 </section>
 
 <style>
@@ -165,12 +140,4 @@
   /* T4: keyboard focus is visible on the confirm control too */
   .cp-btn:focus-visible, .cp-go:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
   .cp-rows { margin: 10px 0; }
-  /* Wave B #5: the heat strip + the confidence chip — semantic tones, no new palette */
-  .cp-heat { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; }
-  .cp-heatcell { border: 1px solid #4a3a55; border-radius: 8px; padding: 3px 9px; font-size: 0.75rem; letter-spacing: 0.04em; color: #f5e9dd; background: #2c2127; }
-  .cp-heatcell[data-tone='hot'] { border-color: #b3556a; color: #ffd9c9; background: color-mix(in srgb, #b3556a 22%, #2c2127); }
-  .cp-heatcell[data-tone='warm'] { border-color: #ad7f2e; color: #ffe9c9; }
-  .cp-heatcell[data-tone='calm'] { opacity: 0.75; }
-  .cp-confidence { margin: 6px 0 0; font-size: 0.8rem; color: #c8a48f; }
-  .cp-confidence b { color: var(--gold-ink); }
 </style>

@@ -38,7 +38,6 @@
       <button class="cp-ts-newseed" onclick={onnewseed}>New draft · new seed</button>
     </p>
   {/if}
-  <p class="cp-prov">Every number you will see on this board reads <b>{MODE_LABEL[valuation.get().mode]}</b> — the label travels with the numbers.</p>
 
   {#each ['AFC', 'NFC'] as conf (conf)}
     <h2 class="cp-ts-conf">{conf}</h2>

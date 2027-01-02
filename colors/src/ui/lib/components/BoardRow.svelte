@@ -118,7 +118,8 @@
      overflow a 390px viewport — the gone% column sat outside the row box. On a phone the fixed
      columns tighten so scrollWidth == clientWidth (the battery's board-at-390 law holds). */
   @media (max-width: 430px) {
-    .cp-main { grid-template-columns: minmax(0, 1fr) 30px 36px 36px 50px 56px 44px; gap: 5px; padding: 9px 4px; }
+    .cp-main { grid-template-columns: 34px 16px 36px 1fr 1fr 44px; gap: 5px; padding: 9px 4px; }
+    .cp-main > :first-child { grid-column: 1 / -1; }
   }
   .cp-main:hover { background: color-mix(in srgb, var(--goldm) 9%, transparent); }
   .cp-main:active { background: color-mix(in srgb, var(--goldm) 14%, transparent); }

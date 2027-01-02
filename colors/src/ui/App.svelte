@@ -19,6 +19,7 @@
   // boot path (main.ts awaits the Architect's loader and hands the result here as a prop); the store is
   // built once from those rows. A good upload re-boots through main.ts (onreboot) and re-mounts.
   import DatasetGate from './lib/components/DatasetGate.svelte';
+  import { finishedRecord } from './lib/port/simToEnd.ts';
   import { makeDraftStore, asReadable, makeWritable, seasonReadable, settingsWritable } from './lib/bindings/stores.ts';
   import type { Player, SaveRecord, BoardVM, BoardSort, SeasonStats, Record3, GameResult, SlotId, FrozenPlayer } from './lib/port/seam.ts';
   import { makeRng, boardVM, TEAMS, engineVersion, openSlots, table as engineTable } from './lib/port/seam.ts';
@@ -48,7 +49,6 @@
   import { deriveStatusVM } from './lib/port/statusVM.ts';
 
   import DraftBoard from './lib/components/DraftBoard.svelte';
-  import ModeSwitch from './lib/components/ModeSwitch.svelte';
   import LineupAdvice from './lib/components/LineupAdvice.svelte';
   import Saves from './lib/components/Saves.svelte';
   import TeamSelect from './lib/screens/TeamSelect.svelte';
@@ -357,6 +357,22 @@
     }
     return !refused;   // the 0305 truth: the one-click toast (L31) rides a LANDED pick, never the attempt
   }
+  async function simToEnd() {
+    const rec = store.getState().record;
+    if (busy || !rec) return;
+    savedSuggest = null;
+    busy = true;
+    try {
+      const st = await store.dispatchAsync({ type: 'LOAD', record: finishedRecord(rec) });
+      error = st.error ?? '';
+    } catch (e) { error = (e as Error).message; } finally { busy = false; }
+    refresh();
+    void autosaveDraftNow();
+    if (store.getState().status === 'done') {
+      go('complete');
+      if (!recapped) { recapped = true; cine = 'recap'; }
+    }
+  }
   async function undo() {
     if (busy) return;      // the contract: one action in flight
     savedSuggest = null;
@@ -612,10 +628,7 @@
       <div class="cp-mq cp-mqB"><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i><span>20-0</span><i>·</i></div>
     </div>
     <span class="cp-topbtns">
-      <span class="cp-stateorigin" data-origin={bootOrigin} title={`the boot origin, read from the same state that decided the restore (${ORIGIN_LABEL[bootOrigin]})`}>{ORIGIN_LABEL[bootOrigin]}</span>
-      <button class="cp-topbar-btn cp-syncchip" data-sync-kind={syncLabel} onclick={() => go('account')} title="Account and sync">{syncLabel}</button>
-      <span class="cp-status" data-status-phase={statusNow.phase} data-status-tone={statusNow.tone} title={statusNow.why}>{statusNow.label}{statusNow.action ? ` · ${statusNow.action}` : ''}</span>
-      <ModeSwitch />
+      {#if syncLabel !== SYNC_LABEL.off}<button class="cp-topbar-btn cp-syncchip" data-sync-kind={syncLabel} onclick={() => go('account')} title="Account and sync">{syncLabel}</button>{/if}
       <button class="cp-topbar-btn" onclick={() => go('saves')} aria-pressed={screen === 'saves'}>Saves</button>
     </span>
   </header>
@@ -648,21 +661,20 @@
     {#if shareNotice}<p class="cp-sharenotice" role="status">{shareNotice}</p>{/if}
     <TeamSelect onstart={startDraft} seedPinned={seedPinned} onnewseed={clearSeedParam} busy={busy} tiers={legendTiers} />
   {:else if screen === 'board' && $vmStore}
-    <p class="cp-prov">Every number on this board reads <b>{MODE_LABEL[valuation.get().mode]}</b> — the label travels with the numbers.</p>
     <DraftBoard
       vm={$vmStore}
       onpick={pick}
       onundo={undo}
+      onsimend={simToEnd}
       onsort={setSort}
       canUndo={($draftState?.record?.picks?.length ?? 0) > 0}
-      openSlots={$openNow} heat={heatNow}
+      openSlots={$openNow}
       oddsMeta={$oddsMeta}
       needsSelected={$needsSel}
       onneedtoggle={toggleNeed}
       onneedclear={clearNeeds}
       onplay={() => go('complete')}
       draftDone={$draftState?.status === 'done'}
-      seedCode={seedCode}
       savedSuggest={savedSuggest}
       busy={busy}
     />

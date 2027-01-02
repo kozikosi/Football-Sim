@@ -3,8 +3,6 @@
      (STAND-IN: tone-derived until the engine's form model lands — no engine number is faked). -->
 <script lang="ts">
   import { toCardGrid } from '../port/cardVM.ts';
-  import { MODE_LABEL } from '../valuation.ts';
-  import { valuation } from '../valuation.ts';
   import type { BoardVM } from '../port/seam.ts';
 
   let { vm }: { vm: BoardVM | null } = $props();
@@ -35,6 +33,6 @@
         </div>
       {/each}
     </div>
-    <p class="cp-prov">Every number on these cards reads <b>{MODE_LABEL[valuation.get().mode]}</b> — the label travels with the numbers. {grid.count}.</p>
+    <p class="cp-prov">{grid.count}.</p>
   {/if}
 </section>

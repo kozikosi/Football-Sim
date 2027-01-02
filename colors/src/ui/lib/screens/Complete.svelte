@@ -7,16 +7,13 @@
      would field (C′2, data-only: the lineup, the effOvr per slot, the three weakest marked);
      the entry cascades — the wall-slip reveal (C′3, CSS only, instant under reduced motion). -->
 <script lang="ts">
-  import { showInt, TEAMS, engineVersion } from '../port/seam.ts';
-  import { seedToCode } from '../port/seedCode.ts';
+  import { showInt, TEAMS } from '../port/seam.ts';
   import type { SaveRecord } from '../port/seam.ts';
   import { lineupFor } from '../port/seam.ts';
   import { rostersOfRecord } from '../port/feedVM.ts';
-  import { MODE_LABEL } from '../valuation.ts';
-  import { valuation } from '../valuation.ts';
   import LineupAdvice from '../components/LineupAdvice.svelte';
 
-  let { record, requestedSlot, onseason, oncards, onbook }: {
+  let { record, onseason, oncards, onbook }: {
     record: SaveRecord; requestedSlot: number | null;
     onseason: () => void; oncards: () => void; onbook: () => void;
   } = $props();
@@ -47,27 +44,10 @@
   {#if complete}
     <h1 class="cp-done-h1">Your draft is complete</h1>
   {/if}
-  <p class="cp-done-sub">
-    {#if complete}
-      All 1,024 picks are in — every one of the 32 teams holds a full 32-man roster. The league is built; the season is yours to play.
-    {:else}
-      The draft has {showInt(picks)} of 1,024 picks in ({showInt(mine)} of yours). Come back when the board says done — the season opens from here.
-    {/if}
-  </p>
-  <p class="cp-prov cp-done-prov">
-    seed <b>{record.seed}</b> · code <b>{seedToCode(record.seed)}</b> · engine <b>{engineVersion()}</b> · {showInt(picks)} picks · {TEAMS[record.userTeam].name}
-    {#if requestedSlot !== null}· requested slot <b>{requestedSlot}</b>{/if}
-    · every number reads <b>{MODE_LABEL[valuation.get().mode]}</b>
-  </p>
-  {#if requestedSlot !== null || record.pickSlot !== undefined}
-    <p class="cp-note cp-done-note">
-      {#if record.pickSlot !== undefined}
-        You drafted at slot {record.pickSlot} — the store traded {TEAMS[record.userTeam].name} into that slot and mirrored the trade through the snake; the record carries it (pickSlot) and a restore replays the same order.
-      {:else}
-        Slot {requestedSlot} is {TEAMS[record.userTeam].name}'s own spot — the standard snake ran, and a restore replays it unchanged.
-      {/if}
-    </p>
+  {#if !complete}
+    <p class="cp-done-sub">{showInt(picks)} of 1,024 picks in.</p>
   {/if}
+  <p class="cp-prov cp-done-prov">{TEAMS[record.userTeam].name}</p>
   {#if complete && rosterSlots.length}
   <div class="cp-rosterline" data-lineup={lineupState}>
     <LineupAdvice slots={rosterSlots} weak={weakIdx} />

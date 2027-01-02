@@ -1,20 +1,19 @@
 <!-- The header: the draft state — round, pick, team on the clock. -->
 <script lang="ts">
   import type { BoardHeaderVM } from '../port/seam.ts';
-  let { header }: { header: BoardHeaderVM } = $props();
+  let { header, onsimend, busy = false }: { header: BoardHeaderVM; onsimend?: () => void; busy?: boolean } = $props();
 </script>
 
 <div class="cp-hd">
   <span class="cp-team">{header.teamName}</span>
   <span class="cp-round">{header.roundLabel} · Pick {header.pickInRound}</span>
-  <span class="cp-overall">overall {header.overall} of {header.totalPicks}</span>
+  {#if onsimend}<button class="cp-simend" onclick={onsimend} disabled={busy} data-testid="sim-to-end">Sim to End</button>{/if}
 </div>
-<p class="cp-onclock">{header.onClock}</p>
 
 <style>
   .cp-hd { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
   .cp-team { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.06em; color: #e8c87e; }
   .cp-round { color: #f5e9dd; font-weight: 700; }
-  .cp-overall { color: #c8a48f; font-size: 0.85rem; }
-  .cp-onclock { margin: 6px 0 2px; font-size: 0.82rem; letter-spacing: 0.05em; color: #d9a94c; }
+  .cp-simend { margin-left: auto; border: 1px solid var(--gold3); background: transparent; color: #e8c87e; border-radius: 999px; padding: 7px 16px; cursor: pointer; font-family: inherit; }
+  .cp-simend:disabled { opacity: 0.4; cursor: default; }
 </style>
