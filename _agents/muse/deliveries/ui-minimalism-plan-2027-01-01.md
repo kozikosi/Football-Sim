@@ -63,8 +63,13 @@ Plan:
   (wording Owner's to confirm). It auto-picks the remaining rounds for the player
   (best available by the board's own ordering — Priority — unless Owner rules
   otherwise) and lands on the completed roster / Play week 1 state.
-- Placement: in the draft footer as the primary action while drafting, replacing
-  clutter (§4), visible without scrolling on 390px, not buried in a menu or tab.
+- Placement: in the top control toolbar with Slow/Instant/Undo, as w89 had it
+  (corrected 2027-01-01 seat review: GPT, Particle, Claude and w89 all place it
+  there; this plan's earlier draft-footer placement was the odd one out),
+  visible without scrolling on 390px, not buried in a menu or tab. Semantics to
+  settle before building (GPT): stop/undo during the run, Slow and Instant
+  producing the identical completed state, label scope (whole draft incl. player
+  picks).
   Undo remains available after simming (one undo step back to pre-sim state, or
   per-pick undo — implementer's choice, stated in the delivery).
 - Confirm step only if destructive-feeling; default is one tap with undo, matching
@@ -311,15 +316,17 @@ mistranslation.
   All-positions + sort select + Table/Cards (w89:2372-2375); position chips
   `QB 0/1` filled/total (w89:6420-6427). Board + roster side-by-side
   `1fr 340px` (w89:217-218). Renders top 150 rows, "SHOW ALL N PLAYERS"
-  (w89:6480-6493). Draft page ~1,600px desktop / ~2,600px phone (Claude,
-  VERIFIED by running both).
+  (w89:6480-6493; GPT: 151 rows default + "Show all 1148 players"). Draft page
+  ~1,600px desktop / ~2,600px phone (REPORTED by Claude, both running;
+  viewport/draft-state conditions UNKNOWN to MUSE).
 - Current (VERIFIED): stack above/below the rows is provenance line ("Every
   number on this board reads Model Value — the label travels with the
   numbers"), BoardHeader (round/pick/overall stated **twice**), NeedsRow
   (up to 32 chips), a second heat-chip row duplicating the same slots, a
   confidence sentence with developer jargon verbatim ("INTERIM —
-  display-rounded, awaiting rawSort", `decisionVM.ts:40-53`), **all** rows
-  rendered (no 150 slice), BoardFooter, then LineupAdvice (up to 32
+  display-rounded, awaiting rawSort", `decisionVM.ts:40-53`), top-60 rows
+  rendered (`draftBoard.ts` limit 60; corrected — earlier "all rows" was wrong,
+  GPT + DS/Orcads measurements agree on 60), BoardFooter, then LineupAdvice (up to 32
   slot/name/OVR lines) below. Rows: 7-column grid + Draft button + why-line;
   **no visible column headers** — four numbers unlabeled on screen; expanded
   row adds flex chips, a duplicate "Draft at {slot}" chip, and the full
@@ -328,8 +335,9 @@ mistranslation.
   no player is visible on the first screen (Claude).
 - Delta: needs shown twice as chip strips; advice/provenance/confidence text
   w89 exiled to the Guide now sits on the board; unlabeled numbers where w89
-  labeled columns; unbounded row render where w89 sliced for speed and
-  density.
+  labeled columns; fewer rows reachable (60, no show-more) where w89 showed
+  150 + show-all, yet page height still 2.8x (REPORTED, Claude) — the height
+  is chrome/text, not rows.
 - Fix: Claude step 2 (rebuild board to w89: team header, recent picks,
   search, position chips with counts, compact table with logos/team colors,
   roster panel). §3 cuts are the minimum if trimming instead (§11 conflict).
@@ -359,7 +367,7 @@ mistranslation.
   drifting marquee filling the rest, hairlines, **nothing else** — no status
   text, no chips, no buttons (w89:640-641, 1640-1646, 2286). Home stage is
   open air: two selects, one huge DRAFT hero ~17vh down (w89:2344-2351).
-- Current (VERIFIED): brand + marquee of 36 overlapped "20-0" spans on two
+- Current (VERIFIED): brand + marquee of 35 overlapped (18/17 tracks) "20-0" spans on two
   counter-drifting tracks + right cluster of 7 text items: state-origin chip
   ("fresh draft"/"autosave restored"…), sync chip, status "{label} ·
   {action}" (7 phases, duplicating the origin chip), 3 valuation pills
@@ -439,8 +447,8 @@ mistranslation.
 - Current (VERIFIED): pulse/sheen law is implemented correctly (every button
   pulses, top-3 sheen + TOP badge, reduced-motion respected). Strays are
   additions around it: why-line text on top-3 rows, top-3 extended beyond
-  three on display-rounded ties, and 150+ simultaneously pulsing buttons
-  (unbounded render, §10.2) where w89 sliced at 150.
+  three on display-rounded ties, and up to 60 pulsing Draft buttons
+  (top-60 render, §10.2 corrected) competing with the top-3 sheen.
 - Delta: the law survived; its context didn't. A signal designed for a calm
   board now competes with chip strips, heat cells, and a confidence sentence.
 - Fix: keep law verbatim; cut the competing signals, not the signal.
@@ -472,9 +480,12 @@ mistranslation.
   explainer "lives only in the Guide now" (w89:9882). Wave-over-wave trend
   was deletion. House rule (REPORTED): "zero new user-facing text beyond the
   w89 inventory without the Owner's word."
-- Current (VERIFIED sample): static markup words — Guide 537 (fine, it is the
-  Guide), App chrome 264, TeamSelect 224, Legends 220, AccountPanel 186,
-  Complete 114; provenance line repeated on TeamSelect, board, and Complete;
+- Current (INFERRED, static markup, method-dependent — corrected): Guide
+  ~535-540 words depending on expression counting; other screens' static
+  counts are not visible-word counts (conditional branches double-count) and
+  are withdrawn as evidence until measured rendered. Provenance sentence on
+  TeamSelect, board, Cards, Complete (4 surfaces) + Guide paraphrase +
+  Settings label + header switch.
   developer notes on screen ("INTERIM … awaiting rawSort", `gameSeed N`,
   engine version). UNKNOWN: no measured visible-word-count per screen exists
   for w89 — §6/§7 propose measuring both; do not quote invented counts.
@@ -488,7 +499,7 @@ mistranslation.
   2-line grid cards (name + Draft; Pos · Team · OVR · Wins · Priority · Gone
   · Fills with data-labels, w89:17195-17207). Header 42px. Touch polish:
   no tap flash, manipulation, safe-area insets.
-- Current (VERIFIED + Claude): ≤430px board grid tightens, team name hidden
+- Current (VERIFIED static + REPORTED Claude): ≤430px board grid tightens, team name hidden
   (dot only), Draft button wraps full-width; dock stays 16 scrolling tabs +
   pill; header wraps to three rows. Page 7,300px vs w89 2,600px; **no player
   visible on the first phone screen** (Claude). Week grid "CONF" touches its
@@ -502,7 +513,10 @@ mistranslation.
 
 - w89 best (VERIFIED): footer tools MADDEN RANKINGS · PLAYER BROWSER ·
   POSITION RANKINGS · TEAM COMPARISON · GUIDE (§10.3).
-- Current (Claude, VERIFIED by running): none of the four tools found.
+- Current (REPORTED Claude, none found; VERIFIED static: no text/search field
+  in UI): two tools absent as screens (Madden Rankings, Player Browser), two
+  partial in-flow (Position Rankings, Team Comparison). GPT caution adopted:
+  audit capability before declaring absent.
 - Delta: the rebuild added app screens (Account, Legends, Book, Share…) and
   dropped w89's player tools — breadth traded for account chrome.
 - Fix: Claude step 5 (restore missing tools). Logo/trademark call is Owner's
@@ -548,3 +562,25 @@ and Owner's detailed list governing team-select/season fixes. Conflicts:
 
 Owner enumeration slot (§8) unchanged: his detailed list, when it lands,
 overrides both plans wherever they conflict.
+
+## 12. Revision 2027-01-01 after seat review
+
+Seats read in full: GPT, Particle, Beam, DS, Ember, Glyph, HY4, Pickle,
+Solar, Orcads, OR. Review: `seat-ui-reviews-review-2027-01-01.md`.
+Corrections applied in place above (top-60 rows, Sim top-toolbar placement
++ GPT semantics, REPORTED labels for Claude measurements, marquee 35,
+Guide count, tools absent/partial). Additions adopted: GPT Phase 0
+pin-and-remeasure evidence sheet before layout (reconcile counts first);
+Particle `applyTeam:253` early colour fix, DOM-not-chrome law, minimalism
+battery + dev-string grep as failing gate, Z.ai redirect options if Claude
+takes UI; DS/Orcads evidence scene-presence checks; Orcads tint-ink rule /
+GPT neutral-stable colour narrowing as design fork; DS recap, Pickle
+toast/focus, HY4 FB/P + phone odds, GPT Legends max() defects into list.
+Consensus core: Sim/Slow/Instant + season sim, board recompose, ≤6 nav +
+one menu, header brand+marquee, dev text out, colour from selection, tools
+back, side-by-side counts acceptance. Still Owner calls, none approved:
+rebuild vs trim, UI ownership (incl. hybrid), literal six vs phase nav,
+colour scope, Model Value label, Draft vs Draft-at-slot, team-select
+severity, logos. Completely-free challenge stands separate: GPT/Particle
+launch gates omit it and would pass a UI that cannot launch free.
+Owner enumeration overrides all of the above.

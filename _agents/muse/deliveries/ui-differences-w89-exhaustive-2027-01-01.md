@@ -7,10 +7,10 @@ PENDING) and `ui-minimalism-plan-2027-01-01.md` (improved plan + reconciliation)
 
 Method: three static audit passes. w89 evidence from its own bytes
 (`origin/gh-pages:Football-Sim-Z-post-blue-w89.html`, 18,222 lines, citations
-w89:NNNN) and on-file filings; current state VERIFIED by static read of the S16
-tree (`src/App.svelte` + 14 components + 16 screens; UI now merged at
-`colors/src/ui/`, Architect tip `b448670`); page heights are Claude's VERIFIED
-side-by-side measurements (both versions running, desktop + phone). Severity:
+w89:NNNN) and on-file filings; current state VERIFIED by static read of the S16 tree (App + 14 components +
+16 screens + CSS; UI now merged at `colors/src/ui/`, Architect tip `b448670` —
+audit was of S16 bytes, not merged tree); page heights/header %/first-screen
+are REPORTED by Claude (both running; conditions UNKNOWN to MUSE). Severity:
 **blocker/S1** breaks w89 flow or minimal screen · **major/S2** added surface,
 text, or relocated/missing control · **minor/S3** noise, debug text, polish.
 UNKNOWN = no source; never invented. Owner's detailed enumeration still coming
@@ -19,22 +19,25 @@ and overrides this list wherever they conflict.
 Diagnosis in one line: w89's best was subtraction discipline; the rebuild kept
 w89's shapes and added a second app's worth of chrome, status text, panels,
 and screens on top — while dropping w89's control row, roster column, recent
-picks, search, logos, and four tools.
+picks, search, logos, and two tools outright (two more partial).
 
 ## Counts
 
-- Details outlined: **~115** across chrome, team select, draft, roster, season,
+- Details outlined: **92 numbered items (~115 counting compound sub-items)** across chrome, team select, draft, roster, season,
   week, standings, playoffs, complete, awards, review, stats, cards, book,
   share, guide, legends, settings, account, tools, typography, color, glass,
   motion, phone.
 - Draft page height: **~4,500px vs w89 ~1,600px desktop; ~7,300 vs ~2,600
   phone (2.8×)**. Phone first screen: **no player visible** (Claude).
 - Footer/nav: **16 always-visible tabs + Light/Dark pill** vs w89 **6 tabs +
-  pill** (Claude counted 19 tabs + floating Dark at his viewport/build).
-- Header: **7 elements** vs w89 wordmark + marquee only, 54px (42 phone);
+  pill**. Claude's "19 tabs" reconciled: router has 19 SCREEN_IDS (16 nav +
+  hidden complete/feed/saves) — INFERRED he counted routes; 16 NAV / 19 routes
+  VERIFIED in tree (GPT Phase 0 reconciliation task).
+- Header: **9 elements (7 added)** vs w89 wordmark + marquee only, 54px (42 phone);
   current phone header wraps to 3 rows, ~25% of screen (Claude).
-- Home interactive elements: **65** (32 team pills + 32 slot buttons + hero)
-  vs w89 **3** (two selects + DRAFT hero).
+- Home interactive elements: **65 post-selection, chrome excluded** (32 pills
+  + 32 slots + hero; initial 32 + disabled hero) vs w89 **3**. Severity
+  ours-alone: GPT/Particle/every older seat downgrade team-select.
 - Board: **7 columns + button, no header row, top 60 rows** vs w89 **9
   columns with headers, top 150**.
 - Hardcoded hexes outside tokens: **93 occurrences, 39 distinct**. Radii:
@@ -92,7 +95,9 @@ picks, search, logos, and four tools.
 
 22. **Sim to End absent**; w89 top row Slow·Instant·Undo·Sim to End (blocker).
 23. **Slow/Instant pace absent** (blocker).
-24. **Search absent** (blocker).
+24. **Search absent** in S16 (blocker; Orcads found unlabelled search in S17c,
+    Beam assumed it exists — removed or misread, undiscoverable either way.
+    GPT: audit capability before declaring absent).
 25. Position select absent; replaced by ≤32 needs chips + ≤32 heat cells
     (major).
 26. Table/Cards toggle absent on board; Cards separate screen, no Draft
@@ -125,7 +130,9 @@ picks, search, logos, and four tools.
     (minor/major).
 42. Draft button label `Draft at <SLOT>` vs `Draft`; wraps full-width on
     phone doubling row height (minor). Pulse/sheen/TOP law correct — protect.
-43. Why-lines top-3 only: correct; cap words (minor).
+43. Why-lines top-3 only per ring-removal law; cap words (minor). Conflict:
+    HY4 records Owner Nov 20 why under every player; later law assumed to
+    supersede, Owner enumeration can settle.
 44. Board surface fixed dark slab `#221820` radius 14, ignores light mode and
     takeover (major).
 
@@ -189,8 +196,9 @@ picks, search, logos, and four tools.
     pick numbers, 4th champion banner (major).
 70. Share: card shown twice (preview + raw text), "(P-209)" internal note,
     draft brag placeholder "your best draft pick" shipped (major).
-71. Guide: ~551 words, 9 sections, save-blob/engine internals, contradicts
-    Share; target ≤120 player words (major).
+71. Guide: ~535-540 static-markup words (method-dependent), 9 sections,
+    save-blob/engine internals, contradicts Share (major vs minimalism;
+    ≤120 target was MUSE-invented, withdrawn).
 72. Legends: closest to bar; same fact ×3–4 (key+grid+list+career), dock
     weight equal to DRAFT (minor/major placement).
 73. Settings: mode in 3 places, "CLEAR SAVED CHOICES" label lies, save-format
@@ -243,7 +251,7 @@ palette, glass recipe, dark-pill placement, engine/saves/accounts capability,
 legend tiers (Owner-ruled), atmosphere where clutter-free. w89 defects not to
 restore: Google Fonts, dark-ink 3.17:1, gold2 1.51:1.
 
-## Fix order (reconciled; Owner approval pending)
+## Claude's proposed fix order (UNAPPROVED; trim alternative in plan §§2-6)
 
 Claude's plan: treat w89 as design, rebuild screens to match keeping engine/
 saves/accounts; steps 1 Sim to End+Slow/Instant+dev-text out, 2 board rebuild,
@@ -253,3 +261,84 @@ each step. Conflicts with trim-first plan and Z.ai-vs-Claude interface
 ownership, logos trademark call, and hold on Z.ai prompt are flagged in the
 improved plan §11. **Nothing approved until Owner rules; his enumeration
 overrides.**
+
+## Revision 2027-01-01 (seat review) — additions, corrections, re-severities
+
+Owner direction: review other seats' replies/pushes on these issues, improve
+ours. Seats read in full: GPT (recovery plan f8227de + prompts), Particle
+(reset 871a730 + detailed 7d0e449), Beam, DS, Ember, Glyph, HY4, Pickle,
+Solar, Orcads, OR (26 older filings). Crouton/CK ignored. Full review:
+`seat-ui-reviews-review-2027-01-01.md` alongside this file. Owner enumeration
+still overriding; Claude plan approval still PENDING.
+
+### Added details (missed by first pass, attributed)
+93. Recap cinematic never plays on normal new-draft path; focus to BODY;
+    listener leak (DS). Item 75 understated: draft recap itself broken (major).
+94. FB/P board display "+0.00 wins" beside real Priority — board-truth
+    contradiction (HY4, Solar) (major).
+95. Aria noise: provenance phrase read 240x/board (Orcads); `TOPBrock` name,
+    15-word accessible names (DS); heat/confidence colour-only (Solar) (major).
+96. Same-label different-action Draft buttons; toast success before async
+    refusal; focus lost after every pick; why/TOP sort-blind (DS, Pickle) (major).
+97. Column x-shift 62px from why-line; sort/scroll/filter not restored (DS) (minor).
+98. "CARD LATCH UNKNOWN · generated before the last edit" on player surface;
+    Skip-intro occluded by dock; marquee ghost; DRAFT hero illegible (Ember,
+    via Beam/Solar/Particle) (major dev-text class).
+99. `SWEEK 1` hub label; hub half-empty, result-less week pills (Orcads) (minor).
+100. Offline first run = dataset import gate, demo buried (DS, Orcads) (major).
+101. Table/cards desync; Complete partial-state lie; sticky strip swallowing
+    Draft taps; cinematic tap eating Draft tap (Solar) (major).
+102. Phone odds ~9.7s median to complete (HY4, REPORTED) (major).
+103. Legends count `Math.max(local, account)` undercounts disjoint histories;
+    no loading/failure state (GPT) (major). Item 72 missed both.
+104. Team colour root cause: `applyTeam` only at START (`App.svelte:253`),
+    selection sets `chosen` only (Particle) — cheapest fix, sequence early.
+105. Nine things / ~70 chips above first player (Particle framing; ours
+    counted 7 text layers) (blocker framing adopted).
+106. Recap format doctrine absent: turnovers named+time, OT block, team-colour
+    scores, user team blue (OR, Solar) (minor).
+107. Side-by-side evidence vacuity: occluded/pixel-identical scenes passed
+    receipts (Orcads, DS, Glyph) — acceptance must check scene presence.
+
+### Corrections to first pass (what changed, which seat caused it)
+- Row render: top-60 everywhere; plan's "all rows / 150+ pulsing" was wrong
+  (GPT source read; DS/Orcads 60-row measurements; own audit).
+- Sim placement: top toolbar Slow/Instant/Undo/Sim, not draft footer
+  (GPT, Particle, Claude, w89).
+- 16 vs 19 tabs reconciled as NAV vs routes (own audit; GPT Phase 0).
+- Claude measurements relabelled REPORTED, conditions UNKNOWN (label law;
+  GPT labelled them REPORTED too).
+- Guide ~535-540 method-dependent; ≤120 target withdrawn (own audit).
+- Header 9 elements (7 added); home 65 post-selection chrome-excluded;
+  marquee 35 spans; ~115 = 92 numbered + sub-items (own audit).
+- Contrast headline softened: "unproven product-wide", not failing — HY4
+  re-ran 616/0 on curated set; DS rendered-text check decides. Tint scope
+  dispute named: Orcads/DS tint never behind text (all-32 AA fail Nov) vs
+  remap-everything; GPT neutral bg/text stable, accents carry team. Full
+  takeover needs Orcads ink rule or GPT narrowing — Owner/design call.
+- Team-select blocker flagged ours-alone (GPT, Particle, all older seats
+  downgrade; they would colour/crest pill grid, not return to selects).
+- Tools: two absent, two partial; audit capability first (GPT).
+- Why-lines conflict named (HY4 Nov 20 record vs ring law).
+- Search: absent S16, present-unlabelled S17c per Orcads — removed/misread.
+
+### Severity disputes recorded, not smoothed
+Solar/OR/HY4 rated visual post-ship/LOW/fixed — superseded by Owner verdict
++ Claude measurements; their measurements remain usable. DS/Orcads P0 phone/
+needs/recap compatible with ours. No seat disputes Sim/search/recent/roster/
+header/footer blockers. Particle upgrades valuation/dev-prose (trust),
+downgrades team-select/Dark pill. GPT grades nothing, downgrades tools/
+team-select/season implicitly, upgrades evidence risk.
+
+### Positions
+Rebuild: Claude + Particle (moved trim->rebuild same evening) + GPT lean/
+defer; no older seat proposed rebuild. Ownership: Claude asks take-over,
+Particle detailed supports + Z.ai redirect (audit/tools/copy-list), GPT
+explicitly defers, all older seats unanimous Z.ai-UI/Claude-server standing
+split (evidence about standing arrangement, not merits; they never asked
+Z.ai for minimalism). Hybrid Claude-design/Z.ai-volume added as MUSE option.
+Literal w89 six + season footer (Particle) vs phase nav ≤5+More (ours,
+Orcads stepper precedent) vs ≤6 mapping open (GPT). Model Value visible
+label: Particle bans it, doctrine keeps it, GPT hiding = Owner decision.
+Free-plan: neither GPT nor Particle recovery plan mentions completely-free
+ruling/rehearsal/privacy — ours carries it; UI reset must not swallow it.
