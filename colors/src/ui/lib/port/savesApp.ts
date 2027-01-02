@@ -30,7 +30,7 @@ export const shellBuild = (): string => {
 };
 
 // The storage module with the F8 slot assertion injected (the same call the composition root makes).
-export const storage: StorageModule = createLocalStorageModule({ slotCheck: assertSlotMatchesKey });
+export const storage = createLocalStorageModule({ slotCheck: assertSlotMatchesKey, guard: true });
 
 // The meta the app stamps (engineVersion names the pin: informational, the F5 ruling keeps resume
 // determinism within the build that wrote the save; dataVersion is the dataset sha, computed at boot).

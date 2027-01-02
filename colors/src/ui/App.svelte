@@ -38,7 +38,8 @@
   import type { ScreenId } from './lib/port/router.ts';
   import { SeasonStatsAccumulator } from './lib/port/seasonStats.ts';
   import { seasonPayloadFromSession, sessionFromWeekPayload } from './lib/port/seasonSession.ts';
-  import { saveWeekSlot, saveSeasonSlot, loadWeekSlot } from './lib/port/savesApp.ts';
+  import { saveWeekSlot, saveSeasonSlot, loadWeekSlot, storage as saveStorage } from './lib/port/savesApp.ts';
+  import { SAVE_CHANGED } from '../platform/localstorage.ts';
   import { readAutosave, autosaveDraft, autosaveWeek, clearAutosaveWeek } from './lib/port/hydrateApp.ts';
   import { suggestIdsOf } from './lib/port/suggestWhy.ts';
   // Wave B (the S17 continuation): the provenance chip, the decision surface's state-origin, the
@@ -140,10 +141,11 @@
   // never a silent overwrite the player cannot see. Reduced to the save keys: the sync record and the dataset
   // are not saves.
   let crossTab = $state('');
-  const onStorage = (e: StorageEvent) => { if (e.key && e.key.startsWith('sim:nfl:') && !e.key.startsWith('sim:nfl:sync') && !e.key.includes('dataset')) crossTab = 'This save just changed in another tab of this game. Reload to pick up the latest copy — playing on here may overwrite it.'; };
+  const onStorage = (e: StorageEvent) => { if (e.key && e.key.startsWith('sim:nfl:') && !e.key.startsWith('sim:nfl:sync') && !e.key.includes('dataset')) crossTab = CHANGED_NOTICE; };
+  const CHANGED_NOTICE = 'This game was saved in another tab. Nothing here will overwrite it. Reload to continue from that copy, or keep this tab’s game instead.';
   const legendTiers = $derived(Object.fromEntries(TEAMS.map((t) => [t.name, bestTier(t.name, legendFacts)])) as Record<string, 'bronze' | 'silver' | 'gold' | 'legendary' | null>);
-  function recordLegendSeason(payload: Parameters<typeof factOfSeason>[0]) {
-    const fact = factOfSeason(payload);
+  function recordLegendSeason(payload: Parameters<typeof factOfSeason>[0], key: string) {
+    const fact = factOfSeason(payload, new Date().toISOString(), key);
     const before = parseLedger(localStorage.getItem(LEGENDS_KEY));
     const { ledger, added } = withSeason(before, fact);
     if (!added) return;
@@ -439,7 +441,7 @@
     const ids = suggestIdsForAutosave();
     const payload = ids.length ? ({ ...rec, suggestIds: ids } as SaveRecord) : rec;
     const msg = await autosaveDraft(payload, metaNow(), new Date());
-    if (msg) error = msg;
+    if (msg) showSaveError(msg);
   }
   // the CURRENT ring ids for the autosave — the same derivation the board renders (suggestIdsOf
   // over the needs-filtered rows; the board's own filter shape, mirrored here on purpose: the
@@ -459,7 +461,7 @@
     const snap = seasonFacade.snapshot();
     if (!snap.state) return;
     const msg = await autosaveWeek(seasonFacade.weekPayload(), metaNow(), new Date());
-    if (msg) error = msg;
+    if (msg) showSaveError(msg);
   }
   async function hydrateBoot() {
     // W14 (S14/P0): an explicit ?seed= link wins over a DIFFERENT autosave — the visitor lands on
@@ -517,7 +519,7 @@
     } else {
       go('week', r.week);
     }
-    if (seasonFacade.finished) saveSeasonFinal();
+    saveSeasonRecord();
     void autosaveSeasonNow();   // the autosave tracks the stepper (a refresh mid-season returns to the hub)
   }
   // D1 fix (this sitting): RESTORE A SAVED WEEK — restore a week-save (slot C) into the season facade
@@ -551,14 +553,24 @@
     error = msg ? 'save refused: ' + msg : '';
     void autosaveSeasonNow();   // the manual save mirrors into the autosave (one state, one truth)
   }
-  function saveSeasonFinal() {
+  // The moment the user is out (or wins it all) the season is recorded; later weeks and reloads repeat it harmlessly
+  // (the ledger keys on saveId:run, and so does the server).
+  function saveSeasonRecord() {
     const snap = seasonFacade.snapshot();
     if (!snap.state) return;
-    const built = seasonPayloadFromSession(snap.state, snap.userTeamName, seasonFacade.userRoster);
-    // statsRecorded is what makes sync report the season to a signed-in account (sync.ts sendRuns)
-    const payload = { ...built, statsRecorded: seasonFacade.finished };
-    void saveSeasonSlot('C', payload, metaNow(), new Date());
-    if (seasonFacade.finished) recordLegendSeason(payload);   // S16: a finished season is a legend fact — the moment it ends
+    const payload = seasonPayloadFromSession(snap.state, snap.userTeamName, seasonFacade.userRoster);
+    if (!payload.statsRecorded) return;                     // still alive
+    const meta = metaNow();
+    void saveSeasonSlot('C', payload, meta, new Date()).then((msg) => { if (msg) showSaveError(msg); });
+    recordLegendSeason(payload, meta.saveId + ':' + payload.run);
+  }
+  // A refused write because the save moved under this tab is the cross-tab notice, not an error line.
+  function showSaveError(msg: string) { if (msg.includes(SAVE_CHANGED)) crossTab = CHANGED_NOTICE; else error = msg; }
+  function keepPlayingHere() {
+    saveStorage.takeOver();
+    crossTab = '';
+    if (seasonFacade.ready) { void autosaveSeasonNow(); saveSeasonRecord(); }
+    void autosaveDraftNow();
   }
 
   $effect(() => { void draftState; void season; });
@@ -652,7 +664,7 @@
 
   {#if error}<p class="cp-error" role="alert">{error}</p>{/if}
   {#if legendToast}<p class="cp-toast cp-legend-toast" role="status" aria-live="polite" data-tier-toast>{legendToast}</p>{/if}
-  {#if crossTab}<p class="cp-sharenotice cp-crosstab" role="status" data-crosstab>{crossTab} <button class="cp-topbar-btn" onclick={() => location.reload()}>Reload</button> <button class="cp-topbar-btn" onclick={() => (crossTab = '')}>Keep playing here</button></p>{/if}
+  {#if crossTab}<p class="cp-sharenotice cp-crosstab" role="status" data-crosstab>{crossTab} <button class="cp-topbar-btn" onclick={() => location.reload()}>Reload</button> <button class="cp-topbar-btn" onclick={keepPlayingHere}>Keep this tab’s game</button></p>{/if}
 
   {#if !$boot.ok}
     <!-- S15 (Wave 4 §3): every failed boot renders the gate — upload always; retry / remove as the code asks -->

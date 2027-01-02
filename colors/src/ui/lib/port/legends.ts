@@ -39,6 +39,7 @@ export interface SeasonFact {
   playoffGames: number;         // playoff games the player's team PLAYED (wins + losses; 0 on rows recorded before this field)
   perfect: boolean;             // every game won, playoffs included, and the title
   at: string;                   // ISO, when the season finished (display only); 'server' marks an account entry
+  key?: string;                 // saveId:run, so one season is one entry however often it is recorded
   runs?: number;                // account entries only: how many seasons the account holds for this team
 }
 
@@ -46,7 +47,7 @@ export const isPlayoffRound = (r: unknown): boolean => r === 'Wild Card' || r ==
 
 /** Derive the season facts from the shell's own finished-season payload. Tolerant: a payload without
  *  playoff rounds or a table still yields a fact (zeros), never a throw. */
-export function factOfSeason(p: SeasonPayload, at = new Date().toISOString()): SeasonFact {
+export function factOfSeason(p: SeasonPayload, at = new Date().toISOString(), key?: string): SeasonFact {
   const me = p.userTeam;
   const mine = (p.userResults ?? []).filter((g) => g.home === me || g.away === me);
   // who won is read from the score, exactly as the Architect's server derives a run (derive.ts): mine > theirs
@@ -58,7 +59,7 @@ export function factOfSeason(p: SeasonPayload, at = new Date().toISOString()): S
   return {
     team: me, year: p.year, w: row?.w ?? 0, l: row?.l ?? 0, t: row?.t ?? 0,
     outcome: p.userOutcome ?? 'missed-playoffs', playoffWins, playoffGames: playoff.length,
-    perfect: allWon && p.userOutcome === 'champion', at,
+    perfect: allWon && p.userOutcome === 'champion', at, ...(key ? { key } : {}),
   };
 }
 
@@ -159,6 +160,7 @@ export function parseLedger(text: string | null): LegendLedger {
     const rows = j.rows.filter((r) => r && typeof r.team === 'string' && Number.isFinite(r.year) && typeof r.outcome === 'string').map((r) => ({
       team: r.team, year: r.year, w: Number(r.w) || 0, l: Number(r.l) || 0, t: Number(r.t) || 0, outcome: r.outcome as UserOutcome,
       playoffWins: Number(r.playoffWins) || 0, playoffGames: Number(r.playoffGames) || 0, perfect: !!r.perfect, at: String(r.at ?? ''),
+      ...(typeof r.key === 'string' ? { key: r.key } : {}),
     }));
     return { v: LEGENDS_VERSION, rows };
   } catch { return emptyLedger(); }
@@ -166,7 +168,7 @@ export function parseLedger(text: string | null): LegendLedger {
 
 /** Append a finished season, idempotent on (team, year, at). Caps the ledger at 2,000 rows (oldest drop). */
 export function withSeason(ledger: LegendLedger, fact: SeasonFact): { ledger: LegendLedger; added: boolean } {
-  if (ledger.rows.some((r) => r.team === fact.team && r.year === fact.year && r.at === fact.at)) return { ledger, added: false };
+  if (ledger.rows.some((r) => (fact.key !== undefined && r.key === fact.key) || (r.team === fact.team && r.year === fact.year && r.at === fact.at))) return { ledger, added: false };
   const rows = [...ledger.rows, fact];
   return { ledger: { v: LEGENDS_VERSION, rows: rows.length > 2000 ? rows.slice(rows.length - 2000) : rows }, added: true };
 }

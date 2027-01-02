@@ -42,7 +42,8 @@ export function seasonPayloadFromSession(s: RunState, userTeamName: string, rost
   const userResults: GameScore[] = [...s.scores, ...s.playoffs]
     .filter((g) => g.home === userTeamName || g.away === userTeamName)
     .map((g) => ({ week: g.week, home: g.home, away: g.away, hs: g.hs, as: g.as, ...(g.round ? { round: g.round } : {}), htd: g.htd, atd: g.atd }));
-  const outcome: UserOutcome = s.champion ? (userOutcome(s, userTeamName) ?? 'missed-playoffs') : 'missed-playoffs';
+  const out = userOutcome(s, userTeamName);                 // null = still alive
+  const outcome: UserOutcome = out ?? 'missed-playoffs';
   return {
     seed: s.seed, year: s.year, run: s.run,
     userTeam: userTeamName,
@@ -51,7 +52,7 @@ export function seasonPayloadFromSession(s: RunState, userTeamName: string, rost
     userResults,
     champion: s.champion ?? '',
     userOutcome: outcome,
-    statsRecorded: false,
+    statsRecorded: out !== null,   // out of the season, or won it: the record is due now (engine rule, 1 Nov)
   };
 }
 
