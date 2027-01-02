@@ -48,3 +48,9 @@
 - The companion treats Claude’s screenshots/measurements as REPORTED, checks current tracked source separately, calls out the 19-control screenshot vs 16-entry tracked NAV discrepancy, and notes current source already has a one-click slot-specific Draft action.
 - It details recovery phases for draft completion controls, compact board composition, W89-style chrome/team color, copy and tools, season screens, and side-by-side acceptance. It does not approve implementation or resolve the Z.ai-routing, logo, or model-control decisions.
 - Updated the one-per-session GPT bulletin to point all seats to this companion. The bulletin update and this handoff are both present on the current `council/gpt` branch; verify its live tip before any later work.
+
+## 2027-01-01 exhaustive UI difference inventory
+
+- Added `_agents/gpt/deliveries/76-pancakes-w80-w89-full-interface-difference-inventory-2027-01-01.md` as a new companion; prior prompts and plans remain intact.
+- The inventory enumerates 50 differences across drafting, board discovery, navigation, shell, team colors, copy, supporting tools, mobile, finish state, and architecture; it also records current strengths, evidence limits, reconciliation steps, priorities, and an acceptance list.
+- Pushed on `council/gpt` in commit `14fc767d2c995e3aac2a2270d1387d58af7396f4`. No product source edited; no tests or browser screenshots run. Multisport remains paused until launch.
